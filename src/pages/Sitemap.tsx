@@ -256,6 +256,12 @@ const publicPages = [
     icon: Lightbulb,
   },
   {
+    path: "/moneyball-policy-dashboard",
+    title: "Moneyball Policy Dashboard",
+    description: "Rank Texas clean energy policy initiatives by win probability, expected impact, and return on effort.",
+    icon: TrendingUp,
+  },
+  {
     path: "/pricing-pressure",
     title: "Load Zone Pricing Pressure",
     description: "Austin Energy's fleet-wide adverse basis cost per MWh, 2018-2026, with projections.",

@@ -89,6 +89,7 @@ import PeakSavingsCalculatorPage from "./pages/PeakSavingsCalculatorPage";
 import BuildingLoadCurves from "./pages/BuildingLoadCurves";
 import InnovationGapPage from "./pages/InnovationGap";
 import RegistryPage from "./features/utility-registry/UtilityRegistryPage";
+import MoneyballPolicyDashboardPage from "./pages/MoneyballPolicyDashboard";
 import { SolarBomPage, SolarDraftPage, SolarFlowPage } from "./pages/SolarSuite";
 import LegacyPublicUrlRedirect from "./components/LegacyPublicUrlRedirect";
 import { PUBLIC_URL_RENAMES } from "./lib/public-url-renames";
@@ -185,6 +186,7 @@ const AppRoutes = () => {
           <Route path="/us-utility-innovation-registry/solar" element={<RegistryPage />} />
           <Route path="/us-utility-innovation-registry/efficiency" element={<RegistryPage />} />
           <Route path="/us-utility-innovation-registry/about" element={<RegistryPage />} />
+          <Route path="/moneyball-policy-dashboard" element={<MoneyballPolicyDashboardPage />} />
         </Route>
 
         {/* Pages without footer */}

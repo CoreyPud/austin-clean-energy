@@ -8,6 +8,7 @@ import {
   BatteryCharging,
   GraduationCap,
   Network,
+  Trophy,
   Search,
   X,
 } from "lucide-react";
@@ -37,6 +38,7 @@ const SECTIONS = [
   { id: "solar-ev", title: "Solar & EV Adoption" },
   { id: "austin-energy", title: "Austin Energy & Your Bill" },
   { id: "grid-tools", title: "Grid Planning Tools" },
+  { id: "policy-work", title: "Policy work" },
   { id: "city-council", title: "City Council" },
 ] as const;
 type SectionId = (typeof SECTIONS)[number]["id"];
@@ -635,6 +637,17 @@ const AustinAtGlance = () => {
               placeholder={<span className="text-xs opacity-40">Preview</span>}
             />
           ),
+        },
+      ],
+      "policy-work": [
+        {
+          key: "moneyball-policy-dashboard",
+          to: "/moneyball-policy-dashboard",
+          title: "Moneyball Policy Dashboard",
+          description:
+            "Rank Texas executive-branch clean energy initiatives by win probability, expected annual impact, and return on effort.",
+          cta: "Open the Dashboard",
+          preview: <CouncilIconPreview icon={Trophy} className="h-[226px]" />,
         },
       ],
       "city-council": councilCards,

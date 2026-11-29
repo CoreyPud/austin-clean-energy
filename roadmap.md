@@ -7,3 +7,8 @@
 - [x] Add property-specific questions for revenue meter, roof, transformer, utility bill, and other notes.
 - [x] Save private notes and photo/document uploads with owner-only access.
 - [x] Verify save, upload, reload, and property isolation; commit changes.
+
+# Policy work dashboard
+- [x] Add the supplied Moneyball dashboard as a public page with planning-assumption notes.
+- [x] Create a Policy work section and connect navigation and sitemaps.
+- [x] Verify dashboard interactions and section navigation; commit changes.

@@ -1,0 +1,964 @@
+import React, { useState, useMemo } from 'react';
+import {
+  Trophy,
+  Sliders,
+  RotateCcw,
+  Plus,
+  Search,
+  ArrowUpDown,
+  DollarSign,
+  TrendingUp,
+  Scale,
+  CheckCircle2,
+  Info,
+  X
+} from 'lucide-react';
+
+export interface Initiative {
+  id: number;
+  title: string;
+  policyArea: string;
+  venue: string;
+  L: number; // Legal Authority (0-100)
+  D: number; // Decision-Maker Alignment (0-100)
+  F: number; // Low Opposition Friction (0-100)
+  R: number; // Operational Readiness (0-100)
+  impactM: number; // Midpoint Annual Dollar Impact ($M/yr)
+  effort: number; // Launch Effort & Cost Score (1.0 - 5.0)
+  problem: string;
+  solution: string;
+  whoItHelps: string;
+  rationale: string;
+}
+
+const INITIAL_INITIATIVES: Initiative[] = [
+  {
+    id: 9,
+    title: 'Strategic Agency Appointments (TCEQ Chair & PUCT/ERCOT Boards)',
+    policyArea: 'Climate Budget & Finance / Governance',
+    venue: 'Office of the Governor (Gov-elect Gina Hinojosa)',
+    L: 95,
+    D: 95,
+    F: 60,
+    R: 90,
+    impactM: 5000.0,
+    effort: 1.5,
+    problem: 'Legacy agency leadership has slowed air-permitting enforcement, industrial water oversight, and distributed clean-energy integration.',
+    solution: 'Appoint reform-minded leaders to the TCEQ Chairmanship (opening Aug 2027) and vacant PUCT/ERCOT board seats.',
+    whoItHelps: 'All 31M+ Texans affected by air quality, water availability, and electricity reliability/rates.',
+    rationale: 'Highest-leverage executive action (#1 ROE): unlocks $5B+ in downstream clean energy and grid modernization alignment with minimal direct staff cost.'
+  },
+  {
+    id: 1,
+    title: 'Day-One Ratepayer & Grid Affordability Executive Directive',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'Office of the Governor (Gov-elect Gina Hinojosa)',
+    L: 95,
+    D: 98,
+    F: 70,
+    R: 95,
+    impactM: 2250.0,
+    effort: 1.5,
+    problem: 'Hyperscale data centers and industrial loads threaten to socialize billions in new transmission costs onto residential ratepayers.',
+    solution: 'Issue a Day-One Executive Directive instructing PUCT and ERCOT to prioritize large-load cost allocation and audit retail bill-credit pricing traps.',
+    whoItHelps: '11M+ Texas residential households (~26M+ residents) and small businesses across ERCOT.',
+    rationale: 'Single-executive Day-One directive requiring zero new legislation and minimal staff cost; sets PUCT/ERCOT priorities immediately.'
+  },
+  {
+    id: 10,
+    title: "Governor's Economic Development (EDT / JETI) Clean Power & Water Criteria",
+    policyArea: 'Climate Budget & Finance',
+    venue: "Governor's Office of Economic Development & Tourism (EDT)",
+    L: 88,
+    D: 92,
+    F: 60,
+    R: 80,
+    impactM: 1000.0,
+    effort: 2.0,
+    problem: 'State economic development grants and JETI tax abatements subsidize massive data center/industrial projects without clean energy or water safeguards.',
+    solution: 'Update EDT and JETI grant/incentive scoring criteria to require clean-energy matching, closed-loop cooling, and ERCOT curtailment participation.',
+    whoItHelps: '15M+ Texans in fast-growing industrial and water-stressed metro/rural corridors.',
+    rationale: 'Administrative scoring update to state incentive grants; requires clean power matching and closed-loop cooling with low launch cost.'
+  },
+  {
+    id: 2,
+    title: 'Large-Load & Data Center "Pay-Their-Own-Way" Tariff Rules',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'Public Utility Commission of Texas (PUCT) & ERCOT',
+    L: 85,
+    D: 80,
+    F: 55,
+    R: 80,
+    impactM: 2000.0,
+    effort: 4.0,
+    problem: 'Under current Transmission Cost of Service (TCOS) rules, 75MW+ data center interconnections socialize high-voltage grid build-out costs across retail ratepayers.',
+    solution: 'Revise PUCT TCOS recovery and large-load interconnection rules so 75MW+ loads fund dedicated transmission upgrades and co-located clean generation/BESS.',
+    whoItHelps: '11M+ ERCOT residential accounts and ~1.5M small commercial meters.',
+    rationale: 'Massive dollar impact ($2.0B/yr) under existing PURA/SB 6 authority, though it requires contested PUCT tariff litigation against hyperscale intervenors.'
+  },
+  {
+    id: 3,
+    title: 'Standardized VPP & K–12 School/Commercial BESS Market Rules',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'PUCT, ERCOT & Municipal Utilities (Austin Energy, CPS Energy)',
+    L: 85,
+    D: 82,
+    F: 75,
+    R: 75,
+    impactM: 1400.0,
+    effort: 3.0,
+    problem: 'Distributed batteries at homes, schools, and businesses sit idle or face friction participating in ERCOT wholesale/ancillary markets during summer peaks.',
+    solution: 'Finalize standardized PUCT/ERCOT Virtual Power Plant (VPP) aggregation protocols and municipal VPP tariffs to dispatch distributed BESS during top 100 peak hours.',
+    whoItHelps: '11M+ households (lower wholesale peaks), 1,200+ school districts, and 50,000+ BESS owners.',
+    rationale: 'Strong ratepayer and school support paired with active ERCOT aggregation protocols; moderate technical rulemaking lift.'
+  },
+  {
+    id: 4,
+    title: 'SECO Direct-Pay Bridge Loan Facility for K–12 Schools & Cities',
+    policyArea: 'Climate Budget & Finance',
+    venue: 'Texas Comptroller (Sarah Eckhardt) / SECO',
+    L: 92,
+    D: 95,
+    F: 85,
+    R: 85,
+    impactM: 525.0,
+    effort: 2.0,
+    problem: 'Public school districts and cities qualify for 30–50% IRS Sec. 6417 Direct Pay cash rebates on solar+BESS, but lack upfront capital to bridge the 12–18 month IRS lag.',
+    solution: 'Dedicate revolving funds inside SECO LoanSTAR to provide 0%–2% short-term bridge loans repaid via IRS Direct Pay checks, with net CapEx paid from Day-1 bill savings.',
+    whoItHelps: '5.5M Texas K–12 public school students, ~1,200 school districts, and local taxpayers.',
+    rationale: 'Unilateral Comptroller administrative rule inside existing LoanSTAR revolving fund; 90.5% Win Probability with strong school board backing.'
+  },
+  {
+    id: 5,
+    title: 'Ban Deceptive 1,000 kWh Bill-Credit Cliffs & Rate Transparency',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'Public Utility Commission of Texas (PUCT)',
+    L: 85,
+    D: 80,
+    F: 50,
+    R: 75,
+    impactM: 1100.0,
+    effort: 4.0,
+    problem: 'Predatory Retail Electric Provider (REP) plans advertise low rates only inside a narrow 1,000–1,250 kWh band, penalizing renters and families during hot summer AC peaks.',
+    solution: 'Enforce PUCT consumer protection rulemaking banning artificial bill-credit cliffs and mandating standardized, transparent flat or Time-of-Use (TOU) rates.',
+    whoItHelps: '8.5M competitive ERCOT residential households, renters, and fixed-income seniors.',
+    rationale: 'Clear PUCT consumer protection authority, but faces intense Retail Electric Provider (REP) lobbying and contested rulemaking.'
+  },
+  {
+    id: 11,
+    title: 'State–Muni Clean Energy, VPP & Resilience Hub Compact',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'Office of the Governor, SECO, Austin Energy, CPS Energy & Major Cities',
+    L: 95,
+    D: 92,
+    F: 88,
+    R: 85,
+    impactM: 425.0,
+    effort: 2.0,
+    problem: 'State agencies and municipal utilities operate in silos, missing opportunities to replicate municipal solar/BESS tariffs and co-fund neighborhood resilience hubs.',
+    solution: 'Launch a formal State–Municipal Compact connecting SECO/TDEM with Austin Energy, CPS Energy, and major cities to standardize VPP tariffs and equip schools as resilience hubs.',
+    whoItHelps: '14M+ residents across Austin, San Antonio, Houston, Dallas, and El Paso.',
+    rationale: 'Highest Win Probability (91.2%) because aligned municipal utilities and state offices can launch immediately via MOUs.'
+  },
+  {
+    id: 7,
+    title: 'Off-Grid Flare-to-Compute & Stranded-Gas Microgrids',
+    policyArea: 'Clean Electricity Affordability / Methane',
+    venue: 'TCEQ, Railroad Commission (RRC) & Comptroller',
+    L: 80,
+    D: 72,
+    F: 82,
+    R: 65,
+    impactM: 650.0,
+    effort: 3.0,
+    problem: 'Permian pipeline bottlenecks cause operators to flare stranded gas while 100+ MW data centers strain ERCOT; slow TCEQ permits and tax forms stall on-site capture.',
+    solution: 'Create a 30-day TCEQ Permit-by-Rule fast-track for modular generators replacing active flares, paired with a 1-page RRC/Comptroller certificate for Tax Code § 201.061.',
+    whoItHelps: '2.5M Permian/West Texas residents (cleaner air), 11M ERCOT households (grid relief), and oil/gas + compute operators.',
+    rationale: 'Rare coalition uniting oil/gas producers, AI compute builders, and ratepayers; requires multi-agency coordination across TCEQ, RRC, and Comptroller.'
+  },
+  {
+    id: 12,
+    title: 'TCEQ Transportation Electrification (TxVEMP / TERP) Acceleration',
+    policyArea: 'Clean Transportation',
+    venue: 'Texas Commission on Environmental Quality (TCEQ)',
+    L: 90,
+    D: 70,
+    F: 75,
+    R: 80,
+    impactM: 450.0,
+    effort: 2.5,
+    problem: 'Hundreds of millions in Volkswagen Settlement (TxVEMP) and TERP heavy-duty clean transportation grants suffer from slow application cycles and payout bottlenecks.',
+    solution: 'Streamline TCEQ grant scoring and fast-track payouts for electric school buses, municipal transit fleets, and port drayage trucks along I-35, I-10, and I-45.',
+    whoItHelps: '12M+ Texans living near major highway freight corridors and ports, plus school districts.',
+    rationale: 'Funds are already appropriated; administrative grant-scoring and payout speedups require moderate agency staff coordination.'
+  },
+  {
+    id: 13,
+    title: 'State SmartBuy / BuyBoard Turnkey Solar+BESS & EV Procurement',
+    policyArea: 'Climate Budget & Finance / Clean Transportation',
+    venue: 'Texas Comptroller (SmartBuy / DIR) & TASB BuyBoard',
+    L: 92,
+    D: 92,
+    F: 85,
+    R: 80,
+    impactM: 175.0,
+    effort: 1.5,
+    problem: 'Smaller school districts and rural cities pay 20–30% extra in soft costs because they lack in-house engineers to run complex solar+BESS and EV fleet RFPs.',
+    solution: 'Establish pre-competed, standardized statewide cooperative procurement contracts with transparent $/W pricing, Domestic Content tax-bonus verification, and TCO scoring.',
+    whoItHelps: '800+ rural and mid-sized school districts and 254 Texas counties.',
+    rationale: 'Low-effort cooperative contracting upgrade eliminating 20–30% soft costs for rural ISDs and counties.'
+  },
+  {
+    id: 15,
+    title: 'Insurance & Climate Resilience: Fortified Roof & BESS Credits',
+    policyArea: 'Insurance & Climate Resilience',
+    venue: 'Texas Department of Insurance (TDI) & TDEM',
+    L: 70,
+    D: 60,
+    F: 55,
+    R: 60,
+    impactM: 650.0,
+    effort: 4.5,
+    problem: 'Surging Texas homeowners insurance premiums driven by hail, wind, and grid outages fail to discount homes equipped with fortified roofs and backup solar+storage.',
+    solution: 'Issue TDI actuarial guidance encouraging property insurers to offer discounts for IBHS Fortified roofs and islandable solar+BESS paired with TDEM mitigation grants.',
+    whoItHelps: '6.5M+ Texas owner-occupied households facing rising property insurance premiums.',
+    rationale: 'Heavy property-insurer lobbying and statutory limits on mandatory rate discounts make this a higher-effort, lower-odds play for a 1-year contract.'
+  },
+  {
+    id: 14,
+    title: 'RRC Orphaned & High-Leaking Marginal Well Prioritization',
+    policyArea: 'Methane / Environmental Remediation',
+    venue: 'Railroad Commission of Texas (Commissioner-elect Jon Rosenthal)',
+    L: 75,
+    D: 45,
+    F: 70,
+    R: 75,
+    impactM: 300.0,
+    effort: 3.5,
+    problem: 'Tens of thousands of inactive and orphaned wells leak chronic methane and threaten groundwater, while plugging programs often lack aerial plume targeting.',
+    solution: 'Use RRC FY 2027–2031 Strategic Plan implementation and federal IIJA orphaned-well funds to target top-leaking wells via infrared/aerial plume data and SB 1150 bonding.',
+    whoItHelps: '3M+ rural landowners, agricultural producers, groundwater districts, and oilfield communities.',
+    rationale: 'Lower win probability (65.0%) because Rosenthal is 1 of 3 commissioners until future cycles; relies on persuasion and IIJA targeting.'
+  },
+  {
+    id: 8,
+    title: 'Enforce & Expand Zero-Routine-Flaring Lease Rules on State Lands',
+    policyArea: 'Climate Budget & Finance / Methane',
+    venue: 'Texas General Land Office (Land Commissioner-elect Benjamin Flores)',
+    L: 95,
+    D: 95,
+    F: 68,
+    R: 85,
+    impactM: 85.0,
+    effort: 1.5,
+    problem: 'Routine flaring and venting on state mineral leases wastes public school royalty revenue and releases potent near-term methane pollution.',
+    solution: 'Tighten GLO lease-extension approvals to deny Statewide Rule 32 flaring exceptions on 13M acres of state lands unless operators connect to pipelines or deploy on-site capture.',
+    whoItHelps: '5.5M Texas public school students (Permanent School Fund beneficiaries) and Permian/Gulf Coast communities.',
+    rationale: 'Direct contractual/mineral-lease authority over 13M state acres; very low effort to tighten lease-extension rules.'
+  },
+  {
+    id: 6,
+    title: '30-Day Fast-Track Interconnection for Public Schools & Munis',
+    policyArea: 'Clean Electricity Affordability',
+    venue: 'PUCT & Municipal Utilities (Austin Energy, CPS Energy)',
+    L: 80,
+    D: 78,
+    F: 65,
+    R: 70,
+    impactM: 112.5,
+    effort: 3.0,
+    problem: 'Public school and municipal solar+storage projects under 2 MW face multi-month utility engineering reviews, custom study fees, and punitive demand charges.',
+    solution: 'Mandate a binding 30-day fast-track interconnection review, standardized agreement, and storage-friendly TOU tariffs for public schools and local governments.',
+    whoItHelps: '5.5M K–12 students and municipal facility users statewide.',
+    rationale: 'Achievable via PUCT/muni interconnection tariff updates; strongest when bundled with VPP and SECO LoanSTAR bridge financing.'
+  }
+];
+
+export default function MoneyballPolicyDashboard() {
+  const [initiatives, setInitiatives] = useState<Initiative[]>(INITIAL_INITIATIVES);
+  const [weights, setWeights] = useState({ L: 35, D: 30, F: 20, R: 15 });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [areaFilter, setAreaFilter] = useState('All');
+  const [sortBy, setSortBy] = useState<'roe' | 'ev' | 'pWin' | 'impactM'>('roe');
+  const [selectedInitiative, setSelectedInitiative] = useState<Initiative | null>(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+
+  // New initiative form state
+  const [newForm, setNewForm] = useState({
+    title: '',
+    policyArea: 'Clean Electricity Affordability',
+    venue: '',
+    L: 85,
+    D: 85,
+    F: 70,
+    R: 80,
+    impactM: 500,
+    effort: 2.0,
+    problem: '',
+    solution: '',
+    whoItHelps: '',
+    rationale: ''
+  });
+
+  const weightSum = weights.L + weights.D + weights.F + weights.R;
+
+  const computedList = useMemo(() => {
+    const norm = weightSum > 0 ? weightSum : 100;
+    const enriched = initiatives.map((item) => {
+      const pWin =
+        (item.L * (weights.L / norm) +
+          item.D * (weights.D / norm) +
+          item.F * (weights.F / norm) +
+          item.R * (weights.R / norm)) /
+        100;
+      const evM = pWin * item.impactM;
+      const roe = item.effort > 0 ? evM / item.effort : 0;
+      return { ...item, pWin, evM, roe };
+    });
+
+    // Assign ROE Rank based on overall ROE
+    const sortedByRoe = [...enriched].sort((a, b) => b.roe - a.roe);
+    const rankMap = new Map<number, number>();
+    sortedByRoe.forEach((item, idx) => rankMap.set(item.id, idx + 1));
+
+    return enriched
+      .map((item) => ({ ...item, roeRank: rankMap.get(item.id) || 0 }))
+      .filter((item) => {
+        const matchesArea = areaFilter === 'All' || item.policyArea.includes(areaFilter);
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.venue.toLowerCase().includes(q) ||
+          item.policyArea.toLowerCase().includes(q);
+        return matchesArea && matchesSearch;
+      })
+      .sort((a, b) => b[sortBy] - a[sortBy]);
+  }, [initiatives, weights, weightSum, searchQuery, areaFilter, sortBy]);
+
+  const portfolioStats = useMemo(() => {
+    const totalImpact = computedList.reduce((sum, i) => sum + i.impactM, 0);
+    const totalEv = computedList.reduce((sum, i) => sum + i.evM, 0);
+    const avgPWin =
+      computedList.length > 0
+        ? (computedList.reduce((sum, i) => sum + i.pWin, 0) / computedList.length) * 100
+        : 0;
+    const avgEffort =
+      computedList.length > 0
+        ? computedList.reduce((sum, i) => sum + i.effort, 0) / computedList.length
+        : 0;
+    return { totalImpact, totalEv, avgPWin, avgEffort };
+  }, [computedList]);
+
+  const updateField = (id: number, field: keyof Initiative, value: number) => {
+    setInitiatives((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
+    );
+    if (selectedInitiative && selectedInitiative.id === id) {
+      setSelectedInitiative({ ...selectedInitiative, [field]: value });
+    }
+  };
+
+  const resetDefaults = () => {
+    setInitiatives(INITIAL_INITIATIVES);
+    setWeights({ L: 35, D: 30, F: 20, R: 15 });
+    setSearchQuery('');
+    setAreaFilter('All');
+    setSortBy('roe');
+  };
+
+  const handleAddInitiative = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newForm.title.trim()) return;
+    const nextId = Math.max(0, ...initiatives.map((i) => i.id)) + 1;
+    setInitiatives((prev) => [{ id: nextId, ...newForm }, ...prev]);
+    setShowAddModal(false);
+    setNewForm({
+      title: '',
+      policyArea: 'Clean Electricity Affordability',
+      venue: '',
+      L: 85,
+      D: 85,
+      F: 70,
+      R: 80,
+      impactM: 500,
+      effort: 2.0,
+      problem: '',
+      solution: '',
+      whoItHelps: '',
+      rationale: ''
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 font-sans">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Top Header */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <Trophy className="w-4 h-4" />
+              <span>Texas Executive-Branch Climate Strategy • Sabermetric Decision Engine</span>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-bold text-white mt-1">
+              Moneyball Policy Probability & Return-on-Effort (ROE) Matrix
+            </h1>
+            <p className="text-sm text-slate-400 mt-1 max-w-3xl">
+              Quantifies 12-month executive execution odds <span className="text-slate-200 font-medium">P(Win)</span>, risk-adjusted Expected Value <span className="text-slate-200 font-medium">(EV)</span>, and <span className="text-emerald-400 font-medium">Return-on-Effort (ROE)</span> across Texas agencies without waiting on new legislation.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={() => setShowAddModal(true)}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
+            >
+              <Plus className="w-4 h-4" />
+              Add Initiative
+            </button>
+            <button
+              onClick={resetDefaults}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs border border-slate-700 transition"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset Baseline
+            </button>
+          </div>
+        </div>
+
+        {/* KPI Summary Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400">
+              <span>Unadjusted Annual Impact Pool</span>
+              <DollarSign className="w-4 h-4 text-sky-400" />
+            </div>
+            <div className="text-2xl font-bold text-white mt-1.5">
+              ${(portfolioStats.totalImpact / 1000).toFixed(2)}B <span className="text-xs font-normal text-slate-400">/ yr</span>
+            </div>
+            <div className="text-xs text-slate-500 mt-1">Across {computedList.length} filtered executive levers</div>
+          </div>
+
+          <div className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4">
+            <div className="flex items-center justify-between text-xs text-emerald-300">
+              <span>Risk-Adjusted Expected Value (EV)</span>
+              <TrendingUp className="w-4 h-4 text-emerald-400" />
+            </div>
+            <div className="text-2xl font-bold text-emerald-400 mt-1.5">
+              ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-xs font-normal text-emerald-300/70">/ yr</span>
+            </div>
+            <div className="text-xs text-slate-400 mt-1">Probability-weighted annual savings & capital</div>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400">
+              <span>Portfolio Avg Win Probability</span>
+              <CheckCircle2 className="w-4 h-4 text-amber-400" />
+            </div>
+            <div className="text-2xl font-bold text-amber-400 mt-1.5">
+              {portfolioStats.avgPWin.toFixed(1)}%
+            </div>
+            <div className="text-xs text-slate-500 mt-1">12-month administrative execution odds</div>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400">
+              <span>Avg Launch Effort Score (E)</span>
+              <Scale className="w-4 h-4 text-purple-400" />
+            </div>
+            <div className="text-2xl font-bold text-purple-300 mt-1.5">
+              {portfolioStats.avgEffort.toFixed(1)} <span className="text-xs font-normal text-slate-400">/ 5.0</span>
+            </div>
+            <div className="text-xs text-slate-500 mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
+          </div>
+        </div>
+
+        {/* Sabermetric Weight Calibration Bar */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2">
+              <Sliders className="w-4 h-4 text-emerald-400" />
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+                Moneyball Formula Weights: P(Win) = w₁L + w₂D + w₃F + w₄R
+              </h2>
+            </div>
+            <span
+              className={`text-xs font-semibold px-2.5 py-0.5 rounded ${
+                weightSum === 100
+                  ? 'bg-emerald-500/15 text-emerald-400'
+                  : 'bg-amber-500/15 text-amber-300'
+              }`}
+            >
+              Total Weight: {weightSum}% {weightSum !== 100 && '(Auto-normalized)'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-slate-300 font-medium">L: Statutory / Legal Authority</span>
+                <span className="text-sky-400 font-bold">{weights.L}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                value={weights.L}
+                onChange={(e) => setWeights({ ...weights, L: Number(e.target.value) })}
+                className="w-full accent-sky-400 cursor-pointer"
+              />
+              <p className="text-[11px] text-slate-500 mt-0.5">Existing statutory power without new bills</p>
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-slate-300 font-medium">D: Decision-Maker Alignment</span>
+                <span className="text-emerald-400 font-bold">{weights.D}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                value={weights.D}
+                onChange={(e) => setWeights({ ...weights, D: Number(e.target.value) })}
+                className="w-full accent-emerald-400 cursor-pointer"
+              />
+              <p className="text-[11px] text-slate-500 mt-0.5">2027 agency head / board voting alignment</p>
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-slate-300 font-medium">F: Low Opposition Friction</span>
+                <span className="text-amber-400 font-bold">{weights.F}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                value={weights.F}
+                onChange={(e) => setWeights({ ...weights, F: Number(e.target.value) })}
+                className="w-full accent-amber-400 cursor-pointer"
+              />
+              <p className="text-[11px] text-slate-500 mt-0.5">100% = zero pushback; coalition neutralizes lobby</p>
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-slate-300 font-medium">R: Operational Readiness</span>
+                <span className="text-purple-400 font-bold">{weights.R}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                value={weights.R}
+                onChange={(e) => setWeights({ ...weights, R: Number(e.target.value) })}
+                className="w-full accent-purple-400 cursor-pointer"
+              />
+              <p className="text-[11px] text-slate-500 mt-0.5">Existing loan funds, dockets, or templates ready</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Filters & Sort Controls */}
+        <div className="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search initiatives, agencies (PUCT, SECO, GLO, TCEQ)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={areaFilter}
+              onChange={(e) => setAreaFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+            >
+              <option value="All">All Policy Areas</option>
+              <option value="Clean Electricity Affordability">Clean Electricity Affordability</option>
+              <option value="Climate Budget & Finance">Climate Budget & Finance</option>
+              <option value="Methane">Methane & Stranded Gas</option>
+              <option value="Clean Transportation">Clean Transportation</option>
+              <option value="Insurance">Insurance & Resilience</option>
+            </select>
+
+            <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg p-1">
+              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 ml-2 mr-1" />
+              {[
+                { key: 'roe', label: 'ROE Rank' },
+                { key: 'ev', label: 'Expected Value' },
+                { key: 'pWin', label: 'Win Prob %' },
+                { key: 'impactM', label: 'Gross Impact' }
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setSortBy(tab.key as typeof sortBy)}
+                  className={`px-2.5 py-1 rounded text-xs font-medium transition ${
+                    sortBy === tab.key
+                      ? 'bg-emerald-500 text-slate-950 font-semibold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Main Interactive Table */}
+        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-slate-950/90 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                  <th className="py-3.5 px-3 text-center">ROE Rank</th>
+                  <th className="py-3.5 px-3 min-w-[240px]">Executive Initiative & Venue</th>
+                  <th className="py-3.5 px-2 text-center">Legal (L)</th>
+                  <th className="py-3.5 px-2 text-center">Align (D)</th>
+                  <th className="py-3.5 px-2 text-center">Friction (F)</th>
+                  <th className="py-3.5 px-2 text-center">Ready (R)</th>
+                  <th className="py-3.5 px-3 text-right">Win Prob</th>
+                  <th className="py-3.5 px-3 text-right">Mid Impact</th>
+                  <th className="py-3.5 px-3 text-right">Expected Val</th>
+                  <th className="py-3.5 px-2 text-center">Effort (E)</th>
+                  <th className="py-3.5 px-3 text-right text-emerald-400">ROE Index</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70 text-xs">
+                {computedList.map((item) => (
+                  <tr
+                    key={item.id}
+                    onClick={() => setSelectedInitiative(item)}
+                    className="hover:bg-slate-800/50 transition cursor-pointer group"
+                  >
+                    <td className="py-3 px-3 text-center">
+                      <span
+                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-xs ${
+                          item.roeRank <= 3
+                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                            : item.roeRank <= 6
+                            ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                            : 'bg-slate-800 text-slate-400'
+                        }`}
+                      >
+                        #{item.roeRank}
+                      </span>
+                    </td>
+
+                    <td className="py-3 px-3">
+                      <div className="font-semibold text-slate-100 group-hover:text-emerald-400 transition">
+                        {item.title}
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
+                        <span>{item.venue}</span>
+                        <span className="text-slate-600">•</span>
+                        <span className="text-sky-400/90">{item.policyArea}</span>
+                      </div>
+                    </td>
+
+                    {(['L', 'D', 'F', 'R'] as const).map((factor) => (
+                      <td
+                        key={factor}
+                        className="py-3 px-2 text-center"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={item[factor]}
+                          onChange={(e) =>
+                            updateField(
+                              item.id,
+                              factor,
+                              Math.min(100, Math.max(0, Number(e.target.value)))
+                            )
+                          }
+                          className="w-12 bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-center text-slate-200 focus:border-emerald-500 focus:outline-none"
+                        />
+                      </td>
+                    ))}
+
+                    <td className="py-3 px-3 text-right font-bold text-amber-400">
+                      {(item.pWin * 100).toFixed(1)}%
+                    </td>
+
+                    <td className="py-3 px-3 text-right text-slate-300">
+                      ${item.impactM.toLocaleString()}M
+                    </td>
+
+                    <td className="py-3 px-3 text-right font-semibold text-sky-400">
+                      ${item.evM.toFixed(0)}M/yr
+                    </td>
+
+                    <td
+                      className="py-3 px-2 text-center"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <input
+                        type="number"
+                        min={1}
+                        max={5}
+                        step={0.5}
+                        value={item.effort}
+                        onChange={(e) =>
+                          updateField(
+                            item.id,
+                            'effort',
+                            Math.min(5, Math.max(1, Number(e.target.value)))
+                          )
+                        }
+                        className="w-12 bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-center text-purple-300 focus:border-purple-500 focus:outline-none"
+                      />
+                    </td>
+
+                    <td className="py-3 px-3 text-right font-bold text-emerald-400 text-sm">
+                      {item.roe.toFixed(1)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="bg-slate-950/70 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+            <span className="flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-emerald-400" />
+              Click any row to inspect Problem, Executive Solution, Beneficiaries & Strategic Rationale. Edit L, D, F, R, or Effort inline to test scenarios.
+            </span>
+          </div>
+        </div>
+
+        {/* Detail Drawer / Modal */}
+        {selectedInitiative && (
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setSelectedInitiative(null)}
+          >
+            <div
+              className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    {selectedInitiative.policyArea}
+                  </span>
+                  <h3 className="text-xl font-bold text-white mt-1">
+                    {selectedInitiative.title}
+                  </h3>
+                  <p className="text-xs text-sky-400 mt-1">{selectedInitiative.venue}</p>
+                </div>
+                <button
+                  onClick={() => setSelectedInitiative(null)}
+                  className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-xs leading-relaxed">
+                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+                  <div className="font-semibold text-rose-400 uppercase tracking-wider mb-1">
+                    Problem Statement
+                  </div>
+                  <p className="text-slate-300">{selectedInitiative.problem}</p>
+                </div>
+
+                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+                  <div className="font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+                    Executive-Branch Action / Solution
+                  </div>
+                  <p className="text-slate-200">{selectedInitiative.solution}</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+                    <div className="font-semibold text-sky-400 uppercase tracking-wider mb-1">
+                      Who It Helps
+                    </div>
+                    <p className="text-slate-300">{selectedInitiative.whoItHelps}</p>
+                  </div>
+                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+                    <div className="font-semibold text-amber-400 uppercase tracking-wider mb-1">
+                      Sabermetric Rationale
+                    </div>
+                    <p className="text-slate-300">{selectedInitiative.rationale}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Add Custom Initiative Modal */}
+        {showAddModal && (
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setShowAddModal(false)}
+          >
+            <form
+              onSubmit={handleAddInitiative}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 className="text-lg font-bold text-white">Add Executive Initiative</h3>
+                <button
+                  type="button"
+                  onClick={() => setShowAddModal(false)}
+                  className="p-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                <div>
+                  <label className="block text-slate-300 mb-1">Initiative Title *</label>
+                  <input
+                    required
+                    type="text"
+                    value={newForm.title}
+                    onChange={(e) => setNewForm({ ...newForm, title: e.target.value })}
+                    placeholder="e.g., ERCOT Grid-Forming Inverter Fast-Track Rule"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-slate-300 mb-1">Policy Area</label>
+                    <input
+                      type="text"
+                      value={newForm.policyArea}
+                      onChange={(e) => setNewForm({ ...newForm, policyArea: e.target.value })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Lead Venue / Agency</label>
+                    <input
+                      type="text"
+                      value={newForm.venue}
+                      onChange={(e) => setNewForm({ ...newForm, venue: e.target.value })}
+                      placeholder="e.g., PUCT / SECO"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-slate-300 mb-1">Legal L (0-100)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={newForm.L}
+                      onChange={(e) => setNewForm({ ...newForm, L: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Alignment D (0-100)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={newForm.D}
+                      onChange={(e) => setNewForm({ ...newForm, D: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Low Friction F (0-100)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={newForm.F}
+                      onChange={(e) => setNewForm({ ...newForm, F: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-slate-300 mb-1">Readiness R (0-100)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={newForm.R}
+                      onChange={(e) => setNewForm({ ...newForm, R: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Mid Impact ($M/yr)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      value={newForm.impactM}
+                      onChange={(e) => setNewForm({ ...newForm, impactM: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 mb-1">Effort E (1.0 - 5.0)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={5}
+                      step={0.5}
+                      value={newForm.effort}
+                      onChange={(e) => setNewForm({ ...newForm, effort: Number(e.target.value) })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-slate-300 mb-1">Executive Solution Summary</label>
+                  <textarea
+                    rows={2}
+                    value={newForm.solution}
+                    onChange={(e) => setNewForm({ ...newForm, solution: e.target.value })}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddModal(false)}
+                  className="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs"
+                >
+                  Add to Matrix
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
