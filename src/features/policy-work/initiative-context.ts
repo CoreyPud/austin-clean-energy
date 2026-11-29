@@ -1,4 +1,6 @@
-export const GHG_SOURCE = 'Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.2.xlsx';
+import source from './initiatives-v2.5.json';
+
+export const GHG_SOURCE = 'Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.5.xlsx';
 export const GHG_SHEET = 'Moneyball Probability & ROE';
 
 export interface InitiativeContext {
@@ -14,7 +16,7 @@ export interface InitiativeContext {
 
 // Financial descriptions interpret the supplied initiative narratives, not a cost ledger.
 // GHG values and key stakeholders reproduce the supplied workbook; risk-adjusted GHG uses its capture-adjusted baseline.
-export const INITIATIVE_CONTEXT: Record<number, InitiativeContext> = {
+const FINANCIAL_CONTEXT: Record<number, InitiativeContext> = {
   9: {
     mechanism: 'Enabling policy / downstream impact',
     moneyFrom: 'No single funding source: agency appointments enable downstream energy and grid policies.',
@@ -166,6 +168,21 @@ export const INITIATIVE_CONTEXT: Record<number, InitiativeContext> = {
     sourceRow: 26,
   },
 };
+
+export const INITIATIVE_CONTEXT: Record<number, InitiativeContext> = Object.fromEntries(source.map((record) => {
+  const financial = FINANCIAL_CONTEXT[record.id] ?? (record.id === 16 ? {
+    mechanism: 'Avoided transmission costs / cost allocation',
+    moneyFrom: 'Avoided speculative transmission rate-basing; triggering large loads fund dedicated infrastructure costs.',
+    moneyTo: 'Ratepayers retain potential bill savings; infrastructure providers receive upgrade funding from the responsible loads.',
+    accountingNote: 'Avoided costs and allocation changes can overlap the large-load tariff initiative; GETs and BESS investment costs are not subtracted.',
+  } : {
+    mechanism: 'Wholesale savings / avoided interconnection delays',
+    moneyFrom: 'Lower wholesale clearing prices, reduced renewable curtailment, and avoided distribution upgrade delays; funding for GETs and generation is not itemized.',
+    moneyTo: 'Electricity consumers receive potential cost relief; clean generators, school/commercial hosts, and developers benefit from faster energization.',
+    accountingNote: 'Not a new grant or guaranteed bill reduction; equipment, interconnection, and compliance costs are not deducted, and benefits may overlap other grid initiatives.',
+  });
+  return [record.id, { ...financial, ghgMid: record.ghgMid, ghgRiskAdjusted: record.ghgRiskAdjusted, keyStakeholders: record.keyStakeholders, sourceRow: record.sourceRow }];
+}));
 
 export function formatGhg(value: number | undefined) {
   return value === undefined ? 'Not supplied' : value.toFixed(2);

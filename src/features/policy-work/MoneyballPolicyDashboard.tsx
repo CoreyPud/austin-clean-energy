@@ -17,272 +17,18 @@ import { Slider } from '@/components/ui/slider';
 import { MetricHelp, PolicyMethodology } from './MetricHelp';
 import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiative-context';
 
-export interface Initiative {
-  id: number;
-  title: string;
-  policyArea: string;
-  venue: string;
-  L: number; // Legal Authority (0-100)
-  D: number; // Decision-Maker Alignment (0-100)
-  F: number; // Low Opposition Friction (0-100)
-  R: number; // Operational Readiness (0-100)
-  impactM: number; // Midpoint Annual Dollar Impact ($M/yr)
-  effort: number; // Launch Effort & Cost Score (1.0 - 5.0)
-  problem: string;
-  solution: string;
-  whoItHelps: string;
-  rationale: string;
-}
-
-const INITIAL_INITIATIVES: Initiative[] = [
-  {
-    id: 9,
-    title: 'Strategic Agency Appointments (TCEQ Chair & PUCT/ERCOT Boards)',
-    policyArea: 'Climate Budget & Finance / Governance',
-    venue: 'Office of the Governor (Gov-elect Gina Hinojosa)',
-    L: 95,
-    D: 95,
-    F: 60,
-    R: 90,
-    impactM: 5000.0,
-    effort: 1.5,
-    problem: 'Legacy agency leadership has slowed air-permitting enforcement, industrial water oversight, and distributed clean-energy integration.',
-    solution: 'Appoint reform-minded leaders to the TCEQ Chairmanship (opening Aug 2027) and vacant PUCT/ERCOT board seats.',
-    whoItHelps: 'All 31M+ Texans affected by air quality, water availability, and electricity reliability/rates.',
-    rationale: 'Highest-leverage executive action (#1 ROE): unlocks $5B+ in downstream clean energy and grid modernization alignment with minimal direct staff cost.'
-  },
-  {
-    id: 1,
-    title: 'Day-One Ratepayer & Grid Affordability Executive Directive',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'Office of the Governor (Gov-elect Gina Hinojosa)',
-    L: 95,
-    D: 98,
-    F: 70,
-    R: 95,
-    impactM: 2250.0,
-    effort: 1.5,
-    problem: 'Hyperscale data centers and industrial loads threaten to socialize billions in new transmission costs onto residential ratepayers.',
-    solution: 'Issue a Day-One Executive Directive instructing PUCT and ERCOT to prioritize large-load cost allocation and audit retail bill-credit pricing traps.',
-    whoItHelps: '11M+ Texas residential households (~26M+ residents) and small businesses across ERCOT.',
-    rationale: 'Single-executive Day-One directive requiring zero new legislation and minimal staff cost; sets PUCT/ERCOT priorities immediately.'
-  },
-  {
-    id: 10,
-    title: "Governor's Economic Development (EDT / JETI) Clean Power & Water Criteria",
-    policyArea: 'Climate Budget & Finance',
-    venue: "Governor's Office of Economic Development & Tourism (EDT)",
-    L: 88,
-    D: 92,
-    F: 60,
-    R: 80,
-    impactM: 1000.0,
-    effort: 2.0,
-    problem: 'State economic development grants and JETI tax abatements subsidize massive data center/industrial projects without clean energy or water safeguards.',
-    solution: 'Update EDT and JETI grant/incentive scoring criteria to require clean-energy matching, closed-loop cooling, and ERCOT curtailment participation.',
-    whoItHelps: '15M+ Texans in fast-growing industrial and water-stressed metro/rural corridors.',
-    rationale: 'Administrative scoring update to state incentive grants; requires clean power matching and closed-loop cooling with low launch cost.'
-  },
-  {
-    id: 2,
-    title: 'Large-Load & Data Center "Pay-Their-Own-Way" Tariff Rules',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'Public Utility Commission of Texas (PUCT) & ERCOT',
-    L: 85,
-    D: 80,
-    F: 55,
-    R: 80,
-    impactM: 2000.0,
-    effort: 4.0,
-    problem: 'Under current Transmission Cost of Service (TCOS) rules, 75MW+ data center interconnections socialize high-voltage grid build-out costs across retail ratepayers.',
-    solution: 'Revise PUCT TCOS recovery and large-load interconnection rules so 75MW+ loads fund dedicated transmission upgrades and co-located clean generation/BESS.',
-    whoItHelps: '11M+ ERCOT residential accounts and ~1.5M small commercial meters.',
-    rationale: 'Massive dollar impact ($2.0B/yr) under existing PURA/SB 6 authority, though it requires contested PUCT tariff litigation against hyperscale intervenors.'
-  },
-  {
-    id: 3,
-    title: 'Standardized VPP & K–12 School/Commercial BESS Market Rules',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'PUCT, ERCOT & Municipal Utilities (Austin Energy, CPS Energy)',
-    L: 85,
-    D: 82,
-    F: 75,
-    R: 75,
-    impactM: 1400.0,
-    effort: 3.0,
-    problem: 'Distributed batteries at homes, schools, and businesses sit idle or face friction participating in ERCOT wholesale/ancillary markets during summer peaks.',
-    solution: 'Finalize standardized PUCT/ERCOT Virtual Power Plant (VPP) aggregation protocols and municipal VPP tariffs to dispatch distributed BESS during top 100 peak hours.',
-    whoItHelps: '11M+ households (lower wholesale peaks), 1,200+ school districts, and 50,000+ BESS owners.',
-    rationale: 'Strong ratepayer and school support paired with active ERCOT aggregation protocols; moderate technical rulemaking lift.'
-  },
-  {
-    id: 4,
-    title: 'SECO Direct-Pay Bridge Loan Facility for K–12 Schools & Cities',
-    policyArea: 'Climate Budget & Finance',
-    venue: 'Texas Comptroller (Sarah Eckhardt) / SECO',
-    L: 92,
-    D: 95,
-    F: 85,
-    R: 85,
-    impactM: 525.0,
-    effort: 2.0,
-    problem: 'Public school districts and cities qualify for 30–50% IRS Sec. 6417 Direct Pay cash rebates on solar+BESS, but lack upfront capital to bridge the 12–18 month IRS lag.',
-    solution: 'Dedicate revolving funds inside SECO LoanSTAR to provide 0%–2% short-term bridge loans repaid via IRS Direct Pay checks, with net CapEx paid from Day-1 bill savings.',
-    whoItHelps: '5.5M Texas K–12 public school students, ~1,200 school districts, and local taxpayers.',
-    rationale: 'Unilateral Comptroller administrative rule inside existing LoanSTAR revolving fund; 90.5% Win Probability with strong school board backing.'
-  },
-  {
-    id: 5,
-    title: 'Ban Deceptive 1,000 kWh Bill-Credit Cliffs & Rate Transparency',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'Public Utility Commission of Texas (PUCT)',
-    L: 85,
-    D: 80,
-    F: 50,
-    R: 75,
-    impactM: 1100.0,
-    effort: 4.0,
-    problem: 'Predatory Retail Electric Provider (REP) plans advertise low rates only inside a narrow 1,000–1,250 kWh band, penalizing renters and families during hot summer AC peaks.',
-    solution: 'Enforce PUCT consumer protection rulemaking banning artificial bill-credit cliffs and mandating standardized, transparent flat or Time-of-Use (TOU) rates.',
-    whoItHelps: '8.5M competitive ERCOT residential households, renters, and fixed-income seniors.',
-    rationale: 'Clear PUCT consumer protection authority, but faces intense Retail Electric Provider (REP) lobbying and contested rulemaking.'
-  },
-  {
-    id: 11,
-    title: 'State–Muni Clean Energy, VPP & Resilience Hub Compact',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'Office of the Governor, SECO, Austin Energy, CPS Energy & Major Cities',
-    L: 95,
-    D: 92,
-    F: 88,
-    R: 85,
-    impactM: 425.0,
-    effort: 2.0,
-    problem: 'State agencies and municipal utilities operate in silos, missing opportunities to replicate municipal solar/BESS tariffs and co-fund neighborhood resilience hubs.',
-    solution: 'Launch a formal State–Municipal Compact connecting SECO/TDEM with Austin Energy, CPS Energy, and major cities to standardize VPP tariffs and equip schools as resilience hubs.',
-    whoItHelps: '14M+ residents across Austin, San Antonio, Houston, Dallas, and El Paso.',
-    rationale: 'Highest Win Probability (91.2%) because aligned municipal utilities and state offices can launch immediately via MOUs.'
-  },
-  {
-    id: 7,
-    title: 'Off-Grid Flare-to-Compute & Stranded-Gas Microgrids',
-    policyArea: 'Clean Electricity Affordability / Methane',
-    venue: 'TCEQ, Railroad Commission (RRC) & Comptroller',
-    L: 80,
-    D: 72,
-    F: 82,
-    R: 65,
-    impactM: 650.0,
-    effort: 3.0,
-    problem: 'Permian pipeline bottlenecks cause operators to flare stranded gas while 100+ MW data centers strain ERCOT; slow TCEQ permits and tax forms stall on-site capture.',
-    solution: 'Create a 30-day TCEQ Permit-by-Rule fast-track for modular generators replacing active flares, paired with a 1-page RRC/Comptroller certificate for Tax Code § 201.061.',
-    whoItHelps: '2.5M Permian/West Texas residents (cleaner air), 11M ERCOT households (grid relief), and oil/gas + compute operators.',
-    rationale: 'Rare coalition uniting oil/gas producers, AI compute builders, and ratepayers; requires multi-agency coordination across TCEQ, RRC, and Comptroller.'
-  },
-  {
-    id: 12,
-    title: 'TCEQ Transportation Electrification (TxVEMP / TERP) Acceleration',
-    policyArea: 'Clean Transportation',
-    venue: 'Texas Commission on Environmental Quality (TCEQ)',
-    L: 90,
-    D: 70,
-    F: 75,
-    R: 80,
-    impactM: 450.0,
-    effort: 2.5,
-    problem: 'Hundreds of millions in Volkswagen Settlement (TxVEMP) and TERP heavy-duty clean transportation grants suffer from slow application cycles and payout bottlenecks.',
-    solution: 'Streamline TCEQ grant scoring and fast-track payouts for electric school buses, municipal transit fleets, and port drayage trucks along I-35, I-10, and I-45.',
-    whoItHelps: '12M+ Texans living near major highway freight corridors and ports, plus school districts.',
-    rationale: 'Funds are already appropriated; administrative grant-scoring and payout speedups require moderate agency staff coordination.'
-  },
-  {
-    id: 13,
-    title: 'State SmartBuy / BuyBoard Turnkey Solar+BESS & EV Procurement',
-    policyArea: 'Climate Budget & Finance / Clean Transportation',
-    venue: 'Texas Comptroller (SmartBuy / DIR) & TASB BuyBoard',
-    L: 92,
-    D: 92,
-    F: 85,
-    R: 80,
-    impactM: 175.0,
-    effort: 1.5,
-    problem: 'Smaller school districts and rural cities pay 20–30% extra in soft costs because they lack in-house engineers to run complex solar+BESS and EV fleet RFPs.',
-    solution: 'Establish pre-competed, standardized statewide cooperative procurement contracts with transparent $/W pricing, Domestic Content tax-bonus verification, and TCO scoring.',
-    whoItHelps: '800+ rural and mid-sized school districts and 254 Texas counties.',
-    rationale: 'Low-effort cooperative contracting upgrade eliminating 20–30% soft costs for rural ISDs and counties.'
-  },
-  {
-    id: 15,
-    title: 'Insurance & Climate Resilience: Fortified Roof & BESS Credits',
-    policyArea: 'Insurance & Climate Resilience',
-    venue: 'Texas Department of Insurance (TDI) & TDEM',
-    L: 70,
-    D: 60,
-    F: 55,
-    R: 60,
-    impactM: 650.0,
-    effort: 4.5,
-    problem: 'Surging Texas homeowners insurance premiums driven by hail, wind, and grid outages fail to discount homes equipped with fortified roofs and backup solar+storage.',
-    solution: 'Issue TDI actuarial guidance encouraging property insurers to offer discounts for IBHS Fortified roofs and islandable solar+BESS paired with TDEM mitigation grants.',
-    whoItHelps: '6.5M+ Texas owner-occupied households facing rising property insurance premiums.',
-    rationale: 'Heavy property-insurer lobbying and statutory limits on mandatory rate discounts make this a higher-effort, lower-odds play for a 1-year contract.'
-  },
-  {
-    id: 14,
-    title: 'RRC Orphaned & High-Leaking Marginal Well Prioritization',
-    policyArea: 'Methane / Environmental Remediation',
-    venue: 'Railroad Commission of Texas (Commissioner-elect Jon Rosenthal)',
-    L: 75,
-    D: 45,
-    F: 70,
-    R: 75,
-    impactM: 300.0,
-    effort: 3.5,
-    problem: 'Tens of thousands of inactive and orphaned wells leak chronic methane and threaten groundwater, while plugging programs often lack aerial plume targeting.',
-    solution: 'Use RRC FY 2027–2031 Strategic Plan implementation and federal IIJA orphaned-well funds to target top-leaking wells via infrared/aerial plume data and SB 1150 bonding.',
-    whoItHelps: '3M+ rural landowners, agricultural producers, groundwater districts, and oilfield communities.',
-    rationale: 'Lower win probability (65.0%) because Rosenthal is 1 of 3 commissioners until future cycles; relies on persuasion and IIJA targeting.'
-  },
-  {
-    id: 8,
-    title: 'Enforce & Expand Zero-Routine-Flaring Lease Rules on State Lands',
-    policyArea: 'Climate Budget & Finance / Methane',
-    venue: 'Texas General Land Office (Land Commissioner-elect Benjamin Flores)',
-    L: 95,
-    D: 95,
-    F: 68,
-    R: 85,
-    impactM: 85.0,
-    effort: 1.5,
-    problem: 'Routine flaring and venting on state mineral leases wastes public school royalty revenue and releases potent near-term methane pollution.',
-    solution: 'Tighten GLO lease-extension approvals to deny Statewide Rule 32 flaring exceptions on 13M acres of state lands unless operators connect to pipelines or deploy on-site capture.',
-    whoItHelps: '5.5M Texas public school students (Permanent School Fund beneficiaries) and Permian/Gulf Coast communities.',
-    rationale: 'Direct contractual/mineral-lease authority over 13M state acres; very low effort to tighten lease-extension rules.'
-  },
-  {
-    id: 6,
-    title: '30-Day Fast-Track Interconnection for Public Schools & Munis',
-    policyArea: 'Clean Electricity Affordability',
-    venue: 'PUCT & Municipal Utilities (Austin Energy, CPS Energy)',
-    L: 80,
-    D: 78,
-    F: 65,
-    R: 70,
-    impactM: 112.5,
-    effort: 3.0,
-    problem: 'Public school and municipal solar+storage projects under 2 MW face multi-month utility engineering reviews, custom study fees, and punitive demand charges.',
-    solution: 'Mandate a binding 30-day fast-track interconnection review, standardized agreement, and storage-friendly TOU tariffs for public schools and local governments.',
-    whoItHelps: '5.5M K–12 students and municipal facility users statewide.',
-    rationale: 'Achievable via PUCT/muni interconnection tariff updates; strongest when bundled with VPP and SECO LoanSTAR bridge financing.'
-  }
-];
+import { Button } from '@/components/ui/button';
+import { INITIAL_INITIATIVES, DEFAULT_WEIGHTS, DEFAULT_CAPTURE_PENALTY, scoreInitiative, directGhgTotal, type Initiative } from './policy-model';
+import { PolicyScatter } from './PolicyScatter';
 
 export default function MoneyballPolicyDashboard() {
   const [initiatives, setInitiatives] = useState<Initiative[]>(INITIAL_INITIATIVES);
-  const [weights, setWeights] = useState({ L: 35, D: 30, F: 20, R: 15 });
+  const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
+  const [capturePenalty, setCapturePenalty] = useState(DEFAULT_CAPTURE_PENALTY);
+  const [view, setView] = useState<'table' | 'scatter'>('table');
   const [searchQuery, setSearchQuery] = useState('');
   const [areaFilter, setAreaFilter] = useState('All');
-  const [sortBy, setSortBy] = useState<'roe' | 'ev' | 'pWin' | 'impactM'>('roe');
+  const [sortBy, setSortBy] = useState<'roe' | 'evM' | 'adjustedPWin' | 'impactM'>('roe');
   const [selectedInitiative, setSelectedInitiative] = useState<Initiative | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const topScrollRef = useRef<HTMLDivElement>(null);
@@ -299,7 +45,7 @@ export default function MoneyballPolicyDashboard() {
     const observer = new ResizeObserver(updateWidth);
     observer.observe(table);
     return () => observer.disconnect();
-  }, []);
+  }, [view]);
 
   const handleTopScroll = () => {
     if (syncingScrollRef.current === 'table') return;
@@ -343,18 +89,7 @@ export default function MoneyballPolicyDashboard() {
   const weightSum = weights.L + weights.D + weights.F + weights.R;
 
   const computedList = useMemo(() => {
-    const norm = weightSum > 0 ? weightSum : 100;
-    const enriched = initiatives.map((item) => {
-      const pWin =
-        (item.L * (weights.L / norm) +
-          item.D * (weights.D / norm) +
-          item.F * (weights.F / norm) +
-          item.R * (weights.R / norm)) /
-        100;
-      const evM = pWin * item.impactM;
-      const roe = item.effort > 0 ? evM / item.effort : 0;
-      return { ...item, pWin, evM, roe };
-    });
+    const enriched = initiatives.map((item) => scoreInitiative(item, weights, capturePenalty));
 
     // Assign ROE Rank based on overall ROE
     const sortedByRoe = [...enriched].sort((a, b) => b.roe - a.roe);
@@ -374,20 +109,20 @@ export default function MoneyballPolicyDashboard() {
         return matchesArea && matchesSearch;
       })
       .sort((a, b) => b[sortBy] - a[sortBy]);
-  }, [initiatives, weights, weightSum, searchQuery, areaFilter, sortBy]);
+  }, [initiatives, weights, weightSum, searchQuery, areaFilter, sortBy, capturePenalty]);
 
   const portfolioStats = useMemo(() => {
     const totalImpact = computedList.reduce((sum, i) => sum + i.impactM, 0);
     const totalEv = computedList.reduce((sum, i) => sum + i.evM, 0);
     const avgPWin =
       computedList.length > 0
-        ? (computedList.reduce((sum, i) => sum + i.pWin, 0) / computedList.length) * 100
+        ? (computedList.reduce((sum, i) => sum + i.adjustedPWin, 0) / computedList.length) * 100
         : 0;
     const avgEffort =
       computedList.length > 0
         ? computedList.reduce((sum, i) => sum + i.effort, 0) / computedList.length
         : 0;
-    return { totalImpact, totalEv, avgPWin, avgEffort };
+    return { totalImpact, totalEv, avgPWin, avgEffort, directGhg: directGhgTotal(computedList) };
   }, [computedList]);
 
   const updateField = (id: number, field: keyof Initiative, value: number) => {
@@ -401,7 +136,8 @@ export default function MoneyballPolicyDashboard() {
 
   const resetDefaults = () => {
     setInitiatives(INITIAL_INITIATIVES);
-    setWeights({ L: 35, D: 30, F: 20, R: 15 });
+    setWeights(DEFAULT_WEIGHTS);
+    setCapturePenalty(DEFAULT_CAPTURE_PENALTY);
     setSearchQuery('');
     setAreaFilter('All');
     setSortBy('roe');
@@ -439,6 +175,7 @@ export default function MoneyballPolicyDashboard() {
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
               <Trophy className="w-4 h-4" />
               <span>{" PROBABILITY & RETURN-ON-EFFORT (ROE) MATRIX"}</span>
+              <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs">v2.5</span>
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               2027 Texas Executive-Branch Climate Strategy
@@ -449,25 +186,25 @@ export default function MoneyballPolicyDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <button
+            <Button
               onClick={() => setShowAddModal(true)}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition"
             >
               <Plus className="w-4 h-4" />
               Add Initiative
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={resetDefaults}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-muted hover:bg-muted/80 text-foreground font-medium text-sm border border-border transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Baseline
-            </button>
+            </Button>
           </div>
         </div>
 
         {/* KPI Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
               <MetricHelp metric="totalImpact">Unadjusted Annual Impact Pool</MetricHelp>
@@ -481,18 +218,18 @@ export default function MoneyballPolicyDashboard() {
 
           <div className="bg-card border border-primary/30 rounded-xl p-4">
             <div className="flex items-center justify-between text-sm text-primary">
-              <MetricHelp metric="totalEv">Risk-Adjusted Expected Value (EV)</MetricHelp>
+              <MetricHelp metric="totalEv">Capture-Adjusted Expected Value (EV)</MetricHelp>
               <TrendingUp className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-bold text-primary mt-1.5">
               ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
             </div>
-            <div className="text-sm text-muted-foreground mt-1">Probability-weighted annual savings & capital</div>
+            <div className="text-sm text-muted-foreground mt-1">Opposition-discounted gross impact; costs not deducted</div>
           </div>
 
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <MetricHelp metric="avgPWin">Portfolio Avg Win Probability</MetricHelp>
+              <MetricHelp metric="avgPWin">Avg Capture-Adjusted Win Probability</MetricHelp>
               <CheckCircle2 className="w-4 h-4 text-accent" />
             </div>
             <div className="text-2xl font-bold text-foreground mt-1.5">
@@ -511,6 +248,16 @@ export default function MoneyballPolicyDashboard() {
             </div>
             <div className="text-sm text-muted-foreground mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
           </div>
+          <div className="rounded-lg border border-border bg-card p-4">
+            <div className="text-sm text-muted-foreground">Total Initiatives</div>
+            <div className="mt-1.5 text-2xl font-bold">{computedList.length}</div>
+            <div className="mt-1 text-sm text-muted-foreground">Current search and policy-area selection</div>
+          </div>
+          <div className="rounded-lg border border-border bg-card p-4">
+            <MetricHelp metric="directGhg">Direct Emissions Impact</MetricHelp>
+            <div className="mt-1.5 text-2xl font-bold">{portfolioStats.directGhg.toFixed(2)} <span className="text-sm font-normal text-muted-foreground">MMT CO₂e/yr</span></div>
+            <div className="mt-1 text-sm text-muted-foreground">Excludes overlapping agency-appointments umbrella</div>
+          </div>
         </div>
 
         {/* Sabermetric Weight Calibration Bar */}
@@ -519,7 +266,7 @@ export default function MoneyballPolicyDashboard() {
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
-                Moneyball Formula Weights: P(Win) = w₁L + w₂D + w₃F + w₄R
+                Moneyball Formula Weights: P(Base) = w₁L + w₂D + w₃F + w₄R
               </h2>
             </div>
             <span
@@ -604,6 +351,11 @@ export default function MoneyballPolicyDashboard() {
           </div>
         </div>
 
+        <div className="space-y-2 border-t border-border pt-4">
+          <div className="flex items-center justify-between gap-3"><MetricHelp metric="capturePenalty">Vested-Interest Penalty (α)</MetricHelp><span className="font-semibold">{capturePenalty.toFixed(2)}</span></div>
+          <Slider aria-label="Vested-interest penalty" min={0} max={1} step={0.05} value={[capturePenalty]} onValueChange={([value]) => setCapturePenalty(value)} className="max-w-md" />
+        </div>
+
         {/* Filters & Sort Controls */}
         <div className="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
           <div className="relative flex-1 max-w-md">
@@ -635,12 +387,13 @@ export default function MoneyballPolicyDashboard() {
               <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground ml-2 mr-1" />
               {[
                 { key: 'roe', label: 'ROE Rank' },
-                { key: 'ev', label: 'Expected Value' },
-                { key: 'pWin', label: 'Win Prob %' },
+                { key: 'evM', label: 'Expected Value' },
+                { key: 'adjustedPWin', label: 'Win Prob %' },
                 { key: 'impactM', label: 'Gross Impact' }
               ].map((tab) => (
-                <button
+                <Button
                   key={tab.key}
+                  variant={sortBy === tab.key ? 'default' : 'ghost'}
                   onClick={() => setSortBy(tab.key as typeof sortBy)}
                   className={`px-2.5 py-1 rounded text-sm font-medium transition ${
                     sortBy === tab.key
@@ -649,14 +402,20 @@ export default function MoneyballPolicyDashboard() {
                   }`}
                 >
                   {tab.label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
         </div>
 
+        <div className="flex gap-2" aria-label="Policy views">
+          <Button variant={view === 'table' ? 'default' : 'outline'} onClick={() => setView('table')}>Ranking table</Button>
+          <Button variant={view === 'scatter' ? 'default' : 'outline'} onClick={() => setView('scatter')}>EV vs. opposition</Button>
+        </div>
+        {view === 'scatter' && <PolicyScatter items={computedList} onSelect={setSelectedInitiative} />}
+
         {/* Main Interactive Table */}
-        <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
+        <div className={`bg-card border border-border rounded-xl shadow-sm overflow-hidden ${view === 'table' ? '' : 'hidden'}`}>
           <div
             ref={topScrollRef}
             onScroll={handleTopScroll}
@@ -679,9 +438,11 @@ export default function MoneyballPolicyDashboard() {
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="R">Ready (R)</MetricHelp></th>
-                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="pWin">Win Prob</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="pWin">Base Win Prob</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="vestedRisk">Vested Risk</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="adjustedPWin">Capture-Adj. Win</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="impactM">Gross Impact</MetricHelp></th>
-                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ev">Expected Val</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ev">Capture-Adj. EV</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ghgMid">GHG Midpoint</MetricHelp><div className="mt-1 normal-case font-normal">MMT CO₂e/yr</div></th>
@@ -749,6 +510,10 @@ export default function MoneyballPolicyDashboard() {
                       {(item.pWin * 100).toFixed(1)}%
                     </td>
 
+                    <td className="border-b border-border py-3 px-3 text-right" onClick={(event) => event.stopPropagation()}>
+                      <input aria-label={`Vested-interest risk for ${item.title}`} type="number" min={0} max={100} value={Math.round((item.vestedRisk ?? 0) * 100)} onChange={(event) => updateField(item.id, 'vestedRisk', Math.min(100, Math.max(0, Number(event.target.value))) / 100)} className="w-16 rounded border border-border bg-background px-2 py-1 text-right" />
+                    </td>
+                    <td className="border-b border-border py-3 px-3 text-right font-semibold">{(item.adjustedPWin * 100).toFixed(1)}%</td>
                     <td className="border-b border-border py-3 px-3 text-right text-foreground">
                       ${item.impactM.toLocaleString()}M
                     </td>
@@ -824,13 +589,13 @@ export default function MoneyballPolicyDashboard() {
                   </h3>
                   <p className="text-sm text-secondary mt-1">{selectedInitiative.venue}</p>
                 </div>
-                <button
+                <Button
                   aria-label="Close initiative details"
                   onClick={() => setSelectedInitiative(null)}
                   className="rounded-md bg-muted p-1.5 text-muted-foreground hover:text-foreground"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
 
               <div className="space-y-3 text-sm leading-relaxed">
@@ -856,6 +621,15 @@ export default function MoneyballPolicyDashboard() {
                   <p className="text-foreground whitespace-pre-line">
                     {INITIATIVE_CONTEXT[selectedInitiative.id]?.keyStakeholders ?? 'Not supplied'}
                   </p>
+                </div>
+                <div className="space-y-2 border-b border-border pb-4">
+                  <h4 className="font-semibold">Execution Sprint / First Milestone (2027)</h4>
+                  <p>{selectedInitiative.timeline ?? 'Not supplied'}</p>
+                  <h4 className="font-semibold">Annual Impact Range</h4>
+                  <p>{selectedInitiative.impactRange ?? 'Not supplied'}</p>
+                  <h4 className="font-semibold">Source Emissions Context</h4>
+                  <p>{selectedInitiative.emissionsNote ?? 'Not supplied'}</p>
+                  <p className="text-xs text-muted-foreground">Strategic rationale below reproduces the workbook narrative; any rank mentioned there is source text, not the current calculated rank. Dates and policy assumptions are source claims, not verified eligibility guidance.</p>
                 </div>
                 <div className="bg-background border border-border rounded-xl p-3.5">
                   <div className="font-semibold text-destructive uppercase tracking-wider mb-1">
@@ -906,14 +680,14 @@ export default function MoneyballPolicyDashboard() {
             >
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <h3 className="text-lg font-bold text-foreground">Add Executive Initiative</h3>
-                <button
+                <Button
                   type="button"
                   aria-label="Close add initiative form"
                   onClick={() => setShowAddModal(false)}
                   className="rounded-md bg-muted p-1 text-muted-foreground hover:text-foreground"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
 
               <div className="space-y-3 text-sm">
@@ -1035,19 +809,19 @@ export default function MoneyballPolicyDashboard() {
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <button
+                <Button
                   type="button"
                   onClick={() => setShowAddModal(false)}
                   className="px-4 py-2 rounded-md bg-muted text-foreground text-sm"
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
                   className="px-4 py-2 rounded-md bg-primary text-primary-foreground font-semibold text-sm"
                 >
                   Add to Matrix
-                </button>
+                </Button>
               </div>
             </form>
           </div>

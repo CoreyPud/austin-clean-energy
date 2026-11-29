@@ -18,3 +18,6 @@
 - [x] Import the supplied midpoint and risk-adjusted GHG estimates with source and methodology notes.
 - [x] Test source mappings and verify dashboard details on desktop and mobile; commit changes.
 - [x] Rename the public URL to /texas-climate-policy, preserving the old link and updating navigation and sitemaps.
+- [x] Update policy inputs, capture-adjusted scoring, stakeholders, and emissions from the v2.5 workbook.
+- [x] Include all 17 initiatives in summary totals, filters, ranking, and the EV/opposition scatter view.
+- [x] Test source mappings and verify table controls and policy details; commit changes.
