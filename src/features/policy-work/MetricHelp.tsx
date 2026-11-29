@@ -24,7 +24,17 @@ export const METRIC_HELP_DEFINITIONS = {
   totalEv: ['Portfolio expected value', 'Sum of capture-adjusted probability × midpoint annual impact for currently filtered initiatives, displayed in $B/year. Does not adjust for overlap, shared dependencies, or mixed impact types.'],
   avgPWin: ['Average win probability', 'Simple, equally weighted average of capture-adjusted win scores for currently filtered initiatives. Not weighted by dollar impact and not the probability that the whole portfolio succeeds.'],
   avgEffort: ['Average launch effort', 'Simple average of launch effort scores for currently filtered initiatives. Not a total budget, workload, or staffing estimate.'],
+  totalInitiatives: ['Initiatives in view', 'Count of initiatives matching the current search and policy-area filter, out of the 17 in the supplied workbook. No initiative is added, removed, or weighted here.'],
 } as const;
+
+export const METRIC_WHY_IT_MATTERS: Partial<Record<MetricKey, string>> = {
+  totalImpact: 'This is the size of the prize before politics. It shows how much money the executive branch could move each year, so you can see which levers are big enough to be worth organizing around.',
+  totalEv: 'This is the realistic planning number. It discounts every initiative by how likely it is to actually happen, so you can compare levers on what they are likely to deliver rather than their headline figure.',
+  avgPWin: 'This tells you how much of the plan is winnable with authority the state already has. A high average means most of it needs no new law; a low average means it depends on political change you do not control.',
+  avgEffort: 'This is the cost side of the ranking. A large impact that takes one directive is a better target than one that needs years of litigation, so effort is what tells you whether the wins come cheap.',
+  totalInitiatives: 'Every number on this page covers only what is on screen. Filter to one policy area and the totals change with it, so this tells you how much of the workbook you are actually looking at.',
+  directGhg: 'This is the climate payoff in one number. It lets you weigh pollution avoided against dollars when deciding which initiatives to push first.',
+};
 
 export type MetricKey = keyof typeof METRIC_HELP_DEFINITIONS;
 
@@ -47,6 +57,32 @@ export function MetricHelp({ metric, children }: { metric: MetricKey; children: 
         </Tooltip>
       </TooltipProvider>
     </span>
+  );
+}
+
+export function MetricCardTooltip({ metric, children }: { metric: MetricKey; children: React.ReactNode }) {
+  const [name, description] = METRIC_HELP_DEFINITIONS[metric];
+  const why = METRIC_WHY_IT_MATTERS[metric];
+  return (
+    <TooltipProvider delayDuration={150}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div tabIndex={0} className="h-full cursor-help rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            {children}
+          </div>
+        </TooltipTrigger>
+        <TooltipContent side="top" className="max-w-[min(22rem,calc(100vw-2rem))] whitespace-normal text-left text-sm font-normal normal-case tracking-normal">
+          <p className="font-semibold">{name}</p>
+          <p className="mt-1">{description}</p>
+          {why ? (
+            <p className="mt-2 border-t border-border/40 pt-2">
+              <span className="font-semibold">Why it matters: </span>
+              {why}
+            </p>
+          ) : null}
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }
 

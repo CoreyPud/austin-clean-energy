@@ -14,7 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
-import { MetricHelp, PolicyMethodology } from './MetricHelp';
+import { MetricHelp, MetricCardTooltip, PolicyMethodology } from './MetricHelp';
 import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiative-context';
 
 import { Button } from '@/components/ui/button';
@@ -223,59 +223,71 @@ export default function MoneyballPolicyDashboard() {
         {activeTab === 'overview' && <>
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <MetricHelp metric="totalImpact">Unadjusted Annual Impact Pool</MetricHelp>
-              <DollarSign className="w-4 h-4 text-secondary" />
+          <MetricCardTooltip metric="totalImpact">
+            <div className="h-full bg-card border border-border rounded-xl shadow-sm p-4">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">Unadjusted Annual Impact Pool <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></span>
+                <DollarSign className="w-4 h-4 text-secondary" />
+              </div>
+              <div className="text-2xl font-bold text-foreground mt-1.5">
+                ${(portfolioStats.totalImpact / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">Across {computedList.length} filtered executive levers</div>
             </div>
-            <div className="text-2xl font-bold text-foreground mt-1.5">
-              ${(portfolioStats.totalImpact / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
-            </div>
-            <div className="text-sm text-muted-foreground mt-1">Across {computedList.length} filtered executive levers</div>
-          </div>
+          </MetricCardTooltip>
 
-          <div className="bg-card border border-primary/30 rounded-xl p-4">
-            <div className="flex items-center justify-between text-sm text-primary">
-              <MetricHelp metric="totalEv">Capture-Adjusted Expected Value (EV)</MetricHelp>
-              <TrendingUp className="w-4 h-4 text-primary" />
+          <MetricCardTooltip metric="totalEv">
+            <div className="h-full bg-card border border-primary/30 rounded-xl p-4">
+              <div className="flex items-center justify-between text-sm text-primary">
+                <span className="inline-flex items-center gap-1.5">Capture-Adjusted Expected Value (EV) <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></span>
+                <TrendingUp className="w-4 h-4 text-primary" />
+              </div>
+              <div className="text-2xl font-bold text-primary mt-1.5">
+                ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">Opposition-discounted gross impact; costs not deducted</div>
             </div>
-            <div className="text-2xl font-bold text-primary mt-1.5">
-              ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
-            </div>
-            <div className="text-sm text-muted-foreground mt-1">Opposition-discounted gross impact; costs not deducted</div>
-          </div>
+          </MetricCardTooltip>
 
-          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <MetricHelp metric="avgPWin">Avg Capture-Adjusted Win Probability</MetricHelp>
-              <CheckCircle2 className="w-4 h-4 text-accent" />
+          <MetricCardTooltip metric="avgPWin">
+            <div className="h-full bg-card border border-border rounded-xl shadow-sm p-4">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">Avg Capture-Adjusted Win Probability <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></span>
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+              </div>
+              <div className="text-2xl font-bold text-foreground mt-1.5">
+                {portfolioStats.avgPWin.toFixed(1)}%
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">12-month administrative execution odds</div>
             </div>
-            <div className="text-2xl font-bold text-foreground mt-1.5">
-              {portfolioStats.avgPWin.toFixed(1)}%
-            </div>
-            <div className="text-sm text-muted-foreground mt-1">12-month administrative execution odds</div>
-          </div>
+          </MetricCardTooltip>
 
-          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <MetricHelp metric="avgEffort">Avg Launch Effort Score (E)</MetricHelp>
-              <Scale className="w-4 h-4 text-secondary" />
+          <MetricCardTooltip metric="avgEffort">
+            <div className="h-full bg-card border border-border rounded-xl shadow-sm p-4">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">Avg Launch Effort Score (E) <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></span>
+                <Scale className="w-4 h-4 text-secondary" />
+              </div>
+              <div className="text-2xl font-bold text-foreground mt-1.5">
+                {portfolioStats.avgEffort.toFixed(1)} <span className="text-sm font-normal text-muted-foreground">/ 5.0</span>
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
             </div>
-            <div className="text-2xl font-bold text-foreground mt-1.5">
-              {portfolioStats.avgEffort.toFixed(1)} <span className="text-sm font-normal text-muted-foreground">/ 5.0</span>
+          </MetricCardTooltip>
+          <MetricCardTooltip metric="totalInitiatives">
+            <div className="h-full rounded-xl border border-border bg-card p-4">
+              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">Total Initiatives <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></div>
+              <div className="mt-1.5 text-2xl font-bold">{computedList.length}</div>
+              <div className="mt-1 text-sm text-muted-foreground">Current search and policy-area selection</div>
             </div>
-            <div className="text-sm text-muted-foreground mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
-          </div>
-          <div className="rounded-lg border border-border bg-card p-4">
-            <div className="text-sm text-muted-foreground">Total Initiatives</div>
-            <div className="mt-1.5 text-2xl font-bold">{computedList.length}</div>
-            <div className="mt-1 text-sm text-muted-foreground">Current search and policy-area selection</div>
-          </div>
-          <div className="rounded-lg border border-border bg-card p-4">
-            <MetricHelp metric="directGhg">Direct Emissions Impact</MetricHelp>
-            <div className="mt-1.5 text-2xl font-bold">{portfolioStats.directGhg.toFixed(2)} <span className="text-sm font-normal text-muted-foreground">MMT CO₂e/yr</span></div>
-            <div className="mt-1 text-sm text-muted-foreground">Excludes overlapping agency-appointments umbrella</div>
-          </div>
+          </MetricCardTooltip>
+          <MetricCardTooltip metric="directGhg">
+            <div className="h-full rounded-xl border border-border bg-card p-4">
+              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">Direct Emissions Impact <Info className="h-3.5 w-3.5 opacity-60" aria-hidden="true" /></div>
+              <div className="mt-1.5 text-2xl font-bold">{portfolioStats.directGhg.toFixed(2)} <span className="text-sm font-normal text-muted-foreground">MMT CO₂e/yr</span></div>
+              <div className="mt-1 text-sm text-muted-foreground">Excludes overlapping agency-appointments umbrella</div>
+            </div>
+          </MetricCardTooltip>
         </div>
 
         {/* Sabermetric Weight Calibration Bar */}
