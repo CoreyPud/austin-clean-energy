@@ -441,7 +441,7 @@ export default function MoneyballPolicyDashboard() {
               <span>2027 TEXAS EXECUTIVE-BRANCH CLIMATE STRATEGY • SABERMETRIC DECISION ENGINE</span>
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Moneyball Policy Probability & Return-on-Effort (ROE) Matrix
+              2027 Texas Executive-Branch Climate Strategy
             </h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
               Quantifies 12-month executive execution odds <span className="text-foreground font-medium">P(Win)</span>, risk-adjusted Expected Value <span className="text-foreground font-medium">(EV)</span>, and <span className="text-primary font-medium">Return-on-Effort (ROE)</span> across Texas agencies without waiting on new legislation.
