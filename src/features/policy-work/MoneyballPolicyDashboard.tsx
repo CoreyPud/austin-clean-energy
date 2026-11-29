@@ -13,6 +13,7 @@ import {
   Info,
   X
 } from 'lucide-react';
+import { Slider } from '@/components/ui/slider';
 
 export interface Initiative {
   id: number;
@@ -391,34 +392,34 @@ export default function MoneyballPolicyDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 font-sans">
+    <div className="bg-background px-4 pb-10 pt-6 text-foreground md:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Top Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
               <Trophy className="w-4 h-4" />
               <span>Texas Executive-Branch Climate Strategy • Sabermetric Decision Engine</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white mt-1">
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Moneyball Policy Probability & Return-on-Effort (ROE) Matrix
             </h1>
-            <p className="text-sm text-slate-400 mt-1 max-w-3xl">
-              Quantifies 12-month executive execution odds <span className="text-slate-200 font-medium">P(Win)</span>, risk-adjusted Expected Value <span className="text-slate-200 font-medium">(EV)</span>, and <span className="text-emerald-400 font-medium">Return-on-Effort (ROE)</span> across Texas agencies without waiting on new legislation.
+            <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
+              Quantifies 12-month executive execution odds <span className="text-foreground font-medium">P(Win)</span>, risk-adjusted Expected Value <span className="text-foreground font-medium">(EV)</span>, and <span className="text-primary font-medium">Return-on-Effort (ROE)</span> across Texas agencies without waiting on new legislation.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => setShowAddModal(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition"
             >
               <Plus className="w-4 h-4" />
               Add Initiative
             </button>
             <button
               onClick={resetDefaults}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs border border-slate-700 transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-muted hover:bg-muted/80 text-foreground font-medium text-sm border border-border transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Baseline
@@ -428,65 +429,65 @@ export default function MoneyballPolicyDashboard() {
 
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>Unadjusted Annual Impact Pool</span>
-              <DollarSign className="w-4 h-4 text-sky-400" />
+              <DollarSign className="w-4 h-4 text-secondary" />
             </div>
-            <div className="text-2xl font-bold text-white mt-1.5">
-              ${(portfolioStats.totalImpact / 1000).toFixed(2)}B <span className="text-xs font-normal text-slate-400">/ yr</span>
+            <div className="text-2xl font-bold text-foreground mt-1.5">
+              ${(portfolioStats.totalImpact / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
             </div>
-            <div className="text-xs text-slate-500 mt-1">Across {computedList.length} filtered executive levers</div>
+            <div className="text-sm text-muted-foreground mt-1">Across {computedList.length} filtered executive levers</div>
           </div>
 
-          <div className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-emerald-300">
+          <div className="bg-card border border-primary/30 rounded-xl p-4">
+            <div className="flex items-center justify-between text-sm text-primary">
               <span>Risk-Adjusted Expected Value (EV)</span>
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-primary" />
             </div>
-            <div className="text-2xl font-bold text-emerald-400 mt-1.5">
-              ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-xs font-normal text-emerald-300/70">/ yr</span>
+            <div className="text-2xl font-bold text-primary mt-1.5">
+              ${(portfolioStats.totalEv / 1000).toFixed(2)}B <span className="text-sm font-normal text-muted-foreground">/ yr</span>
             </div>
-            <div className="text-xs text-slate-400 mt-1">Probability-weighted annual savings & capital</div>
+            <div className="text-sm text-muted-foreground mt-1">Probability-weighted annual savings & capital</div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>Portfolio Avg Win Probability</span>
-              <CheckCircle2 className="w-4 h-4 text-amber-400" />
+              <CheckCircle2 className="w-4 h-4 text-accent" />
             </div>
-            <div className="text-2xl font-bold text-amber-400 mt-1.5">
+            <div className="text-2xl font-bold text-foreground mt-1.5">
               {portfolioStats.avgPWin.toFixed(1)}%
             </div>
-            <div className="text-xs text-slate-500 mt-1">12-month administrative execution odds</div>
+            <div className="text-sm text-muted-foreground mt-1">12-month administrative execution odds</div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-4">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>Avg Launch Effort Score (E)</span>
-              <Scale className="w-4 h-4 text-purple-400" />
+              <Scale className="w-4 h-4 text-secondary" />
             </div>
-            <div className="text-2xl font-bold text-purple-300 mt-1.5">
-              {portfolioStats.avgEffort.toFixed(1)} <span className="text-xs font-normal text-slate-400">/ 5.0</span>
+            <div className="text-2xl font-bold text-foreground mt-1.5">
+              {portfolioStats.avgEffort.toFixed(1)} <span className="text-sm font-normal text-muted-foreground">/ 5.0</span>
             </div>
-            <div className="text-xs text-slate-500 mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
+            <div className="text-sm text-muted-foreground mt-1">1 = Single directive ($0) • 5 = Heavy litigation</div>
           </div>
         </div>
 
         {/* Sabermetric Weight Calibration Bar */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-emerald-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+              <Sliders className="w-4 h-4 text-primary" />
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
                 Moneyball Formula Weights: P(Win) = w₁L + w₂D + w₃F + w₄R
               </h2>
             </div>
             <span
-              className={`text-xs font-semibold px-2.5 py-0.5 rounded ${
+              className={`text-sm font-semibold px-2.5 py-0.5 rounded ${
                 weightSum === 100
-                  ? 'bg-emerald-500/15 text-emerald-400'
-                  : 'bg-amber-500/15 text-amber-300'
+                  ? 'bg-primary/10 text-primary'
+                  : 'bg-accent/15 text-accent-foreground'
               }`}
             >
               Total Weight: {weightSum}% {weightSum !== 100 && '(Auto-normalized)'}
@@ -495,71 +496,71 @@ export default function MoneyballPolicyDashboard() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-300 font-medium">L: Statutory / Legal Authority</span>
-                <span className="text-sky-400 font-bold">{weights.L}%</span>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-foreground font-medium">L: Statutory / Legal Authority</span>
+                <span className="text-secondary font-bold">{weights.L}%</span>
               </div>
-              <input
-                type="range"
+              <Slider
+                aria-label="Statutory and legal authority weight"
                 min={0}
                 max={60}
                 step={5}
-                value={weights.L}
-                onChange={(e) => setWeights({ ...weights, L: Number(e.target.value) })}
-                className="w-full accent-sky-400 cursor-pointer"
+                value={[weights.L]}
+                onValueChange={([value]) => setWeights({ ...weights, L: value })}
+                className="my-3 cursor-pointer"
               />
-              <p className="text-[11px] text-slate-500 mt-0.5">Existing statutory power without new bills</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Existing statutory power without new bills</p>
             </div>
 
             <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-300 font-medium">D: Decision-Maker Alignment</span>
-                <span className="text-emerald-400 font-bold">{weights.D}%</span>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-foreground font-medium">D: Decision-Maker Alignment</span>
+                <span className="text-primary font-bold">{weights.D}%</span>
               </div>
-              <input
-                type="range"
+              <Slider
+                aria-label="Decision-maker alignment weight"
                 min={0}
                 max={60}
                 step={5}
-                value={weights.D}
-                onChange={(e) => setWeights({ ...weights, D: Number(e.target.value) })}
-                className="w-full accent-emerald-400 cursor-pointer"
+                value={[weights.D]}
+                onValueChange={([value]) => setWeights({ ...weights, D: value })}
+                className="my-3 cursor-pointer"
               />
-              <p className="text-[11px] text-slate-500 mt-0.5">2027 agency head / board voting alignment</p>
+              <p className="text-xs text-muted-foreground mt-0.5">2027 agency head / board voting alignment</p>
             </div>
 
             <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-300 font-medium">F: Low Opposition Friction</span>
-                <span className="text-amber-400 font-bold">{weights.F}%</span>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-foreground font-medium">F: Low Opposition Friction</span>
+                <span className="text-foreground font-bold">{weights.F}%</span>
               </div>
-              <input
-                type="range"
+              <Slider
+                aria-label="Low opposition friction weight"
                 min={0}
                 max={60}
                 step={5}
-                value={weights.F}
-                onChange={(e) => setWeights({ ...weights, F: Number(e.target.value) })}
-                className="w-full accent-amber-400 cursor-pointer"
+                value={[weights.F]}
+                onValueChange={([value]) => setWeights({ ...weights, F: value })}
+                className="my-3 cursor-pointer"
               />
-              <p className="text-[11px] text-slate-500 mt-0.5">100% = zero pushback; coalition neutralizes lobby</p>
+              <p className="text-xs text-muted-foreground mt-0.5">100% = zero pushback; coalition neutralizes lobby</p>
             </div>
 
             <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-300 font-medium">R: Operational Readiness</span>
-                <span className="text-purple-400 font-bold">{weights.R}%</span>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="text-foreground font-medium">R: Operational Readiness</span>
+                <span className="text-muted-foreground font-bold">{weights.R}%</span>
               </div>
-              <input
-                type="range"
+              <Slider
+                aria-label="Operational readiness weight"
                 min={0}
                 max={60}
                 step={5}
-                value={weights.R}
-                onChange={(e) => setWeights({ ...weights, R: Number(e.target.value) })}
-                className="w-full accent-purple-400 cursor-pointer"
+                value={[weights.R]}
+                onValueChange={([value]) => setWeights({ ...weights, R: value })}
+                className="my-3 cursor-pointer"
               />
-              <p className="text-[11px] text-slate-500 mt-0.5">Existing loan funds, dockets, or templates ready</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Existing loan funds, dockets, or templates ready</p>
             </div>
           </div>
         </div>
@@ -567,13 +568,13 @@ export default function MoneyballPolicyDashboard() {
         {/* Filters & Sort Controls */}
         <div className="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search initiatives, agencies (PUCT, SECO, GLO, TCEQ)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-card border border-border rounded-md pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
             />
           </div>
 
@@ -581,7 +582,7 @@ export default function MoneyballPolicyDashboard() {
             <select
               value={areaFilter}
               onChange={(e) => setAreaFilter(e.target.value)}
-              className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+              className="bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary"
             >
               <option value="All">All Policy Areas</option>
               <option value="Clean Electricity Affordability">Clean Electricity Affordability</option>
@@ -591,8 +592,8 @@ export default function MoneyballPolicyDashboard() {
               <option value="Insurance">Insurance & Resilience</option>
             </select>
 
-            <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg p-1">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 ml-2 mr-1" />
+            <div className="flex items-center gap-1 bg-card border border-border rounded-md p-1">
+              <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground ml-2 mr-1" />
               {[
                 { key: 'roe', label: 'ROE Rank' },
                 { key: 'ev', label: 'Expected Value' },
@@ -602,10 +603,10 @@ export default function MoneyballPolicyDashboard() {
                 <button
                   key={tab.key}
                   onClick={() => setSortBy(tab.key as typeof sortBy)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium transition ${
+                  className={`px-2.5 py-1 rounded text-sm font-medium transition ${
                     sortBy === tab.key
-                      ? 'bg-emerald-500 text-slate-950 font-semibold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-primary text-primary-foreground font-semibold'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {tab.label}
@@ -616,11 +617,11 @@ export default function MoneyballPolicyDashboard() {
         </div>
 
         {/* Main Interactive Table */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-950/90 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="bg-muted/50 border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
                   <th className="py-3.5 px-3 text-center">ROE Rank</th>
                   <th className="py-3.5 px-3 min-w-[240px]">Executive Initiative & Venue</th>
                   <th className="py-3.5 px-2 text-center">Legal (L)</th>
@@ -631,24 +632,24 @@ export default function MoneyballPolicyDashboard() {
                   <th className="py-3.5 px-3 text-right">Mid Impact</th>
                   <th className="py-3.5 px-3 text-right">Expected Val</th>
                   <th className="py-3.5 px-2 text-center">Effort (E)</th>
-                  <th className="py-3.5 px-3 text-right text-emerald-400">ROE Index</th>
+                  <th className="py-3.5 px-3 text-right text-primary">ROE Index</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 text-xs">
+              <tbody className="divide-y divide-border text-sm">
                 {computedList.map((item) => (
                   <tr
                     key={item.id}
                     onClick={() => setSelectedInitiative(item)}
-                    className="hover:bg-slate-800/50 transition cursor-pointer group"
+                    className="hover:bg-muted/50 transition cursor-pointer group"
                   >
                     <td className="py-3 px-3 text-center">
                       <span
-                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-xs ${
+                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-sm ${
                           item.roeRank <= 3
-                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                            ? 'bg-primary/10 text-primary border border-primary/30'
                             : item.roeRank <= 6
-                            ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
-                            : 'bg-slate-800 text-slate-400'
+                            ? 'bg-secondary/10 text-secondary border border-secondary/30'
+                            : 'bg-muted text-muted-foreground'
                         }`}
                       >
                         #{item.roeRank}
@@ -656,13 +657,13 @@ export default function MoneyballPolicyDashboard() {
                     </td>
 
                     <td className="py-3 px-3">
-                      <div className="font-semibold text-slate-100 group-hover:text-emerald-400 transition">
+                      <div className="font-semibold text-foreground group-hover:text-primary transition">
                         {item.title}
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
+                      <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
                         <span>{item.venue}</span>
-                        <span className="text-slate-600">•</span>
-                        <span className="text-sky-400/90">{item.policyArea}</span>
+                        <span className="text-muted-foreground">•</span>
+                        <span className="text-secondary">{item.policyArea}</span>
                       </div>
                     </td>
 
@@ -684,20 +685,20 @@ export default function MoneyballPolicyDashboard() {
                               Math.min(100, Math.max(0, Number(e.target.value)))
                             )
                           }
-                          className="w-12 bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-center text-slate-200 focus:border-emerald-500 focus:outline-none"
+                          className="w-12 bg-background border border-border rounded px-1.5 py-1 text-center text-foreground focus:border-primary focus:outline-none"
                         />
                       </td>
                     ))}
 
-                    <td className="py-3 px-3 text-right font-bold text-amber-400">
+                    <td className="py-3 px-3 text-right font-bold text-foreground">
                       {(item.pWin * 100).toFixed(1)}%
                     </td>
 
-                    <td className="py-3 px-3 text-right text-slate-300">
+                    <td className="py-3 px-3 text-right text-foreground">
                       ${item.impactM.toLocaleString()}M
                     </td>
 
-                    <td className="py-3 px-3 text-right font-semibold text-sky-400">
+                    <td className="py-3 px-3 text-right font-semibold text-secondary">
                       ${item.evM.toFixed(0)}M/yr
                     </td>
 
@@ -718,11 +719,11 @@ export default function MoneyballPolicyDashboard() {
                             Math.min(5, Math.max(1, Number(e.target.value)))
                           )
                         }
-                        className="w-12 bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-center text-purple-300 focus:border-purple-500 focus:outline-none"
+                        className="w-12 bg-background border border-border rounded px-1.5 py-1 text-center text-foreground focus:border-primary focus:outline-none"
                       />
                     </td>
 
-                    <td className="py-3 px-3 text-right font-bold text-emerald-400 text-sm">
+                    <td className="py-3 px-3 text-right font-bold text-primary text-sm">
                       {item.roe.toFixed(1)}
                     </td>
                   </tr>
@@ -730,9 +731,9 @@ export default function MoneyballPolicyDashboard() {
               </tbody>
             </table>
           </div>
-          <div className="bg-slate-950/70 px-4 py-2.5 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="bg-muted/30 px-4 py-2.5 border-t border-border text-xs text-muted-foreground flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-emerald-400" />
+              <Info className="w-3.5 h-3.5 text-primary" />
               Click any row to inspect Problem, Executive Solution, Beneficiaries & Strategic Rationale. Edit L, D, F, R, or Effort inline to test scenarios.
             </span>
           </div>
@@ -741,58 +742,62 @@ export default function MoneyballPolicyDashboard() {
         {/* Detail Drawer / Modal */}
         {selectedInitiative && (
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-foreground/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
             onClick={() => setSelectedInitiative(null)}
           >
             <div
-              className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Initiative details"
+              className="max-h-[90vh] w-full max-w-2xl space-y-5 overflow-y-auto rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <span className="text-sm font-semibold uppercase tracking-wider text-primary">
                     {selectedInitiative.policyArea}
                   </span>
-                  <h3 className="text-xl font-bold text-white mt-1">
+                  <h3 className="text-xl font-bold text-foreground mt-1">
                     {selectedInitiative.title}
                   </h3>
-                  <p className="text-xs text-sky-400 mt-1">{selectedInitiative.venue}</p>
+                  <p className="text-sm text-secondary mt-1">{selectedInitiative.venue}</p>
                 </div>
                 <button
+                  aria-label="Close initiative details"
                   onClick={() => setSelectedInitiative(null)}
-                  className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                  className="rounded-md bg-muted p-1.5 text-muted-foreground hover:text-foreground"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-3 text-xs leading-relaxed">
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                  <div className="font-semibold text-rose-400 uppercase tracking-wider mb-1">
+              <div className="space-y-3 text-sm leading-relaxed">
+                <div className="bg-background border border-border rounded-xl p-3.5">
+                  <div className="font-semibold text-destructive uppercase tracking-wider mb-1">
                     Problem Statement
                   </div>
-                  <p className="text-slate-300">{selectedInitiative.problem}</p>
+                  <p className="text-foreground">{selectedInitiative.problem}</p>
                 </div>
 
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                  <div className="font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+                <div className="bg-background border border-border rounded-xl p-3.5">
+                  <div className="font-semibold text-primary uppercase tracking-wider mb-1">
                     Executive-Branch Action / Solution
                   </div>
-                  <p className="text-slate-200">{selectedInitiative.solution}</p>
+                  <p className="text-foreground">{selectedInitiative.solution}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                    <div className="font-semibold text-sky-400 uppercase tracking-wider mb-1">
+                  <div className="bg-background border border-border rounded-xl p-3.5">
+                    <div className="font-semibold text-secondary uppercase tracking-wider mb-1">
                       Who It Helps
                     </div>
-                    <p className="text-slate-300">{selectedInitiative.whoItHelps}</p>
+                    <p className="text-foreground">{selectedInitiative.whoItHelps}</p>
                   </div>
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                    <div className="font-semibold text-amber-400 uppercase tracking-wider mb-1">
+                  <div className="bg-background border border-border rounded-xl p-3.5">
+                    <div className="font-semibold text-foreground uppercase tracking-wider mb-1">
                       Sabermetric Rationale
                     </div>
-                    <p className="text-slate-300">{selectedInitiative.rationale}</p>
+                    <p className="text-foreground">{selectedInitiative.rationale}</p>
                   </div>
                 </div>
               </div>
@@ -803,120 +808,124 @@ export default function MoneyballPolicyDashboard() {
         {/* Add Custom Initiative Modal */}
         {showAddModal && (
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-foreground/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
             onClick={() => setShowAddModal(false)}
           >
             <form
+              role="dialog"
+              aria-modal="true"
+              aria-label="Add executive initiative"
               onSubmit={handleAddInitiative}
               onClick={(e) => e.stopPropagation()}
-              className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+              className="max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 className="text-lg font-bold text-white">Add Executive Initiative</h3>
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="text-lg font-bold text-foreground">Add Executive Initiative</h3>
                 <button
                   type="button"
+                  aria-label="Close add initiative form"
                   onClick={() => setShowAddModal(false)}
-                  className="p-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                  className="rounded-md bg-muted p-1 text-muted-foreground hover:text-foreground"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3 text-sm">
                 <div>
-                  <label className="block text-slate-300 mb-1">Initiative Title *</label>
+                  <label className="block text-foreground mb-1">Initiative Title *</label>
                   <input
                     required
                     type="text"
                     value={newForm.title}
                     onChange={(e) => setNewForm({ ...newForm, title: e.target.value })}
                     placeholder="e.g., ERCOT Grid-Forming Inverter Fast-Track Rule"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block text-slate-300 mb-1">Policy Area</label>
+                    <label className="block text-foreground mb-1">Policy Area</label>
                     <input
                       type="text"
                       value={newForm.policyArea}
                       onChange={(e) => setNewForm({ ...newForm, policyArea: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 mb-1">Lead Venue / Agency</label>
+                    <label className="block text-foreground mb-1">Lead Venue / Agency</label>
                     <input
                       type="text"
                       value={newForm.venue}
                       onChange={(e) => setNewForm({ ...newForm, venue: e.target.value })}
                       placeholder="e.g., PUCT / SECO"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="block text-slate-300 mb-1">Legal L (0-100)</label>
+                    <label className="block text-foreground mb-1">Legal L (0-100)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={newForm.L}
                       onChange={(e) => setNewForm({ ...newForm, L: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 mb-1">Alignment D (0-100)</label>
+                    <label className="block text-foreground mb-1">Alignment D (0-100)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={newForm.D}
                       onChange={(e) => setNewForm({ ...newForm, D: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 mb-1">Low Friction F (0-100)</label>
+                    <label className="block text-foreground mb-1">Low Friction F (0-100)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={newForm.F}
                       onChange={(e) => setNewForm({ ...newForm, F: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="block text-slate-300 mb-1">Readiness R (0-100)</label>
+                    <label className="block text-foreground mb-1">Readiness R (0-100)</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={newForm.R}
                       onChange={(e) => setNewForm({ ...newForm, R: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 mb-1">Mid Impact ($M/yr)</label>
+                    <label className="block text-foreground mb-1">Mid Impact ($M/yr)</label>
                     <input
                       type="number"
                       min={1}
                       value={newForm.impactM}
                       onChange={(e) => setNewForm({ ...newForm, impactM: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 mb-1">Effort E (1.0 - 5.0)</label>
+                    <label className="block text-foreground mb-1">Effort E (1.0 - 5.0)</label>
                     <input
                       type="number"
                       min={1}
@@ -924,18 +933,18 @@ export default function MoneyballPolicyDashboard() {
                       step={0.5}
                       value={newForm.effort}
                       onChange={(e) => setNewForm({ ...newForm, effort: Number(e.target.value) })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                      className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 mb-1">Executive Solution Summary</label>
+                  <label className="block text-foreground mb-1">Executive Solution Summary</label>
                   <textarea
                     rows={2}
                     value={newForm.solution}
                     onChange={(e) => setNewForm({ ...newForm, solution: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-foreground"
                   />
                 </div>
               </div>
@@ -944,13 +953,13 @@ export default function MoneyballPolicyDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs"
+                  className="px-4 py-2 rounded-md bg-muted text-foreground text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs"
+                  className="px-4 py-2 rounded-md bg-primary text-primary-foreground font-semibold text-sm"
                 >
                   Add to Matrix
                 </button>
