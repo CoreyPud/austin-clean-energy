@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Trophy,
   Sliders,
@@ -11,7 +12,8 @@ import {
   Scale,
   CheckCircle2,
   Info,
-  X
+  X,
+  MessageSquare
 } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { MetricHelp, MetricCardTooltip, PolicyMethodology } from './MetricHelp';
@@ -217,6 +219,12 @@ export default function MoneyballPolicyDashboard() {
             ] as const).map(([key, label]) => (
               <Button key={key} type="button" role="tab" aria-selected={activeTab === key} variant={activeTab === key ? 'default' : 'outline'} onClick={() => setActiveTab(key)}>{label}</Button>
             ))}
+            <Button asChild variant="outline" className="gap-1.5 border-primary/40 text-primary hover:bg-primary/10 hover:text-primary">
+              <Link to="/texas-climate-policy/chat">
+                <MessageSquare className="h-4 w-4" />
+                Policy Chat
+              </Link>
+            </Button>
           </div>
         </nav>
 

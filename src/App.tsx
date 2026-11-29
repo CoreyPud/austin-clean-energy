@@ -90,6 +90,7 @@ import BuildingLoadCurves from "./pages/BuildingLoadCurves";
 import InnovationGapPage from "./pages/InnovationGap";
 import RegistryPage from "./features/utility-registry/UtilityRegistryPage";
 import MoneyballPolicyDashboardPage from "./pages/MoneyballPolicyDashboard";
+import TexasClimatePolicyChatPage from "./pages/TexasClimatePolicyChat";
 import { SolarBomPage, SolarDraftPage, SolarFlowPage } from "./pages/SolarSuite";
 import LegacyPublicUrlRedirect from "./components/LegacyPublicUrlRedirect";
 import { PUBLIC_URL_RENAMES } from "./lib/public-url-renames";
@@ -187,6 +188,8 @@ const AppRoutes = () => {
           <Route path="/us-utility-innovation-registry/efficiency" element={<RegistryPage />} />
           <Route path="/us-utility-innovation-registry/about" element={<RegistryPage />} />
           <Route path="/texas-climate-policy" element={<MoneyballPolicyDashboardPage />} />
+          <Route path="/texas-climate-policy/chat" element={<TexasClimatePolicyChatPage />} />
+          <Route path="/texas-climate-policy/chat/:threadId" element={<TexasClimatePolicyChatPage />} />
         </Route>
 
         {/* Pages without footer */}

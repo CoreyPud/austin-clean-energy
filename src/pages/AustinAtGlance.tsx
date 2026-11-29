@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Network,
   Trophy,
+  MessageSquare,
   Search,
   X,
 } from "lucide-react";
@@ -648,6 +649,15 @@ const AustinAtGlance = () => {
             "Rank Texas executive-branch clean energy initiatives by win probability, expected annual impact, and return on effort.",
           cta: "Open the Dashboard",
           preview: <CouncilIconPreview icon={Trophy} className="h-[226px]" />,
+        },
+        {
+          key: "texas-climate-policy-chat",
+          to: "/texas-climate-policy/chat",
+          title: "Texas Climate Policy Chat",
+          description:
+            "Ask questions about the 17 initiatives, school & municipal savings, 68 campaign tasks, and 50 vetted partners — and email yourself the notes.",
+          cta: "Open Policy Chat",
+          preview: <CouncilIconPreview icon={MessageSquare} className="h-[226px]" />,
         },
       ],
       "city-council": councilCards,
