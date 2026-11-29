@@ -186,7 +186,7 @@ const AppRoutes = () => {
           <Route path="/us-utility-innovation-registry/solar" element={<RegistryPage />} />
           <Route path="/us-utility-innovation-registry/efficiency" element={<RegistryPage />} />
           <Route path="/us-utility-innovation-registry/about" element={<RegistryPage />} />
-          <Route path="/moneyball-policy-dashboard" element={<MoneyballPolicyDashboardPage />} />
+          <Route path="/texas-climate-policy" element={<MoneyballPolicyDashboardPage />} />
         </Route>
 
         {/* Pages without footer */}

@@ -33,3 +33,4 @@
 - Solar Options reuses roof/bill/owner models; screening stays in its feature module to keep host income separate from investor revenue.
 - Moneyball Policy Dashboard keeps the supplied interactive component in src/features/policy-work with a public wrapper; scores and dollar impacts are labeled planning assumptions, and edits are session-only.
 - Policy dashboard metric explanations live in MetricHelp.tsx and describe the supplied calculations, including normalization and filter scope, without inventing validated scoring rubrics.
+- Policy initiative context lives in initiative-context.ts: preserve workbook R/S emissions as fixed, source-row-attributed estimates distinct from live dollar scoring, and label narrative-derived money flows as interpretations — prevents conflating capture-adjusted source data with dashboard edits.

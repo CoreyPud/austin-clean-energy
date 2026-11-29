@@ -256,7 +256,7 @@ const publicPages = [
     icon: Lightbulb,
   },
   {
-    path: "/moneyball-policy-dashboard",
+    path: "/texas-climate-policy",
     title: "Moneyball Policy Dashboard",
     description: "Rank Texas clean energy policy initiatives by win probability, expected impact, and return on effort.",
     icon: TrendingUp,

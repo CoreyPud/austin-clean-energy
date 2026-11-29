@@ -7,7 +7,7 @@ test("ATB Options uses the requested clean energy technology database URL", () =
 });
 
 test("all legacy public links redirect to their replacement with parameters and anchors intact", () => {
-  assert.equal(Object.keys(PUBLIC_URL_RENAMES).length, 16);
+  assert.equal(Object.keys(PUBLIC_URL_RENAMES).length, 17);
   for (const [oldPath, newPath] of Object.entries(PUBLIC_URL_RENAMES)) {
     assert.equal(renamedPublicUrl(oldPath, "?year=2030", "#sources"), `${newPath}?year=2030#sources`);
     assert.equal(renamedPublicUrl(`${oldPath}/`, "?year=2030", "#sources"), `${newPath}?year=2030#sources`);
@@ -25,6 +25,9 @@ test("Clean Canvas uses the clean energy ideas and actions URL", () => {
 test("unrelated public routes are not redirected", () => {
   assert.equal(renamedPublicUrl("/contact", "?address=Austin"), null);
   assert.equal(renamedPublicUrl("/"), null);
+});
+test("Moneyball uses the requested Texas climate policy URL and preserves shared parameters", () => {
+  assert.equal(renamedPublicUrl("/moneyball-policy-dashboard", "?initiative=9", "#policy-methodology"), "/texas-climate-policy?initiative=9#policy-methodology");
 });
  test("assessment aliases preserve addresses, share tokens and anchors under the solar savings URL", () => {
   for (const path of ["/property-assessment", "/area-analysis", "/recommendations"]) {

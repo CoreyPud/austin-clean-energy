@@ -642,7 +642,7 @@ const AustinAtGlance = () => {
       "policy-work": [
         {
           key: "moneyball-policy-dashboard",
-          to: "/moneyball-policy-dashboard",
+          to: "/texas-climate-policy",
           title: "Moneyball Policy Dashboard",
           description:
             "Rank Texas executive-branch clean energy initiatives by win probability, expected annual impact, and return on effort.",

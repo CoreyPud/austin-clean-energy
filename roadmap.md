@@ -14,3 +14,7 @@
 - [x] Verify dashboard interactions and section navigation; commit changes.
 - [x] Add metric tooltips and source-derived methodology without changing calculations.
 - [x] Verify explanations and dashboard interactions on desktop and mobile; commit changes.
+- [x] Clarify gross-impact formulas and initiative money flows.
+- [x] Import the supplied midpoint and risk-adjusted GHG estimates with source and methodology notes.
+- [x] Test source mappings and verify dashboard details on desktop and mobile; commit changes.
+- [x] Rename the public URL to /texas-climate-policy, preserving the old link and updating navigation and sitemaps.

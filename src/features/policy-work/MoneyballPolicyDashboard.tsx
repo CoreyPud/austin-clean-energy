@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { MetricHelp, PolicyMethodology } from './MetricHelp';
+import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiative-context';
 
 export interface Initiative {
   id: number;
@@ -593,7 +594,7 @@ export default function MoneyballPolicyDashboard() {
               <option value="Insurance">Insurance & Resilience</option>
             </select>
 
-            <div className="flex items-center gap-1 bg-card border border-border rounded-md p-1">
+            <div className="flex max-w-full flex-wrap items-center gap-1 bg-card border border-border rounded-md p-1">
               <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground ml-2 mr-1" />
               {[
                 { key: 'roe', label: 'ROE Rank' },
@@ -630,10 +631,12 @@ export default function MoneyballPolicyDashboard() {
                   <th className="py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
                   <th className="py-3.5 px-2 text-center"><MetricHelp metric="R">Ready (R)</MetricHelp></th>
                   <th className="py-3.5 px-3 text-right"><MetricHelp metric="pWin">Win Prob</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="impactM">Mid Impact</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="impactM">Gross Impact</MetricHelp></th>
                   <th className="py-3.5 px-3 text-right"><MetricHelp metric="ev">Expected Val</MetricHelp></th>
                   <th className="py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
                   <th className="py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ghgMid">GHG Midpoint</MetricHelp><div className="mt-1 normal-case font-normal">MMT CO₂e/yr</div></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ghgRiskAdjusted">GHG Risk-Adj.</MetricHelp><div className="mt-1 normal-case font-normal">Workbook baseline</div></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border text-sm">
@@ -661,6 +664,7 @@ export default function MoneyballPolicyDashboard() {
                       <div className="font-semibold text-foreground group-hover:text-primary transition">
                         {item.title}
                       </div>
+                      <span className="mt-1 inline-block rounded-sm bg-secondary/10 px-2 py-0.5 text-xs font-medium text-secondary">{INITIATIVE_CONTEXT[item.id]?.mechanism ?? 'Financial mechanism not supplied'}</span>
                       <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
                         <span>{item.venue}</span>
                         <span className="text-muted-foreground">•</span>
@@ -727,6 +731,8 @@ export default function MoneyballPolicyDashboard() {
                     <td className="py-3 px-3 text-right font-bold text-primary text-sm">
                       {item.roe.toFixed(1)}
                     </td>
+                    <td className="py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgMid)}</td>
+                    <td className="py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgRiskAdjusted)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -775,6 +781,21 @@ export default function MoneyballPolicyDashboard() {
               </div>
 
               <div className="space-y-3 text-sm leading-relaxed">
+                <section className="space-y-3 border-b border-border pb-4" aria-label="Financial mechanism and emissions">
+                  <h4 className="font-semibold text-foreground">Financial mechanism &amp; money flow</h4>
+                  <p className="font-medium text-secondary">{INITIATIVE_CONTEXT[selectedInitiative.id]?.mechanism ?? 'Not supplied'}</p>
+                  <dl className="space-y-2">
+                    <div><dt className="font-semibold">Money comes from</dt><dd>{INITIATIVE_CONTEXT[selectedInitiative.id]?.moneyFrom ?? 'Funding source not supplied for this initiative.'}</dd></div>
+                    <div><dt className="font-semibold">Money / benefits go to</dt><dd>{INITIATIVE_CONTEXT[selectedInitiative.id]?.moneyTo ?? 'Recipients not supplied for this initiative.'}</dd></div>
+                  </dl>
+                  <p className="text-muted-foreground">{INITIATIVE_CONTEXT[selectedInitiative.id]?.accountingNote} These descriptions interpret the supplied narratives, not a verified budget. Gross Impact and EV do not subtract costs.</p>
+                  <h4 className="font-semibold text-foreground">Estimated annual GHG reduction</h4>
+                  <dl className="grid gap-3 sm:grid-cols-2">
+                    <div><dt><MetricHelp metric="ghgMid">Midpoint</MetricHelp></dt><dd className="text-lg font-semibold">{formatGhg(INITIATIVE_CONTEXT[selectedInitiative.id]?.ghgMid)} <span className="text-sm font-normal">MMT CO₂e/yr</span></dd></div>
+                    <div><dt><MetricHelp metric="ghgRiskAdjusted">Workbook risk-adjusted</MetricHelp></dt><dd className="text-lg font-semibold">{formatGhg(INITIATIVE_CONTEXT[selectedInitiative.id]?.ghgRiskAdjusted)} <span className="text-sm font-normal">MMT CO₂e/yr</span></dd></div>
+                  </dl>
+                  {INITIATIVE_CONTEXT[selectedInitiative.id] && <p className="break-words text-xs text-muted-foreground">Source: {GHG_SOURCE}, {GHG_SHEET}, R{INITIATIVE_CONTEXT[selectedInitiative.id].sourceRow}:S{INITIATIVE_CONTEXT[selectedInitiative.id].sourceRow}. Supplied planning estimates; risk-adjusted values use the workbook’s fixed capture-adjusted baseline, not current dashboard sliders.</p>}
+                </section>
                 <div className="bg-background border border-border rounded-xl p-3.5">
                   <div className="font-semibold text-destructive uppercase tracking-wider mb-1">
                     Problem Statement
