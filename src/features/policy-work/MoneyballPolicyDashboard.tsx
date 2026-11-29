@@ -438,7 +438,7 @@ export default function MoneyballPolicyDashboard() {
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
               <Trophy className="w-4 h-4" />
-              <span>2027 TEXAS EXECUTIVE-BRANCH CLIMATE STRATEGY • SABERMETRIC DECISION ENGINE</span>
+              <span>{" PROBABILITY & RETURN-ON-EFFORT (ROE) MATRIX"}</span>
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               2027 Texas Executive-Branch Climate Strategy
