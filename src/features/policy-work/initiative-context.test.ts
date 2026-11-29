@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIATIVE_CONTEXT, formatGhg } from './initiative-context';
-import source from './initiatives-v2.5.json';
+import source from './initiatives-v2.6.json';
 import { INITIAL_INITIATIVES, scoreInitiative, directGhgTotal } from './policy-model';
 
 const sourceRows = [
@@ -16,7 +16,7 @@ const sourceRows = [
   [6, 28, 0.55, 0.33985875],
 ];
 for (const [id, row, midpoint, adjusted] of sourceRows) {
-  test(`initiative ${id} retains exact v2.5 GHG estimates from source row ${row}`, () => {
+  test(`initiative ${id} retains exact v2.6 GHG estimates from source row ${row}`, () => {
     const context = INITIATIVE_CONTEXT[id];
     assert.equal(context.sourceRow, row);
     assert.equal(context.ghgMid, midpoint);
@@ -30,18 +30,19 @@ test('key stakeholders match workbook entries for representative initiatives', (
   assert.ok(INITIATIVE_CONTEXT[2].keyStakeholders.includes('Sen. Charles Schwertner'));
   assert.ok(INITIATIVE_CONTEXT[8].keyStakeholders.includes('Land Commissioner-elect Benjamin Flores'));
   assert.ok(INITIATIVE_CONTEXT[6].keyStakeholders.includes('watch TDU utility pushback'));
+  assert.ok(INITIATIVE_CONTEXT[17].keyStakeholders.includes('PUCT Commissioners & ERCOT (RIWG)'));
 });
 
-test('v2.5 includes exactly 17 unique initiatives', () => {
+test('v2.6 includes exactly 17 unique initiatives', () => {
   assert.equal(INITIAL_INITIATIVES.length, 17);
   assert.equal(new Set(INITIAL_INITIATIVES.map((item) => item.id)).size, 17);
 });
 
-test('annual gross impact matches the v2.5 portfolio', () => {
+test('annual gross impact matches the v2.6 portfolio', () => {
   assert.equal(INITIAL_INITIATIVES.reduce((sum, item) => sum + item.impactM, 0), 19322.5);
 });
 
-test('capture-adjusted EV matches the v2.5 portfolio', () => {
+test('capture-adjusted EV matches the v2.6 portfolio', () => {
   const total = INITIAL_INITIATIVES.reduce((sum, item) => sum + scoreInitiative(item).evM, 0);
   assert.ok(Math.abs(total - 13090.4288125) < 0.00001);
 });
@@ -63,7 +64,7 @@ test('generation interconnection uses 82% base, 25% risk, and 0.5 penalty', () =
 });
 
 for (const record of source) {
-  test(`initiative ${record.id} scoring matches v2.5 cached formulas`, () => {
+  test(`initiative ${record.id} scoring matches v2.6 cached formulas`, () => {
     const result = scoreInitiative(record);
     assert.ok(Math.abs(result.pWin - record.baselinePWin) < 1e-9);
     assert.ok(Math.abs(result.adjustedPWin - record.baselineAdjustedPWin) < 1e-9);

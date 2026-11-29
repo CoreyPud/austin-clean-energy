@@ -55,7 +55,7 @@ export function PolicyMethodology() {
     <section aria-labelledby="policy-methodology" className="space-y-6 break-words border-t border-border pt-8">
       <div>
         <h2 id="policy-methodology" className="text-2xl font-bold text-foreground">Methodology &amp; Formulas</h2>
-        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">Source: the supplied v2.5 workbook’s Moneyball Probability & ROE inputs and calculation logic. Scores, leadership alignment, and dollar impacts are planning assumptions, not independently verified agency positions, calibrated probabilities, or forecasts. No external model was used to derive these formulas.</p>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">Source: the supplied v2.6 workbook’s Moneyball Probability & ROE inputs and calculation logic. Scores, leadership alignment, and dollar impacts are planning assumptions, not independently verified agency positions, calibrated probabilities, or forecasts. No external model was used to derive these formulas.</p>
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         <div className="space-y-2">
@@ -89,7 +89,7 @@ export function PolicyMethodology() {
       <div className="space-y-2 text-sm leading-relaxed text-muted-foreground">
         <h3 className="font-semibold text-foreground">Money flows &amp; emissions sources</h3>
         <p>Financial mechanism labels and money-flow descriptions interpret each supplied initiative narrative. They distinguish who funds an action from who receives its benefits; they are not a verified budget, ledger, or allocation of the headline Impact amount. Unspecified funding amounts and costs remain unspecified.</p>
-        <p>GHG &amp; stakeholder source: Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.5.xlsx, “Moneyball Probability &amp; ROE” tab. MMT CO₂e/year means million metric tons of carbon-dioxide equivalent per year. These are supplied estimates, not measured reductions; no emissions baselines, calculation factors, or uncertainty ranges are supplied here.</p>
+        <p>GHG &amp; stakeholder source: Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.6.xlsx, “Moneyball Probability &amp; ROE” tab. MMT CO₂e/year means million metric tons of carbon-dioxide equivalent per year. These are supplied estimates, not measured reductions; no emissions baselines, calculation factors, or uncertainty ranges are supplied here.</p>
         <p>The workbook’s risk-adjusted GHG column uses P(Adj) = P(Base) × (1 − α × V), where α = 0.5 and V is its initiative-specific vested-interest risk. These imported values remain fixed when dashboard weights or scores change. Dollar EV and ROE use this same formula with current editable assumptions. Fixed GHG estimates remain independently source-attributed.</p>
         <p>The workbook excludes Strategic Agency Appointments from its emissions portfolio total because its 18.00 MMT CO₂e/year umbrella estimate overlaps downstream actions. Its stated operational totals are 58.95 midpoint and 39.679375 risk-adjusted MMT CO₂e/year. These are source totals, not filtered or independently verified totals.</p>
       </div>

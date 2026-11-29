@@ -20,12 +20,15 @@ import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiati
 import { Button } from '@/components/ui/button';
 import { INITIAL_INITIATIVES, DEFAULT_WEIGHTS, DEFAULT_CAPTURE_PENALTY, scoreInitiative, directGhgTotal, type Initiative } from './policy-model';
 import { PolicyScatter } from './PolicyScatter';
+import { PolicyGantt } from './PolicyGantt';
+import { CampaignPlaybook, ExecutionPartners, InitiativeDirectory } from './PolicyDirectory';
 
 export default function MoneyballPolicyDashboard() {
   const [initiatives, setInitiatives] = useState<Initiative[]>(INITIAL_INITIATIVES);
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
   const [capturePenalty, setCapturePenalty] = useState(DEFAULT_CAPTURE_PENALTY);
   const [view, setView] = useState<'table' | 'scatter'>('table');
+  const [activeTab, setActiveTab] = useState<'overview' | 'initiatives' | 'partners' | 'playbook' | 'gantt'>('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [areaFilter, setAreaFilter] = useState('All');
   const [sortBy, setSortBy] = useState<'roe' | 'evM' | 'adjustedPWin' | 'impactM'>('roe');
@@ -175,7 +178,7 @@ export default function MoneyballPolicyDashboard() {
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
               <Trophy className="w-4 h-4" />
               <span>{" PROBABILITY & RETURN-ON-EFFORT (ROE) MATRIX"}</span>
-              <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs">v2.5</span>
+              <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs">v2.6</span>
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               2027 Texas Executive-Branch Climate Strategy
@@ -185,7 +188,7 @@ export default function MoneyballPolicyDashboard() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          {activeTab === 'overview' && <div className="flex flex-wrap items-center gap-2.5">
             <Button
               onClick={() => setShowAddModal(true)}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition"
@@ -200,9 +203,24 @@ export default function MoneyballPolicyDashboard() {
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Baseline
             </Button>
-          </div>
+          </div>}
         </div>
 
+        <nav aria-label="Policy workbook views" className="overflow-x-auto border-b border-border pb-2">
+          <div className="flex min-w-max gap-2" role="tablist" aria-label="Policy sections">
+            {([
+              ['overview', 'Overview / Moneyball'],
+              ['initiatives', 'Initiatives'],
+              ['partners', 'Execution Partners'],
+              ['playbook', 'Campaign Playbook'],
+              ['gantt', 'Gantt & Tasks'],
+            ] as const).map(([key, label]) => (
+              <Button key={key} type="button" role="tab" aria-selected={activeTab === key} variant={activeTab === key ? 'default' : 'outline'} onClick={() => setActiveTab(key)}>{label}</Button>
+            ))}
+          </div>
+        </nav>
+
+        {activeTab === 'overview' && <>
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
@@ -565,6 +583,12 @@ export default function MoneyballPolicyDashboard() {
         </div>
 
         <PolicyMethodology />
+        </>}
+
+        {activeTab === 'initiatives' && <InitiativeDirectory items={initiatives} onSelect={setSelectedInitiative} />}
+        {activeTab === 'partners' && <ExecutionPartners />}
+        {activeTab === 'playbook' && <CampaignPlaybook />}
+        {activeTab === 'gantt' && <PolicyGantt />}
 
         {/* Detail Drawer / Modal */}
         {selectedInitiative && (

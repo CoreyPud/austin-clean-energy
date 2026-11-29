@@ -1,6 +1,6 @@
-import source from './initiatives-v2.5.json';
+import source from './initiatives-v2.6.json';
 
-export const GHG_SOURCE = 'Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.5.xlsx';
+export const GHG_SOURCE = 'Texas_Executive-Branch_Climate_Initiatives_Tracker_Ranking_2027_v2.6.xlsx';
 export const GHG_SHEET = 'Moneyball Probability & ROE';
 
 export interface InitiativeContext {

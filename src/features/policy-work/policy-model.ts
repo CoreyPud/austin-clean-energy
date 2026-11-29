@@ -1,4 +1,4 @@
-import source from './initiatives-v2.5.json';
+import source from './initiatives-v2.6.json';
 
 export interface Initiative {
   id: number;

@@ -21,3 +21,7 @@
 - [x] Update policy inputs, capture-adjusted scoring, stakeholders, and emissions from the v2.5 workbook.
 - [x] Include all 17 initiatives in summary totals, filters, ranking, and the EV/opposition scatter view.
 - [x] Test source mappings and verify table controls and policy details; commit changes.
+- [x] Upgrade policy source data and visible version to v2.6.
+- [x] Add initiative, execution-partner, and campaign-playbook navigation views.
+- [x] Build the 68-task 2027 Gantt manager with filters, editing, milestones, and browser persistence.
+- [x] Test task rules and source mappings; verify the complete policy workflow and commit changes.

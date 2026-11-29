@@ -118,7 +118,7 @@
     "venue": "Public Utility Commission of Texas (PUCT) & ERCOT",
     "L": 85.0,
     "D": 80.0,
-    "F": 55.0,
+    "F": 55.00000000000001,
     "R": 80.0,
     "vestedRisk": 0.55,
     "impactM": 2000.0,
@@ -164,7 +164,7 @@
     "sourceRow": 17,
     "baselinePWin": 0.78,
     "baselineAdjustedPWin": 0.585,
-    "baselineEvM": 1053,
+    "baselineEvM": 1053.0,
     "baselineRoe": 263.25
   },
   {
@@ -193,7 +193,7 @@
     "baselinePWin": 0.82,
     "baselineAdjustedPWin": 0.7175,
     "baselineEvM": 1004.5,
-    "baselineRoe": 287
+    "baselineRoe": 287.0
   },
   {
     "id": 4,
@@ -370,7 +370,7 @@
     "venue": "Texas Department of Insurance (TDI) & TDEM",
     "L": 70.0,
     "D": 60.0,
-    "F": 55.0,
+    "F": 55.00000000000001,
     "R": 60.0,
     "vestedRisk": 0.7,
     "impactM": 650.0,
