@@ -157,3 +157,29 @@ All colors MUST be HSL.
 .rfp-2026 .leaflet-container { background: hsl(var(--muted)); font-family: inherit; }
 .rfp-2026 .rfp-zip-label { background: transparent; border: 0; box-shadow: none; color: hsl(var(--foreground)); font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 11px; text-shadow: 0 0 3px hsl(var(--background)); }
 .rfp-2026 .rfp-zip-label::before { display: none; }
+
+/* Persistent horizontal scrollbar for wide data tables */
+.table-top-scrollbar {
+  overflow-x: scroll;
+  overflow-y: hidden;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .table-top-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.45) hsl(var(--muted));
+  }
+}
+.table-top-scrollbar::-webkit-scrollbar {
+  height: 12px;
+}
+.table-top-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+.table-top-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.45);
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--muted));
+}
+.table-top-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.7);
+}

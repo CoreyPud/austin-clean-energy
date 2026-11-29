@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Trophy,
   Sliders,
@@ -285,6 +285,43 @@ export default function MoneyballPolicyDashboard() {
   const [sortBy, setSortBy] = useState<'roe' | 'ev' | 'pWin' | 'impactM'>('roe');
   const [selectedInitiative, setSelectedInitiative] = useState<Initiative | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
+  const topScrollRef = useRef<HTMLDivElement>(null);
+  const tableScrollRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const syncingScrollRef = useRef<'top' | 'table' | null>(null);
+  const [tableScrollWidth, setTableScrollWidth] = useState(0);
+
+  useEffect(() => {
+    const table = tableRef.current;
+    if (!table) return;
+    const updateWidth = () => setTableScrollWidth(table.scrollWidth);
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleTopScroll = () => {
+    if (syncingScrollRef.current === 'table') return;
+    if (!topScrollRef.current || !tableScrollRef.current) return;
+    if (tableScrollRef.current.scrollLeft === topScrollRef.current.scrollLeft) return;
+    syncingScrollRef.current = 'top';
+    tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft;
+    requestAnimationFrame(() => {
+      if (syncingScrollRef.current === 'top') syncingScrollRef.current = null;
+    });
+  };
+
+  const handleTableScroll = () => {
+    if (syncingScrollRef.current === 'top') return;
+    if (!topScrollRef.current || !tableScrollRef.current) return;
+    if (topScrollRef.current.scrollLeft === tableScrollRef.current.scrollLeft) return;
+    syncingScrollRef.current = 'table';
+    topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft;
+    requestAnimationFrame(() => {
+      if (syncingScrollRef.current === 'table') syncingScrollRef.current = null;
+    });
+  };
 
   // New initiative form state
   const [newForm, setNewForm] = useState({
@@ -620,33 +657,46 @@ export default function MoneyballPolicyDashboard() {
 
         {/* Main Interactive Table */}
         <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div
+            ref={topScrollRef}
+            onScroll={handleTopScroll}
+            aria-label="Scroll table horizontally"
+            className="table-top-scrollbar border-b border-border bg-muted"
+          >
+            <div style={{ width: tableScrollWidth }} className="h-px" />
+          </div>
+          <div
+            ref={tableScrollRef}
+            onScroll={handleTableScroll}
+            className="max-h-[70vh] overflow-auto"
+          >
+            <table ref={tableRef} className="w-full text-left border-separate border-spacing-0">
               <thead>
-                <tr className="bg-muted/50 border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3.5 px-3 text-center"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
-                  <th className="py-3.5 px-3 min-w-[240px]">Executive Initiative & Venue</th>
-                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="L">Legal (L)</MetricHelp></th>
-                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
-                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
-                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="R">Ready (R)</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="pWin">Win Prob</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="impactM">Gross Impact</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ev">Expected Val</MetricHelp></th>
-                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ghgMid">GHG Midpoint</MetricHelp><div className="mt-1 normal-case font-normal">MMT CO₂e/yr</div></th>
-                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ghgRiskAdjusted">GHG Risk-Adj.</MetricHelp><div className="mt-1 normal-case font-normal">Workbook baseline</div></th>
+                <tr className="text-xs uppercase tracking-wider text-muted-foreground">
+                  <th className="sticky top-0 md:left-0 z-20 md:z-30 bg-muted border-b border-border py-3.5 px-3 text-center w-[88px] min-w-[88px]"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
+                  <th className="sticky top-0 left-0 md:left-[88px] z-30 bg-muted border-b border-r border-border py-3.5 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">Executive Initiative &amp; Venue</th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="L">Legal (L)</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="R">Ready (R)</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="pWin">Win Prob</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="impactM">Gross Impact</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ev">Expected Val</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ghgMid">GHG Midpoint</MetricHelp><div className="mt-1 normal-case font-normal">MMT CO₂e/yr</div></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ghgRiskAdjusted">GHG Risk-Adj.</MetricHelp><div className="mt-1 normal-case font-normal">Workbook baseline</div></th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 min-w-[300px]"><MetricHelp metric="keyStakeholders">Key Stakeholders</MetricHelp></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border text-sm">
+              <tbody className="text-sm">
                 {computedList.map((item) => (
                   <tr
                     key={item.id}
                     onClick={() => setSelectedInitiative(item)}
                     className="hover:bg-muted/50 transition cursor-pointer group"
                   >
-                    <td className="py-3 px-3 text-center">
+                    <td className="md:sticky md:left-0 md:z-10 bg-card group-hover:bg-muted transition-colors border-b border-border py-3 px-3 text-center w-[88px] min-w-[88px]">
                       <span
                         className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-sm ${
                           item.roeRank <= 3
@@ -660,7 +710,7 @@ export default function MoneyballPolicyDashboard() {
                       </span>
                     </td>
 
-                    <td className="py-3 px-3">
+                    <td className="sticky left-0 md:left-[88px] z-10 bg-card group-hover:bg-muted transition-colors border-b border-r border-border py-3 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
                       <div className="font-semibold text-foreground group-hover:text-primary transition">
                         {item.title}
                       </div>
@@ -675,7 +725,7 @@ export default function MoneyballPolicyDashboard() {
                     {(['L', 'D', 'F', 'R'] as const).map((factor) => (
                       <td
                         key={factor}
-                        className="py-3 px-2 text-center"
+                        className="border-b border-border py-3 px-2 text-center"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <input
@@ -695,20 +745,20 @@ export default function MoneyballPolicyDashboard() {
                       </td>
                     ))}
 
-                    <td className="py-3 px-3 text-right font-bold text-foreground">
+                    <td className="border-b border-border py-3 px-3 text-right font-bold text-foreground">
                       {(item.pWin * 100).toFixed(1)}%
                     </td>
 
-                    <td className="py-3 px-3 text-right text-foreground">
+                    <td className="border-b border-border py-3 px-3 text-right text-foreground">
                       ${item.impactM.toLocaleString()}M
                     </td>
 
-                    <td className="py-3 px-3 text-right font-semibold text-secondary">
+                    <td className="border-b border-border py-3 px-3 text-right font-semibold text-secondary">
                       ${item.evM.toFixed(0)}M/yr
                     </td>
 
                     <td
-                      className="py-3 px-2 text-center"
+                      className="border-b border-border py-3 px-2 text-center"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <input
@@ -728,11 +778,14 @@ export default function MoneyballPolicyDashboard() {
                       />
                     </td>
 
-                    <td className="py-3 px-3 text-right font-bold text-primary text-sm">
+                    <td className="border-b border-border py-3 px-3 text-right font-bold text-primary text-sm">
                       {item.roe.toFixed(1)}
                     </td>
-                    <td className="py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgMid)}</td>
-                    <td className="py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgRiskAdjusted)}</td>
+                    <td className="border-b border-border py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgMid)}</td>
+                    <td className="border-b border-border py-3 px-3 text-right tabular-nums">{formatGhg(INITIATIVE_CONTEXT[item.id]?.ghgRiskAdjusted)}</td>
+                    <td className="border-b border-border py-3 px-3 text-xs leading-relaxed text-muted-foreground whitespace-pre-line min-w-[300px] max-w-[360px]">
+                      {INITIATIVE_CONTEXT[item.id]?.keyStakeholders ?? 'Not supplied'}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -794,8 +847,16 @@ export default function MoneyballPolicyDashboard() {
                     <div><dt><MetricHelp metric="ghgMid">Midpoint</MetricHelp></dt><dd className="text-lg font-semibold">{formatGhg(INITIATIVE_CONTEXT[selectedInitiative.id]?.ghgMid)} <span className="text-sm font-normal">MMT CO₂e/yr</span></dd></div>
                     <div><dt><MetricHelp metric="ghgRiskAdjusted">Workbook risk-adjusted</MetricHelp></dt><dd className="text-lg font-semibold">{formatGhg(INITIATIVE_CONTEXT[selectedInitiative.id]?.ghgRiskAdjusted)} <span className="text-sm font-normal">MMT CO₂e/yr</span></dd></div>
                   </dl>
-                  {INITIATIVE_CONTEXT[selectedInitiative.id] && <p className="break-words text-xs text-muted-foreground">Source: {GHG_SOURCE}, {GHG_SHEET}, R{INITIATIVE_CONTEXT[selectedInitiative.id].sourceRow}:S{INITIATIVE_CONTEXT[selectedInitiative.id].sourceRow}. Supplied planning estimates; risk-adjusted values use the workbook’s fixed capture-adjusted baseline, not current dashboard sliders.</p>}
+                  {INITIATIVE_CONTEXT[selectedInitiative.id] && <p className="break-words text-xs text-muted-foreground">Source: {GHG_SOURCE}, {GHG_SHEET}. Supplied planning estimates; risk-adjusted values use the workbook’s fixed capture-adjusted baseline, not current dashboard sliders.</p>}
                 </section>
+                <div className="bg-background border border-border rounded-xl p-3.5">
+                  <div className="font-semibold text-foreground uppercase tracking-wider mb-1">
+                    Key Executive &amp; Legislative Stakeholders
+                  </div>
+                  <p className="text-foreground whitespace-pre-line">
+                    {INITIATIVE_CONTEXT[selectedInitiative.id]?.keyStakeholders ?? 'Not supplied'}
+                  </p>
+                </div>
                 <div className="bg-background border border-border rounded-xl p-3.5">
                   <div className="font-semibold text-destructive uppercase tracking-wider mb-1">
                     Problem Statement

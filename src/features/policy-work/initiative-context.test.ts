@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIATIVE_CONTEXT, formatGhg } from './initiative-context';
+import { METRIC_HELP_DEFINITIONS } from './MetricHelp';
 
 const sourceRows = [
   [9, 12, 18, 12.956625], [1, 13, 6.5, 5.1699375],
@@ -18,8 +19,26 @@ for (const [id, row, midpoint, adjusted] of sourceRows) {
     assert.equal(context.sourceRow, row);
     assert.equal(context.ghgMid, midpoint);
     assert.equal(context.ghgRiskAdjusted, adjusted);
+    assert.ok(context.keyStakeholders.includes('Executive Lead:'));
   });
 }
+
+test('key stakeholders match workbook entries for representative initiatives', () => {
+  assert.ok(INITIATIVE_CONTEXT[9].keyStakeholders.includes('Senate Nominations Committee'));
+  assert.ok(INITIATIVE_CONTEXT[2].keyStakeholders.includes('Sen. Charles Schwertner'));
+  assert.ok(INITIATIVE_CONTEXT[8].keyStakeholders.includes('Land Commissioner-elect Benjamin Flores'));
+  assert.ok(INITIATIVE_CONTEXT[6].keyStakeholders.includes('watch TDU utility pushback'));
+});
+
+test('metric tooltips do not reference spreadsheet column letters', () => {
+  for (const [key, [name, description]] of Object.entries(METRIC_HELP_DEFINITIONS)) {
+    assert.doesNotMatch(
+      `${name} ${description}`,
+      /\bcolumn\s+[A-Z]\b|\b[A-Z]\d+:[A-Z]\d+\b/i,
+      `Tooltip "${key}" should not reference spreadsheet column letters`
+    );
+  }
+});
 
 test('missing emissions remain missing, never an invented zero', () => {
   assert.equal(formatGhg(INITIATIVE_CONTEXT[16]?.ghgMid), 'Not supplied');
