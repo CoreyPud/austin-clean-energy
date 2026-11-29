@@ -12,3 +12,5 @@
 - [x] Add the supplied Moneyball dashboard as a public page with planning-assumption notes.
 - [x] Create a Policy work section and connect navigation and sitemaps.
 - [x] Verify dashboard interactions and section navigation; commit changes.
+- [x] Add metric tooltips and source-derived methodology without changing calculations.
+- [x] Verify explanations and dashboard interactions on desktop and mobile; commit changes.

@@ -14,6 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
+import { MetricHelp, PolicyMethodology } from './MetricHelp';
 
 export interface Initiative {
   id: number;
@@ -431,7 +432,7 @@ export default function MoneyballPolicyDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <span>Unadjusted Annual Impact Pool</span>
+              <MetricHelp metric="totalImpact">Unadjusted Annual Impact Pool</MetricHelp>
               <DollarSign className="w-4 h-4 text-secondary" />
             </div>
             <div className="text-2xl font-bold text-foreground mt-1.5">
@@ -442,7 +443,7 @@ export default function MoneyballPolicyDashboard() {
 
           <div className="bg-card border border-primary/30 rounded-xl p-4">
             <div className="flex items-center justify-between text-sm text-primary">
-              <span>Risk-Adjusted Expected Value (EV)</span>
+              <MetricHelp metric="totalEv">Risk-Adjusted Expected Value (EV)</MetricHelp>
               <TrendingUp className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-bold text-primary mt-1.5">
@@ -453,7 +454,7 @@ export default function MoneyballPolicyDashboard() {
 
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <span>Portfolio Avg Win Probability</span>
+              <MetricHelp metric="avgPWin">Portfolio Avg Win Probability</MetricHelp>
               <CheckCircle2 className="w-4 h-4 text-accent" />
             </div>
             <div className="text-2xl font-bold text-foreground mt-1.5">
@@ -464,7 +465,7 @@ export default function MoneyballPolicyDashboard() {
 
           <div className="bg-card border border-border rounded-xl shadow-sm p-4">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <span>Avg Launch Effort Score (E)</span>
+              <MetricHelp metric="avgEffort">Avg Launch Effort Score (E)</MetricHelp>
               <Scale className="w-4 h-4 text-secondary" />
             </div>
             <div className="text-2xl font-bold text-foreground mt-1.5">
@@ -497,7 +498,7 @@ export default function MoneyballPolicyDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-foreground font-medium">L: Statutory / Legal Authority</span>
+                <span className="text-foreground font-medium"><MetricHelp metric="L">L: Statutory / Legal Authority</MetricHelp></span>
                 <span className="text-secondary font-bold">{weights.L}%</span>
               </div>
               <Slider
@@ -514,7 +515,7 @@ export default function MoneyballPolicyDashboard() {
 
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-foreground font-medium">D: Decision-Maker Alignment</span>
+                <span className="text-foreground font-medium"><MetricHelp metric="D">D: Decision-Maker Alignment</MetricHelp></span>
                 <span className="text-primary font-bold">{weights.D}%</span>
               </div>
               <Slider
@@ -531,7 +532,7 @@ export default function MoneyballPolicyDashboard() {
 
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-foreground font-medium">F: Low Opposition Friction</span>
+                <span className="text-foreground font-medium"><MetricHelp metric="F">F: Low Opposition Friction</MetricHelp></span>
                 <span className="text-foreground font-bold">{weights.F}%</span>
               </div>
               <Slider
@@ -548,7 +549,7 @@ export default function MoneyballPolicyDashboard() {
 
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-foreground font-medium">R: Operational Readiness</span>
+                <span className="text-foreground font-medium"><MetricHelp metric="R">R: Operational Readiness</MetricHelp></span>
                 <span className="text-muted-foreground font-bold">{weights.R}%</span>
               </div>
               <Slider
@@ -622,17 +623,17 @@ export default function MoneyballPolicyDashboard() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-muted/50 border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3.5 px-3 text-center">ROE Rank</th>
+                  <th className="py-3.5 px-3 text-center"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
                   <th className="py-3.5 px-3 min-w-[240px]">Executive Initiative & Venue</th>
-                  <th className="py-3.5 px-2 text-center">Legal (L)</th>
-                  <th className="py-3.5 px-2 text-center">Align (D)</th>
-                  <th className="py-3.5 px-2 text-center">Friction (F)</th>
-                  <th className="py-3.5 px-2 text-center">Ready (R)</th>
-                  <th className="py-3.5 px-3 text-right">Win Prob</th>
-                  <th className="py-3.5 px-3 text-right">Mid Impact</th>
-                  <th className="py-3.5 px-3 text-right">Expected Val</th>
-                  <th className="py-3.5 px-2 text-center">Effort (E)</th>
-                  <th className="py-3.5 px-3 text-right text-primary">ROE Index</th>
+                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="L">Legal (L)</MetricHelp></th>
+                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
+                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
+                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="R">Ready (R)</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="pWin">Win Prob</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="impactM">Mid Impact</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right"><MetricHelp metric="ev">Expected Val</MetricHelp></th>
+                  <th className="py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
+                  <th className="py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border text-sm">
@@ -738,6 +739,8 @@ export default function MoneyballPolicyDashboard() {
             </span>
           </div>
         </div>
+
+        <PolicyMethodology />
 
         {/* Detail Drawer / Modal */}
         {selectedInitiative && (

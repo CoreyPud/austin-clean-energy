@@ -32,3 +32,4 @@
 - Utility Innovation Registry lives in src/features/utility-registry as the supplied six-tab component with a public wrapper; old sub-URLs render the same page — keeps uploaded source intact while preserving links.
 - Solar Options reuses roof/bill/owner models; screening stays in its feature module to keep host income separate from investor revenue.
 - Moneyball Policy Dashboard keeps the supplied interactive component in src/features/policy-work with a public wrapper; scores and dollar impacts are labeled planning assumptions, and edits are session-only.
+- Policy dashboard metric explanations live in MetricHelp.tsx and describe the supplied calculations, including normalization and filter scope, without inventing validated scoring rubrics.
