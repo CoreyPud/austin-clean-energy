@@ -81,6 +81,8 @@ const PropertyAssessment = () => {
   const pickedLocation = useRef<{ address: string; lat: number; lng: number } | null>(null);
   const [typeLookupStatus, setTypeLookupStatus] = useState<"idle" | "checking" | "matched" | "unmatched">("idle");
   const [results, setResults] = useState<any>(null);
+  // A new lookup/restored property starts a layout; quiz updates do not.
+  const [assessmentRun, setAssessmentRun] = useState(0);
   const [monthlyBill, setMonthlyBill] = useState(150);
   const [uploadedKwh, setUploadedKwh] = useState<number[] | null>(null);
   const [uploadedBillData, setUploadedBillData] = useState<{ label: string; kwh: number; bill: number }[] | null>(null);
@@ -101,7 +103,7 @@ const PropertyAssessment = () => {
   useEffect(() => {
     setAddedRoofs([]);
     setBlockedAreas([]);
-  }, [results]);
+  }, [assessmentRun]);
 
   const { mergedPanels, assessmentAzimuths, assessmentPitches, assessmentSegmentAreas } = useMemo(() => {
     const sc = results?.solarCenter;
@@ -161,7 +163,7 @@ const PropertyAssessment = () => {
   // Roof surfaces (Google Solar segments) the user switched off -- e.g. trees, ground, carports.
   const [excludedSegments, setExcludedSegments] = useState<Set<number>>(new Set());
   const [preferredSegments, setPreferredSegments] = useState<number[]>([]);
-  useEffect(() => { setExcludedSegments(new Set()); setPreferredSegments([]); }, [results]);
+  useEffect(() => { setExcludedSegments(new Set()); setPreferredSegments([]); }, [assessmentRun]);
   const toggleSegment = (seg: number) => {
     const active = activeSurfaceCounts[seg] ?? 0;
     const available = roofSurfaces.find(surface => surface.seg === seg)?.count ?? 0;
@@ -239,7 +241,6 @@ const PropertyAssessment = () => {
   // assessmentRun bumps only on a new address lookup (handleAssess), not when the quiz merges
   // its response into `results` -- otherwise finishing the quiz would wipe the size the user
   // had picked.
-  const [assessmentRun, setAssessmentRun] = useState(0);
   const [needsResize, setNeedsResize] = useState(false);
   useEffect(() => setNeedsResize(true), [assessmentRun, propertyType]);
   useEffect(() => {
@@ -591,6 +592,7 @@ const PropertyAssessment = () => {
 
   const handleStartOver = () => {
     setResults(null);
+    setAssessmentRun((n) => n + 1);
     setQuizCompleted(false);
     setCouncilOutreachScript(null);
     setShowLifestyleForm(false);
