@@ -5,7 +5,6 @@ import {
   Sliders,
   RotateCcw,
   Plus,
-  Search,
   ArrowUpDown,
   DollarSign,
   TrendingUp,
@@ -16,6 +15,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
+import { SearchField } from '@/components/ui/search-field';
 import { MetricHelp, MetricCardTooltip, PolicyMethodology } from './MetricHelp';
 import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiative-context';
 
@@ -396,16 +396,14 @@ export default function MoneyballPolicyDashboard() {
 
         {/* Filters & Sort Controls */}
         <div className="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search initiatives, agencies (PUCT, SECO, GLO, TCEQ)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-card border border-border rounded-md pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
-            />
-          </div>
+          <SearchField
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Search initiatives, agencies (PUCT, SECO, GLO, TCEQ)..."
+            label="Search initiatives"
+            className="min-w-0 flex-1 md:max-w-md"
+            inputClassName="h-auto border-border bg-card py-2 text-sm"
+          />
 
           <div className="flex flex-wrap items-center gap-2">
             <select

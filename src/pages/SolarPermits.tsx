@@ -6,6 +6,7 @@ import { useSeo } from '@/hooks/use-seo';
 import PageHeader from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { SearchField } from '@/components/ui/search-field';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -175,7 +176,7 @@ export default function SolarPermits() {
       </section>
       <section aria-label="Permit filters" onFocusCapture={() => setFullRequested(true)} className="border-y border-border py-5 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="permit-search">Address, permit number, ZIP or description</Label><div className="relative"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><Input id="permit-search" className="pl-9" value={filters.search} onChange={e => update('search', e.target.value)} placeholder="Search permits" /></div></div>
+          <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="permit-search">Address, permit number, ZIP or description</Label><SearchField id="permit-search" value={filters.search} onChange={v => update('search', v)} placeholder="Search permits" label="Search permits" /></div>
           {textFilter('host', 'Host / owner', 'text', 'Owner name')}{textFilter('contractor', 'Contractor', 'text', 'Contractor name')}
           {optionFilter('status', 'Status', statuses)}{optionFilter('type', 'Permit class', classes)}{textFilter('minKw', 'Minimum kW', 'number')}{textFilter('maxKw', 'Maximum kW', 'number')}
           {optionFilter('equipment', 'Equipment', Object.keys(equipmentLabels), equipmentLabels)}{textFilter('minDays', 'Issued → final, at least (days)', 'number')}{textFilter('maxDays', 'Issued → final, at most (days)', 'number', 'e.g. 40')}{textFilter('from', 'From date', 'date')}{textFilter('to', 'Through date', 'date')}

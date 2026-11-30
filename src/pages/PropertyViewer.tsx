@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AUSTIN_REF_HRS, TSRF_MIN, GOOGLE_PANEL_DIMS } from "@/lib/solar-filters";
-import { ArrowLeft, Loader2, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Lock, Search, Download, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Loader2, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Lock, Download, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
@@ -636,15 +637,15 @@ export default function PropertyViewer() {
 
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-muted-foreground">Address / owner</p>
-              <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
-                <Input
-                  className="h-7 pl-7 pr-3 text-sm w-full"
-                  placeholder="Filter by address or owner…"
-                  value={searchQuery}
-                  onChange={e => { setSearchQuery(e.target.value); setTablePage(0); }}
-                />
-              </div>
+              <SearchField
+                value={searchQuery}
+                onChange={v => { setSearchQuery(v); setTablePage(0); }}
+                placeholder="Filter by address or owner…"
+                label="Filter by address or owner"
+                showIcon={false}
+                inputClassName="h-7 pr-3 text-sm"
+                clearClassName="h-7 w-7"
+              />
             </div>
 
             <div className="space-y-2">

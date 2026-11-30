@@ -59,6 +59,15 @@
 .uir .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 .uir .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 22px; }
 .uir .tools .search { grid-column: 1 / -1; }
+.uir .search-row { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+.uir .search-row input { flex: 1 1 auto; }
+.uir .search-row button {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.uir .search-row button:hover { color: var(--ink); border-color: var(--accent); }
+.uir .search-row button[disabled] { visibility: hidden; }
 .uir label.f { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-family: var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); min-width: 0; }
 .uir input[type=search], .uir select {
   font: inherit; font-size: 15px; color: var(--ink); background: var(--surface);

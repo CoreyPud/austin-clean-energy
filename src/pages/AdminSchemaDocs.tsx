@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 import { ArrowLeft, Database, KeyRound, Link2, Copy, Search } from "lucide-react";
 import { toast } from "sonner";
 
@@ -564,15 +564,13 @@ export default function AdminSchemaDocs() {
           </div>
         </div>
 
-        <div className="relative mb-6">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            className="pl-9"
-            placeholder="Search tables, columns, or descriptions…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
+        <SearchField
+          className="mb-6"
+          value={query}
+          onChange={setQuery}
+          placeholder="Search tables, columns, or descriptions…"
+          label="Search tables, columns, or descriptions"
+        />
 
         {/* Table of contents */}
         <Card className="mb-8">

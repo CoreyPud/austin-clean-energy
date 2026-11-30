@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Link, Search, Trash2, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -32,10 +32,13 @@ export default function SavedPropertiesTable({ rows, updatingIds, onOpen, onLowI
   const visible = useMemo(() => selectSavedProperties(rows, search, type, sort, ascending), [rows, search, type, sort, ascending]);
   return <section className="space-y-3" aria-label="Saved properties table">
     <div className="flex flex-wrap gap-3 items-center">
-      <div className="relative flex-1 min-w-[180px]">
-        <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-        <Input aria-label="Search saved addresses" placeholder="Search address" value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
-      </div>
+      <SearchField
+        value={search}
+        onChange={setSearch}
+        placeholder="Search address"
+        label="Search saved addresses"
+        className="min-w-[180px] flex-1"
+      />
       <Select value={type} onValueChange={setType}>
         <SelectTrigger className="w-[190px]" aria-label="Filter by property type"><SelectValue /></SelectTrigger>
         <SelectContent><SelectItem value="all">All property types</SelectItem>{types.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { CalendarDays, CheckCircle2, ChevronRight, CircleAlert, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SearchField } from "@/components/ui/search-field";
 import { Progress } from "@/components/ui/progress";
 import { dayToIso, isContingency, isMilestone, scheduleProgress } from "./schedule";
 import type { GanttTask, ScheduledTask } from "./types";
@@ -38,10 +39,12 @@ export function PropertyBoardView({
   return (
     <div className="space-y-4 px-4">
       <div className="grid gap-2 rounded-md border border-border bg-background p-3 sm:grid-cols-[minmax(220px,1fr)_220px_160px]">
-        <label className="flex items-center gap-2 rounded-md border border-input px-3">
-          <Search className="size-4 text-muted-foreground" />
-          <input aria-label="Search tasks" className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none" placeholder="Search tasks, workstreams, or responsible party" value={search} onChange={(e) => setSearch(e.target.value)} />
-        </label>
+        <SearchField
+          value={search}
+          onChange={setSearch}
+          placeholder="Search tasks, workstreams, or responsible party"
+          label="Search tasks"
+        />
         <select aria-label="Filter by responsible party" className="rounded-md border border-input bg-background px-3 py-2 text-sm" value={party} onChange={(e) => setParty(e.target.value)}>
           <option>All assignees</option>
           {parties.map((p) => <option key={p}>{p}</option>)}

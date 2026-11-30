@@ -4,6 +4,7 @@ import CouncilPageCards from "@/components/CouncilPageCards";
 import PageHeader from "@/components/PageHeader";
 import { useSeo } from "@/hooks/use-seo";
 import { supabase } from "@/integrations/supabase/client";
+import { SearchField } from "@/components/ui/search-field";
 
 // Read-only register generated offline by decisions-poc and written to
 // public/data/council-decisions.json. Fetched at load (kept out of the JS bundle);
@@ -154,9 +155,16 @@ export default function CouncilDecisions() {
         {data && (
           <>
             <div className="flex flex-wrap items-center gap-2">
-              <input
-                type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search decisions…"
-                className="flex-1 min-w-[180px] rounded-md border border-input bg-background px-3 py-1.5 text-sm"
+              <SearchField
+                type="search"
+                value={q}
+                onChange={setQ}
+                placeholder="Search decisions…"
+                label="Search decisions"
+                showIcon={false}
+                className="min-w-[180px] flex-1"
+                inputClassName="h-auto py-1.5 text-sm"
+                clearClassName="h-7 w-7"
               />
               <select value={topic} onChange={(e) => setTopic(e.target.value)}
                 className="rounded-md border border-input bg-background px-2 py-1.5 text-sm">

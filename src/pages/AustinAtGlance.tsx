@@ -10,8 +10,6 @@ import {
   Network,
   Trophy,
   MessageSquare,
-  Search,
-  X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
@@ -32,7 +30,7 @@ import FeatureCard from "@/components/FeatureCard";
 import { PAGES as COUNCIL_PAGES, COUNCIL_PAGE_KEYS, CouncilIconPreview } from "@/components/CouncilPageCards";
 import { ImagePreview } from "@/components/FeaturePreviews";
 import { loadPowerMoney, FUEL_META, FUEL_ORDER, type FuelKey } from "@/lib/power-money";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 
 // Page sections, in order; ids are the jump-link anchors.
 const SECTIONS = [
@@ -696,26 +694,13 @@ const AustinAtGlance = () => {
         <div className="space-y-16 max-w-5xl mx-auto">
           {/* Search across all tools, with jump links attached right below */}
           <div>
-            <div className="max-w-md relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-            <Input
-              type="text"
+            <div className="max-w-md">
+            <SearchField
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={setQuery}
               placeholder="Search tools — try solar, EV, or bills"
-              aria-label="Search tools"
-              className="pl-9 pr-9"
+              label="Search tools"
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
             {normalizedQuery && (
               <p className="mt-2 text-sm text-muted-foreground" role="status">
                 {matchCount} {matchCount === 1 ? "tool matches" : "tools match"} “{query.trim()}”

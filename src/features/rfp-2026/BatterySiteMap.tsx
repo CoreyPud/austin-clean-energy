@@ -6,9 +6,9 @@ import { svg } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { BatteryLogicPanel } from "./BatteryLogicPanel";
 import { Moon, Sun, Plus, Minus, RotateCcw, ArrowLeft } from "lucide-react";
+import { SearchField } from "@/components/ui/search-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -151,7 +151,7 @@ export default function BatterySiteMap() {
                 <SelectContent><SelectItem value="all">All ZIPs</SelectItem>{zipOptions.map(([z, hi]) => <SelectItem key={z} value={z}>{z}{hi ? " · top growth" : ""}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div className="space-y-2"><Label htmlFor="rfp-q">Search name or address</Label><Input id="rfp-q" value={f.q} onChange={(e) => update({ q: e.target.value })} placeholder="e.g. Lamar" /></div>
+            <div className="space-y-2"><Label htmlFor="rfp-q">Search name or address</Label><SearchField id="rfp-q" value={f.q} onChange={v => update({ q: v })} placeholder="e.g. Lamar" label="Search site name or address" showIcon={false} /></div>
             <div className="space-y-2 border-t pt-4">
               <p className="font-semibold">Battery sizing</p>
               <Label>Battery kW as a share of solar kW: <span className="rfp-num">{f.ratio.toFixed(2)}</span></Label>

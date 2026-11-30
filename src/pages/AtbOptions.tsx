@@ -3,7 +3,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import PageHeader from "@/components/PageHeader";
 import { useSeo } from "@/hooks/use-seo";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import MultiSelectDropdown from "@/components/explore/MultiSelectDropdown";
 
@@ -144,7 +144,15 @@ export default function AtbOptions() {
               </Select>
             </Field>
             <Field label="Search (e.g. class 4, 4hr)">
-              <Input className="h-8 text-xs" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter by name" />
+              <SearchField
+                value={q}
+                onChange={setQ}
+                placeholder="Filter by name"
+                label="Filter technology options by name"
+                showIcon={false}
+                inputClassName="h-8 text-xs"
+                clearClassName="h-8 w-8"
+              />
             </Field>
           </CardContent>
         </Card>

@@ -11,6 +11,7 @@ import {
   uniq, VENUES, type Filters,
 } from "./utility-registry-engine";
 import { BarCell, ColorPill, ConfidenceDot, KeyLegend, Meter, SourceList, StatusBar, StatusPill } from "./utility-registry-charts";
+import { ClearButton } from "@/components/ui/search-field";
 
 const CONTACT_EMAIL = ""; // Put a real address here to show a corrections link in the banner.
 const AS_OF = "Oct 20, 2026";
@@ -180,7 +181,10 @@ function RegistryView({ f, set, reset, openIds, setOpenIds }: {
       </div>
       <div className="tools">
         <label className="f search">Search
-          <input type="search" placeholder="Search records" value={f.q} onChange={(e) => set({ q: e.target.value })} />
+          <span className="search-row">
+            <input type="search" placeholder="Search records" value={f.q} onChange={(e) => set({ q: e.target.value })} />
+            <ClearButton hasValue={!!f.q} onClear={() => set({ q: "" })} label="Clear record search" />
+          </span>
         </label>
         {pick("type", "Utility type", opts.type)}
         {pick("state", "State", opts.state)}
@@ -274,7 +278,7 @@ function StatesView({ onShow }: { onShow: (abbr: string) => void }) {
       <div className="banner" role="note">Standards use NCSL (2021 baseline) corrected with Berkeley Lab's 2025 changes. Incentives come mostly from commercial guides and are rated Low. Verify with the state energy office.</div>
       <KeyLegend items={STATE_KINDS.map((k) => ({ label: k, cssVar: KIND_VAR[k], n: stateProfiles.filter((s) => s.kind === k).length }))} />
       <div className="tools">
-        <label className="f search">Search<input type="search" placeholder="Search states" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="f search">Search<span className="search-row"><input type="search" placeholder="Search states" value={q} onChange={(e) => setQ(e.target.value)} /><ClearButton hasValue={!!q} onClear={() => setQ("")} label="Clear state search" /></span></label>
         <label className="f">Standard type
           <select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">All</option>{STATE_KINDS.map((k) => <option key={k}>{k}</option>)}</select>
         </label>
@@ -367,7 +371,7 @@ function SolarView() {
         <div className="card"><b>43.2 GWdc</b><span>Total installed in 2025</span><em>279 GWdc cumulative. Sources: SEIA and Wood Mackenzie.</em></div>
       </div>
       <div className="tools">
-        <label className="f search">Search<input type="search" placeholder="Search states" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="f search">Search<span className="search-row"><input type="search" placeholder="Search states" value={q} onChange={(e) => setQ(e.target.value)} /><ClearButton hasValue={!!q} onClear={() => setQ("")} label="Clear state search" /></span></label>
         <label className="f">Sort
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="gen">Jan-Jul 2026 solar output</option><option value="ut">Utility-scale output</option>
@@ -460,7 +464,7 @@ function EfficiencyView() {
         <div className="card"><b>Solar for All</b><span>Court ruling</span><em>A federal judge vacated EPA's August 2025 termination on Sept 18, 2026. EPA is weighing an appeal.</em></div>
       </div>
       <div className="tools">
-        <label className="f search">Search<input type="search" placeholder="Search states or administrators" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="f search">Search<span className="search-row"><input type="search" placeholder="Search states or administrators" value={q} onChange={(e) => setQ(e.target.value)} /><ClearButton hasValue={!!q} onClear={() => setQ("")} label="Clear rebate search" /></span></label>
         <label className="f">Rebate status<select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All</option>{REBATE_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></label>
         <label className="f">Sort
           <select value={sort} onChange={(e) => setSort(e.target.value)}>

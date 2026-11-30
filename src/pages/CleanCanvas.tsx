@@ -9,7 +9,7 @@ import { useSeo } from "@/hooks/use-seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Discussion } from "@/features/clean-canvas/Discussion";
 import { IdeaForm } from "@/features/clean-canvas/IdeaForm";
@@ -216,10 +216,13 @@ export default function CleanCanvas() {
             requestAnimationFrame(() => document.getElementById(`idea-${idea.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
           }} />}
           <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 md:flex-row md:items-center">
-            <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search ideas and resources" aria-label="Search ideas and resources" className="pl-9" />
-            </div>
+            <SearchField
+              value={query}
+              onChange={setQuery}
+              placeholder="Search ideas and resources"
+              label="Search ideas and resources"
+              className="min-w-0 flex-1"
+            />
             <Select value={topic || "all"} onValueChange={(value) => setTopic(value === "all" ? "" : value)}>
               <SelectTrigger className="min-w-0 md:w-64" aria-label="Filter by topic"><SelectValue /></SelectTrigger>
               <SelectContent><SelectItem value="all">All topics</SelectItem>{CLEAN_CANVAS_TOPICS.map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}</SelectContent>

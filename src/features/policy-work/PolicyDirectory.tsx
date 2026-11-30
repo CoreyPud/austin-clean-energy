@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Building2, CalendarDays, ExternalLink, Search, Users } from 'lucide-react';
+import { Building2, CalendarDays, ExternalLink, Users } from 'lucide-react';
 import type { Initiative } from './policy-model';
+import { filterInitiativesByQuery } from './initiative-search';
+import { SearchField } from '@/components/ui/search-field';
 import campaignsSource from './policy-campaign-v2.6.json';
 import partnersSource from './execution-partners-v2.6.json';
 
@@ -8,14 +10,34 @@ export const executionPartnersData = partnersSource;
 export const campaignPlaybookData = campaignsSource;
 
 export function InitiativeDirectory({ items, onSelect }: { items: Initiative[]; onSelect: (item: Initiative) => void }) {
+  const [query, setQuery] = useState('');
+  const filtered = useMemo(() => filterInitiativesByQuery(items, query), [items, query]);
+
   return (
     <section aria-labelledby="initiative-directory-heading" className="space-y-5">
       <div>
         <h2 id="initiative-directory-heading" className="text-2xl font-bold">17 Executive Initiatives</h2>
         <p className="mt-1 text-sm text-muted-foreground">Open an initiative for its source narrative, stakeholders, money-flow context, and emissions estimates.</p>
       </div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Search initiatives, agencies (PUCT, SECO, GLO, TCEQ), venues, timelines…"
+          label="Search initiatives"
+          className="md:max-w-xl"
+        />
+        <p className="text-sm text-muted-foreground" role="status">
+          Showing {filtered.length} of {items.length}
+        </p>
+      </div>
+      {filtered.length === 0 ? (
+        <p className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+          No initiative matches “{query.trim()}”. Try an agency (PUCT, TCEQ, GLO, SECO), a policy area, or a shorter phrase.
+        </p>
+      ) : (
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {items.map((item) => (
+        {filtered.map((item) => (
           <button key={item.id} type="button" onClick={() => onSelect(item)} className="rounded-xl border border-border bg-card p-5 text-left shadow-sm transition hover:border-primary hover:shadow-md">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">{item.policyArea}</span>
             <h3 className="mt-2 text-lg font-semibold leading-snug">{item.title}</h3>
@@ -27,6 +49,7 @@ export function InitiativeDirectory({ items, onSelect }: { items: Initiative[]; 
           </button>
         ))}
       </div>
+      )}
     </section>
   );
 }
@@ -47,11 +70,14 @@ export function ExecutionPartners() {
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">All 50 directory entries and their “Vetted Partner” labels come from the supplied v2.6 workbook. Inclusion is not an endorsement, procurement award, or independently verified qualification.</p>
       </div>
       <div className="flex flex-col gap-3 md:flex-row">
-        <label className="relative flex-1">
-          <span className="sr-only">Search execution partners</span>
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search partners, roles, or initiatives…" className="w-full rounded-md border border-border bg-card py-2 pl-9 pr-3 text-sm" />
-        </label>
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Search partners, roles, or initiatives…"
+          label="Search execution partners"
+          className="min-w-0 flex-1"
+          inputClassName="h-auto border-border bg-card py-2 text-sm"
+        />
         <select aria-label="Filter partners by policy pillar" value={pillar} onChange={(event) => setPillar(event.target.value)} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
           <option value="All">All policy pillars</option>
           {pillars.map((value) => <option key={value}>{value}</option>)}

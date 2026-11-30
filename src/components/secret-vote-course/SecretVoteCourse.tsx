@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useCourseAuth } from "@/hooks/use-course-auth";
-import { LogIn, LogOut } from "lucide-react";
+import { LogIn, LogOut, X } from "lucide-react";
 import "./secret-vote-course.css";
 import {
   MODULES,
@@ -484,7 +484,23 @@ function LexiconView({
           placeholder={'Search terms, e.g. "basis cost", "LCOE", "executive session"…'}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && search) {
+              e.preventDefault();
+              onSearchChange("");
+            }
+          }}
         />
+        <button
+          type="button"
+          className="sv-lex-clear"
+          onClick={() => onSearchChange("")}
+          disabled={!search}
+          aria-label="Clear search"
+          title="Clear search"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
         <div className="sv-lex-pills">
           {cats.map((c) => (
             <div key={c} className={"sv-lex-pill" + (cat === c ? " sv-active" : "")} onClick={() => onCatChange(c)}>
