@@ -1375,6 +1375,63 @@ export type Database = {
         }
         Relationships: []
       }
+      property_playlist_items: {
+        Row: {
+          assessment_id: string
+          created_at: string
+          playlist_id: string
+        }
+        Insert: {
+          assessment_id: string
+          created_at?: string
+          playlist_id: string
+        }
+        Update: {
+          assessment_id?: string
+          created_at?: string
+          playlist_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "property_playlist_items_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "saved_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "property_playlist_items_playlist_id_fkey"
+            columns: ["playlist_id"]
+            isOneToOne: false
+            referencedRelation: "property_playlists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      property_playlists: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       proposed_peaker_sites: {
         Row: {
           id: number

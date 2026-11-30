@@ -155,6 +155,13 @@
       "when": 1795838116930,
       "tag": "0021_solar_site_intake",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796043859444,
+      "tag": "0022_add_property_playlists",
+      "breakpoints": true
     }
   ]
 }
