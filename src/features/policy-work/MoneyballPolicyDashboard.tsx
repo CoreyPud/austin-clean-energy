@@ -18,6 +18,7 @@ import { Slider } from '@/components/ui/slider';
 import { SearchField } from '@/components/ui/search-field';
 import { MetricHelp, MetricCardTooltip, PolicyMethodology } from './MetricHelp';
 import { INITIATIVE_CONTEXT, GHG_SOURCE, GHG_SHEET, formatGhg } from './initiative-context';
+import { compareByStartDate, formatInitiativeDate, initiativeSprintWindow, initiativeStartDate } from './initiative-dates';
 
 import { Button } from '@/components/ui/button';
 import { INITIAL_INITIATIVES, DEFAULT_WEIGHTS, DEFAULT_CAPTURE_PENALTY, scoreInitiative, directGhgTotal, type Initiative } from './policy-model';
@@ -33,7 +34,7 @@ export default function MoneyballPolicyDashboard() {
   const [activeTab, setActiveTab] = useState<'overview' | 'initiatives' | 'partners' | 'playbook' | 'gantt'>('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [areaFilter, setAreaFilter] = useState('All');
-  const [sortBy, setSortBy] = useState<'roe' | 'evM' | 'adjustedPWin' | 'impactM'>('roe');
+  const [sortBy, setSortBy] = useState<'roe' | 'evM' | 'adjustedPWin' | 'impactM' | 'startDate'>('roe');
   const [selectedInitiative, setSelectedInitiative] = useState<Initiative | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const topScrollRef = useRef<HTMLDivElement>(null);
@@ -113,7 +114,7 @@ export default function MoneyballPolicyDashboard() {
           item.policyArea.toLowerCase().includes(q);
         return matchesArea && matchesSearch;
       })
-      .sort((a, b) => b[sortBy] - a[sortBy]);
+      .sort((a, b) => (sortBy === 'startDate' ? compareByStartDate(a.id, b.id) : b[sortBy] - a[sortBy]));
   }, [initiatives, weights, weightSum, searchQuery, areaFilter, sortBy, capturePenalty]);
 
   const portfolioStats = useMemo(() => {
@@ -425,7 +426,8 @@ export default function MoneyballPolicyDashboard() {
                 { key: 'roe', label: 'ROE Rank' },
                 { key: 'evM', label: 'Expected Value' },
                 { key: 'adjustedPWin', label: 'Win Prob %' },
-                { key: 'impactM', label: 'Gross Impact' }
+                { key: 'impactM', label: 'Gross Impact' },
+                { key: 'startDate', label: 'Start Date' }
               ].map((tab) => (
                 <Button
                   key={tab.key}
@@ -470,6 +472,7 @@ export default function MoneyballPolicyDashboard() {
                 <tr className="text-xs uppercase tracking-wider text-muted-foreground">
                   <th className="sticky top-0 md:left-0 z-20 md:z-30 bg-muted border-b border-border py-3.5 px-3 text-center w-[88px] min-w-[88px]"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
                   <th className="sticky top-0 left-0 md:left-[88px] z-30 bg-muted border-b border-r border-border py-3.5 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">Executive Initiative &amp; Venue</th>
+                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 min-w-[132px]"><MetricHelp metric="startDate">Start Date</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="L">Legal (L)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="F">Friction (F)</MetricHelp></th>
@@ -517,6 +520,15 @@ export default function MoneyballPolicyDashboard() {
                         <span className="text-muted-foreground">•</span>
                         <span className="text-secondary">{item.policyArea}</span>
                       </div>
+                    </td>
+
+                    <td
+                      className="border-b border-border py-3 px-3 whitespace-nowrap"
+                      title={initiativeSprintWindow(item.id)}
+                    >
+                      <span className="font-medium tabular-nums text-foreground">
+                        {formatInitiativeDate(initiativeStartDate(item.id))}
+                      </span>
                     </td>
 
                     {(['L', 'D', 'F', 'R'] as const).map((factor) => (
