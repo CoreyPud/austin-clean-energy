@@ -9,6 +9,51 @@ export interface SavedPropertyData {
   updated_at: string;
 }
 
+export interface PropertyPlaylist {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PlaylistItem {
+  playlist_id: string;
+  assessment_id: string;
+}
+
+export function normalizePlaylistName(name: string): string {
+  return name.trim().replace(/\s+/g, " ").slice(0, 120);
+}
+
+export function playlistNameFromFilename(filename: string): string {
+  const stem = filename.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+  return normalizePlaylistName(stem);
+}
+
+export function filterByPlaylist<T extends { id: string }>(
+  rows: T[],
+  playlistId: string | null,
+  items: PlaylistItem[],
+): T[] {
+  if (!playlistId) return rows;
+  const memberIds = new Set(items.filter(i => i.playlist_id === playlistId).map(i => i.assessment_id));
+  return rows.filter(r => memberIds.has(r.id));
+}
+
+export function playlistCounts(
+  playlists: PropertyPlaylist[],
+  items: PlaylistItem[],
+  validRowIds: Set<string>,
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const p of playlists) counts.set(p.id, 0);
+  for (const item of items) {
+    if (!validRowIds.has(item.assessment_id)) continue;
+    if (counts.has(item.playlist_id)) counts.set(item.playlist_id, (counts.get(item.playlist_id) ?? 0) + 1);
+  }
+  return counts;
+}
+
 export const PROPERTY_TYPE_NAMES: Record<string, string> = {
   "single-family": "Single family", single_family: "Single family",
   "multi-family": "Multifamily", multifamily: "Multifamily",

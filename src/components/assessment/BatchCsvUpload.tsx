@@ -1,9 +1,12 @@
 import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileUp, Loader2, Square } from "lucide-react";
 import { toast } from "sonner";
+import { normalizePlaylistName, playlistNameFromFilename, type PropertyPlaylist } from "@/lib/saved-property-table";
 
 const MAX_ROWS = 100;
 const DELAY_MS = 10_000;
@@ -73,19 +76,24 @@ function toBatchRows(table: string[][]): { rows: BatchRow[]; skipped: number } {
 
 interface Props {
   userId: string;
-  onFinished: () => void;
+  playlists: PropertyPlaylist[];
+  onEnsurePlaylist: (name: string) => Promise<PropertyPlaylist | null>;
+  onAddToPlaylist: (playlistId: string, assessmentId: string) => Promise<void>;
+  onFinished: (playlistId?: string | null) => void;
 }
 
-const BatchCsvUpload = ({ userId, onFinished }: Props) => {
+const BatchCsvUpload = ({ userId, playlists, onEnsurePlaylist, onAddToPlaylist, onFinished }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const stopRef = useRef(false);
   const [statuses, setStatuses] = useState<RowStatus[]>([]);
   const [running, setRunning] = useState(false);
+  const [playlistChoice, setPlaylistChoice] = useState<string>("__new__");
+  const [newPlaylistName, setNewPlaylistName] = useState("");
 
   const setStatus = (i: number, s: Partial<RowStatus>) =>
     setStatuses((prev) => prev.map((p, j) => (j === i ? { ...p, ...s } : p)));
 
-  const run = async (rows: BatchRow[]) => {
+  const run = async (rows: BatchRow[], targetPlaylistId: string | null) => {
     stopRef.current = false;
     setRunning(true);
     setStatuses(rows.map((r) => ({ address: r.address, state: "pending" })));
@@ -106,19 +114,21 @@ const BatchCsvUpload = ({ userId, onFinished }: Props) => {
         const address: string = data?.address || row.address;
         const calculator_state = { billingMode: row.billingMode, maxFit: true, financeMode: "cash", billViewMode: "estimate" };
         const { data: existing } = await supabase
-          .from("saved_assessments").select("id").ilike("address", address).limit(1);
+          .from("saved_assessments").select("id").eq("user_id", userId).ilike("address", address).limit(1);
         const payload = { address, property_type: row.propertyType, calculator_state, results: data };
-        const { error: saveErr } = existing?.[0]
-          ? await supabase.from("saved_assessments").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", existing[0].id)
-          : await supabase.from("saved_assessments").insert({ ...payload, user_id: userId });
-        if (saveErr) throw new Error(saveErr.message);
+        const existingId = existing?.[0]?.id;
+        const { data: savedRow, error: saveErr } = existingId
+          ? await supabase.from("saved_assessments").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", existingId).select("id").single()
+          : await supabase.from("saved_assessments").insert({ ...payload, user_id: userId }).select("id").single();
+        if (saveErr || !savedRow) throw new Error(saveErr?.message || "Couldn't save assessment");
+        if (targetPlaylistId) await onAddToPlaylist(targetPlaylistId, savedRow.id);
         setStatus(i, { state: "done" });
       } catch (e: any) {
         setStatus(i, { state: "error", message: e?.message || "Failed" });
       }
     }
     setRunning(false);
-    onFinished();
+    onFinished(targetPlaylistId);
     toast.success(stopRef.current ? "Batch stopped" : "Batch finished");
   };
 
@@ -130,7 +140,22 @@ const BatchCsvUpload = ({ userId, onFinished }: Props) => {
     if (rows.length === 0) return toast.error("No valid street addresses found in that file.");
     if (rows.length > MAX_ROWS) toast(`Only the first ${MAX_ROWS} addresses will be run.`);
     if (skipped) toast(`${skipped} row${skipped === 1 ? "" : "s"} skipped (not a full street address).`);
-    run(rows.slice(0, MAX_ROWS));
+
+    let targetPlaylistId: string | null = null;
+    if (playlistChoice === "__new__") {
+      const desired = normalizePlaylistName(newPlaylistName) || playlistNameFromFilename(file.name);
+      if (desired) {
+        const created = await onEnsurePlaylist(desired);
+        if (created) {
+          targetPlaylistId = created.id;
+          setPlaylistChoice(created.id);
+          setNewPlaylistName("");
+        }
+      }
+    } else if (playlistChoice !== "none") {
+      targetPlaylistId = playlistChoice;
+    }
+    run(rows.slice(0, MAX_ROWS), targetPlaylistId);
   };
 
   const done = statuses.filter((s) => s.state === "done" || s.state === "error").length;
@@ -145,6 +170,31 @@ const BatchCsvUpload = ({ userId, onFinished }: Props) => {
         <b>profit</b> (for-profit or nonprofit). Each is sized to the most solar that fits the roof and saved
         here. Runs about one address every 10 seconds — keep this tab open.
       </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Select value={playlistChoice} onValueChange={setPlaylistChoice} disabled={running}>
+          <SelectTrigger className="h-8 w-[210px] text-xs" aria-label="Playlist for CSV upload">
+            <SelectValue placeholder="Add to playlist" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__new__">New playlist from upload</SelectItem>
+            <SelectItem value="none">No playlist (All properties)</SelectItem>
+            {playlists.map((p) => (
+              <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {playlistChoice === "__new__" && (
+          <Input
+            value={newPlaylistName}
+            onChange={(e) => setNewPlaylistName(e.target.value)}
+            placeholder="Playlist name (optional — defaults to file name)"
+            aria-label="New CSV playlist name"
+            className="h-8 text-xs flex-1 min-w-[200px]"
+            disabled={running}
+            maxLength={120}
+          />
+        )}
+      </div>
       <input ref={inputRef} type="file" accept=".csv,text/csv" className="hidden" onChange={onFile} />
       {!running ? (
         <Button variant="outline" size="sm" className="gap-2" onClick={() => inputRef.current?.click()}>
