@@ -184,7 +184,7 @@ export default function MoneyballPolicyDashboard() {
               <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs">v2.6</span>
             </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              2027 Texas Executive-Branch Climate Strategy
+              Expected Value Framework for 2027 Executive Branch Initiatives
             </h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
               Quantifies 12-month executive execution odds <span className="text-foreground font-medium">P(Win)</span>, risk-adjusted Expected Value <span className="text-foreground font-medium">(EV)</span>, and <span className="text-primary font-medium">Return-on-Effort (ROE)</span> across Texas agencies without waiting on new legislation.
@@ -470,8 +470,9 @@ export default function MoneyballPolicyDashboard() {
             <table ref={tableRef} className="w-full text-left border-separate border-spacing-0">
               <thead>
                 <tr className="text-xs uppercase tracking-wider text-muted-foreground">
-                  <th className="sticky top-0 md:left-0 z-20 md:z-30 bg-muted border-b border-border py-3.5 px-3 text-center w-[88px] min-w-[88px]"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
-                  <th className="sticky top-0 left-0 md:left-[88px] z-30 bg-muted border-b border-r border-border py-3.5 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">Executive Initiative &amp; Venue</th>
+                  <th className="sticky top-0 md:left-0 z-20 md:z-30 bg-muted border-b border-border py-3.5 px-3 text-right w-[132px] min-w-[132px]"><MetricHelp metric="ev">Capture-Adj. EV</MetricHelp></th>
+                  <th className="sticky top-0 md:left-[132px] z-20 md:z-30 bg-muted border-b border-border py-3.5 px-3 text-center w-[88px] min-w-[88px]"><MetricHelp metric="rank">ROE Rank</MetricHelp></th>
+                  <th className="sticky top-0 left-0 md:left-[220px] z-30 bg-muted border-b border-r border-border py-3.5 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">Executive Initiative &amp; Venue</th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 min-w-[132px]"><MetricHelp metric="startDate">Start Date</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="L">Legal (L)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="D">Align (D)</MetricHelp></th>
@@ -481,7 +482,6 @@ export default function MoneyballPolicyDashboard() {
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="vestedRisk">Vested Risk</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="adjustedPWin">Capture-Adj. Win</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="impactM">Gross Impact</MetricHelp></th>
-                  <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ev">Capture-Adj. EV</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-2 text-center"><MetricHelp metric="effort">Effort (E)</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right text-primary"><MetricHelp metric="roe">ROE Index</MetricHelp></th>
                   <th className="sticky top-0 z-20 bg-muted border-b border-border py-3.5 px-3 text-right"><MetricHelp metric="ghgMid">GHG Midpoint</MetricHelp><div className="mt-1 normal-case font-normal">MMT CO₂e/yr</div></th>
@@ -496,7 +496,11 @@ export default function MoneyballPolicyDashboard() {
                     onClick={() => setSelectedInitiative(item)}
                     className="hover:bg-muted/50 transition cursor-pointer group"
                   >
-                    <td className="md:sticky md:left-0 md:z-10 bg-card group-hover:bg-muted transition-colors border-b border-border py-3 px-3 text-center w-[88px] min-w-[88px]">
+                    <td className="md:sticky md:left-0 md:z-10 bg-card group-hover:bg-muted transition-colors border-b border-border py-3 px-3 text-right font-semibold text-secondary w-[132px] min-w-[132px]">
+                      ${item.evM.toFixed(0)}M/yr
+                    </td>
+
+                    <td className="md:sticky md:left-[132px] md:z-10 bg-card group-hover:bg-muted transition-colors border-b border-border py-3 px-3 text-center w-[88px] min-w-[88px]">
                       <span
                         className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-sm ${
                           item.roeRank <= 3
@@ -510,7 +514,7 @@ export default function MoneyballPolicyDashboard() {
                       </span>
                     </td>
 
-                    <td className="sticky left-0 md:left-[88px] z-10 bg-card group-hover:bg-muted transition-colors border-b border-r border-border py-3 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
+                    <td className="sticky left-0 md:left-[220px] z-10 bg-card group-hover:bg-muted transition-colors border-b border-r border-border py-3 px-3 min-w-[180px] sm:min-w-[240px] max-w-[280px] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
                       <div className="font-semibold text-foreground group-hover:text-primary transition">
                         {item.title}
                       </div>
@@ -564,10 +568,6 @@ export default function MoneyballPolicyDashboard() {
                     <td className="border-b border-border py-3 px-3 text-right font-semibold">{(item.adjustedPWin * 100).toFixed(1)}%</td>
                     <td className="border-b border-border py-3 px-3 text-right text-foreground">
                       ${item.impactM.toLocaleString()}M
-                    </td>
-
-                    <td className="border-b border-border py-3 px-3 text-right font-semibold text-secondary">
-                      ${item.evM.toFixed(0)}M/yr
                     </td>
 
                     <td
