@@ -170,9 +170,9 @@ export default function CityPropertyMap() {
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
-        <div className="flex flex-col lg:flex-row gap-4">
-          <aside className="lg:w-[290px] shrink-0 bg-card border rounded-md p-4 space-y-5 text-sm">
-            <div className="space-y-2">
+        <div className="flex flex-col md:flex-row gap-4">
+          <aside className="md:w-[250px] shrink-0 self-start bg-card border rounded-md p-3 text-sm grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-4">
+            <div className="space-y-2 col-span-2 md:col-span-1">
               <Label htmlFor="coa-q">Search name, address or department</Label>
               <SearchField id="coa-q" value={f.q} onChange={(v) => update({ q: v })} placeholder="e.g. library" label="Search City properties" showIcon={false} />
             </div>
@@ -200,20 +200,11 @@ export default function CityPropertyMap() {
               <Label>Minimum rooftop solar: <span className="coa-num">{fmt(f.minKw)} kW</span></Label>
               <Slider min={0} max={1000} step={25} value={[f.minKw]} onValueChange={([v]) => update({ minKw: v })} aria-label="Minimum rooftop solar" />
             </div>
-            <label className="flex gap-2 items-start cursor-pointer">
+            <label className="flex gap-2 items-start cursor-pointer md:col-span-1">
               <Checkbox checked={f.confirmedOnly} onCheckedChange={(v) => update({ confirmedOnly: !!v })} className="mt-0.5" />
               <span>Only roofs measured with confidence</span>
             </label>
-            {isFiltered && <Button variant="outline" size="sm" className="w-full" onClick={() => setParams(filtersToParams(DEFAULT_FILTERS, params), { replace: true })}>Clear all filters</Button>}
-            <div className="space-y-1.5 border-t pt-4">
-              <p className="font-semibold">Legend</p>
-              {GROUPS.filter((g) => groupCounts.has(g)).map((g) => (
-                <button key={g} type="button" onClick={() => update({ group: f.group === g ? "" : g })} className={`flex items-center gap-2 text-left text-xs w-full rounded px-1 py-0.5 hover:bg-muted ${f.group === g ? "bg-muted font-medium" : ""}`}>
-                  <span className="inline-block h-2.5 w-2.5 rounded-full shrink-0" style={{ background: groupColor(g) }} />{g}
-                </button>
-              ))}
-              <p className="text-xs text-muted-foreground pt-1">Bigger dots mean a larger initial solar layout. Hollow dots are roofs that could not be matched with confidence. Zoom in on the satellite view to see the roof and trees.</p>
-            </div>
+            {isFiltered && <Button variant="outline" size="sm" className="w-full col-span-2 md:col-span-1" onClick={() => setParams(filtersToParams(DEFAULT_FILTERS, params), { replace: true })}>Clear all filters</Button>}
           </aside>
 
           <div className="flex-1 min-w-0 space-y-3">
@@ -258,6 +249,17 @@ export default function CityPropertyMap() {
               </div>
             </div>
 
+            <div className="bg-card border rounded-md px-3 py-2 text-xs" data-testid="coa-legend">
+              <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                <span className="font-semibold mr-1">Legend</span>
+                {GROUPS.filter((g) => groupCounts.has(g)).map((g) => (
+                  <button key={g} type="button" onClick={() => update({ group: f.group === g ? "" : g })} className={`inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 hover:bg-muted ${f.group === g ? "bg-muted font-medium" : ""}`}>
+                    <span className="inline-block h-2.5 w-2.5 rounded-full shrink-0" style={{ background: groupColor(g) }} />{g}
+                  </button>
+                ))}
+              </div>
+              <p className="text-muted-foreground pt-1">Bigger dots mean a larger initial solar layout. Hollow dots are roofs that could not be matched with confidence. Zoom in on the satellite view to see the roof and trees.</p>
+            </div>
             {sel && (
               <div className="bg-card border rounded-md p-4 text-sm space-y-1" data-testid="coa-selected">
                 <div className="flex flex-wrap items-start justify-between gap-2">
