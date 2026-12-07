@@ -268,7 +268,7 @@ export default function CityPropertyMap() {
                     <p>{sel.address} · {sel.department} · {districtLabel(sel.district)}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button asChild size="sm"><Link to={`/solar-savings-austin?address=${encodeURIComponent(`${sel.address}, Austin, TX`)}&type=${LAYOUT_PROPERTY_TYPE}`}>Full solar layout</Link></Button>
+                    <Button asChild size="sm"><Link to={`/solar-savings-austin?address=${encodeURIComponent(`${sel.address}, Austin, TX`)}&type=${LAYOUT_PROPERTY_TYPE}&from=city-of-austin-property`}>Full solar layout</Link></Button>
                     <Button size="sm" variant="outline" onClick={() => setSelected(null)}>Close</Button>
                   </div>
                 </div>
