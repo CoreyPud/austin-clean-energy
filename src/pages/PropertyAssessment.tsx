@@ -26,6 +26,7 @@ import MapTokenLoader from "@/components/MapTokenLoader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/PageHeader";
+import { readAssessmentCache, writeAssessmentCache } from "@/lib/assessment-cache";
 import AccountAuthButton from "@/components/AccountAuthButton";
 import LifestyleAssessmentForm, { LifestyleData } from "@/components/LifestyleAssessmentForm";
 import NeighborhoodSnapshot from "@/components/assessment/NeighborhoodSnapshot";
@@ -78,7 +79,12 @@ const PropertyAssessment = () => {
   const currentAddress = useRef(address);
   currentAddress.current = address;
   // Roof the user picked on the map; tied to the address it was picked for.
-  const pickedLocation = useRef<{ address: string; lat: number; lng: number } | null>(null);
+  // A link can carry the exact map point (e.g. from City of Austin Property) so both pages read the same building.
+  const pickedLocation = useRef<{ address: string; lat: number; lng: number } | null>((() => {
+    const lat = Number(searchParams.get("lat")), lng = Number(searchParams.get("lng"));
+    return sharedAddress && searchParams.get("lat") && searchParams.get("lng") && Number.isFinite(lat) && Number.isFinite(lng)
+      ? { address: sharedAddress.trim(), lat, lng } : null;
+  })());
   const [typeLookupStatus, setTypeLookupStatus] = useState<"idle" | "checking" | "matched" | "unmatched">("idle");
   const [results, setResults] = useState<any>(null);
   // A new lookup/restored property starts a layout; quiz updates do not.
@@ -484,6 +490,7 @@ const PropertyAssessment = () => {
     if (trimmed && searchParams.get("address") !== trimmed) {
       const next = new URLSearchParams(searchParams);
       next.set("address", trimmed);
+      next.delete("lat"); next.delete("lng"); // the map point belonged to the previous address
       setSearchParams(next, { replace: true });
     }
     try {
@@ -496,7 +503,16 @@ const PropertyAssessment = () => {
           setPropertyType(detected);
         }
       }
-      const data = await callUnified(undefined, undefined, assessedType);
+      // Reopening a property already looked up in this browser reuses the saved result: no wait, no Google lookups.
+      const cacheKey = {
+        address: trimmed, propertyType: assessedType,
+        location: pickedLocation.current?.address === trimmed ? pickedLocation.current : null,
+      };
+      let data = readAssessmentCache<any>(localStorage, cacheKey);
+      if (!data) {
+        data = await callUnified(undefined, undefined, assessedType);
+        if (data?.solarInsights) writeAssessmentCache(localStorage, cacheKey, data);
+      }
       if (currentAddress.current.trim() !== trimmed) return;
       setResults(data);
       setAssessmentRun((n) => n + 1);
