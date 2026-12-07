@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   type Facility, type Filters, DEFAULT_FILTERS, GROUPS, MAX_BUILDING_MATCH_FT,
-  LAYOUT_PROPERTY_TYPE, districtLabel, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
+  LAYOUT_PROPERTY_TYPE, DURATION_OPTIONS, districtLabel, facilityBattery, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
 } from "./data";
 
 const AUSTIN: [number, number] = [30.3, -97.75];
@@ -39,12 +39,13 @@ function MapRef({ onReady }: { onReady: (m: LeafletMap) => void }) {
 }
 
 /** The solar lines shared by the hover popup and the selected-property card, so both always agree. */
-function SolarFacts({ s }: { s: Facility }) {
+function SolarFacts({ s, ratio, hours }: { s: Facility; ratio: number; hours: number }) {
   if (s.solarStatus === "not_located") return <p>Address could not be placed on the map, so no roof was measured.</p>;
   if (s.solarStatus === "no_building") return <p>Google has no roof data near this address.</p>;
   const confirmed = isRoofConfirmed(s);
   const kw = s.startKw ?? 0;
   const sixty = s.startBasis === "standard-offer";
+  const battery = facilityBattery(s, ratio, hours);
   return (
     <>
       {kw > 0 ? (
@@ -58,6 +59,7 @@ function SolarFacts({ s }: { s: Facility }) {
       ) : (
         <p><span className="font-medium">Initial solar layout:</span> no panels fit this roof under the layout rules</p>
       )}
+      {battery && <p><span className="font-medium">Battery estimate:</span> {fmt(battery.kw, 1)} kW / {fmt(battery.kwh)} kWh ({ratio.toFixed(2)} × solar kW, {hours} hr)</p>}
       <p><span className="font-medium">Roof area measured:</span> {fmt(s.roofSqft ?? 0)} sq ft</p>
       {kw > 0 && <p className="text-muted-foreground">Initial estimate. More engineering is needed to confirm the actual system size.</p>}
       {!confirmed && (
@@ -122,7 +124,7 @@ export default function CityPropertyMap() {
   }, []);
 
   const filtered = useMemo(() => filterFacilities(all, f), [all, f]);
-  const stats = useMemo(() => facilityStats(filtered), [filtered]);
+  const stats = useMemo(() => facilityStats(filtered, f.ratio, f.hours), [filtered, f.ratio, f.hours]);
   const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.startKw ?? 0) - (a.startKw ?? 0)), [filtered]);
   const table = useMemo(() => [...filtered].sort((a, b) => (b.startKw ?? -1) - (a.startKw ?? -1)), [filtered]);
   const groupCounts = useMemo(() => {
@@ -153,12 +155,13 @@ export default function CityPropertyMap() {
           </p>
         </header>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
           {[
             ["Properties shown", fmt(stats.count), `${fmt(stats.mapped)} on the map`],
             ["Roofs measured with confidence", fmt(stats.confirmedCount), `within ${MAX_BUILDING_MATCH_FT} ft of the address`],
             ["Initial solar layout, all properties", `${fmt(stats.solarMw, 1)} MW DC`, "confident roofs only"],
             ["Estimated yearly output", `${fmt(stats.solarGwh, 1)} GWh`, "confident roofs only"],
+            ["Battery estimate", `${fmt(stats.batteryMw, 1)} MW / ${fmt(stats.batteryMwh, 1)} MWh`, `${f.ratio.toFixed(2)} × solar, ${f.hours} hr`],
           ].map(([label, value, sub]) => (
             <div key={label} className="bg-card border rounded-md p-3">
               <p className="text-xs text-muted-foreground">{label}</p>
@@ -200,6 +203,13 @@ export default function CityPropertyMap() {
               <Label>Minimum rooftop solar: <span className="coa-num">{fmt(f.minKw)} kW</span></Label>
               <Slider min={0} max={1000} step={25} value={[f.minKw]} onValueChange={([v]) => update({ minKw: v })} aria-label="Minimum rooftop solar" />
             </div>
+            <div className="space-y-2 col-span-2 md:col-span-1 border-t pt-3">
+              <p className="font-semibold">Battery sizing</p>
+              <Label>Battery kW as a share of solar kW: <span className="coa-num">{f.ratio.toFixed(2)}</span></Label>
+              <Slider min={0.25} max={1} step={0.05} value={[f.ratio]} onValueChange={([v]) => update({ ratio: Math.round(v * 100) / 100 })} aria-label="Battery kW as a share of solar kW" />
+              <Label>Duration (hours of discharge)</Label>
+              <div className="flex gap-1">{DURATION_OPTIONS.map((h) => <Button key={h} type="button" size="sm" variant={f.hours === h ? "default" : "outline"} className="flex-1" onClick={() => update({ hours: h })}>{h} hr</Button>)}</div>
+            </div>
             <label className="flex gap-2 items-start cursor-pointer md:col-span-1">
               <Checkbox checked={f.confirmedOnly} onCheckedChange={(v) => update({ confirmedOnly: !!v })} className="mt-0.5" />
               <span>Only roofs measured with confidence</span>
@@ -231,7 +241,7 @@ export default function CityPropertyMap() {
                           <p className="font-semibold text-sm">{s.name}</p>
                           <p>{s.address}</p>
                           <p>{s.department} · {districtLabel(s.district)}</p>
-                          <SolarFacts s={s} />
+                          <SolarFacts s={s} ratio={f.ratio} hours={f.hours} />
                         </div>
                       </Tooltip>
                     </CircleMarker>
@@ -272,7 +282,7 @@ export default function CityPropertyMap() {
                     <Button size="sm" variant="outline" onClick={() => setSelected(null)}>Close</Button>
                   </div>
                 </div>
-                <SolarFacts s={sel} />
+                <SolarFacts s={sel} ratio={f.ratio} hours={f.hours} />
               </div>
             )}
           </div>
@@ -288,6 +298,7 @@ export default function CityPropertyMap() {
                 <th className="py-2.5 px-3">Address</th>
                 <th className="py-2.5 px-3 text-right">Initial solar layout (kW DC)</th>
                 <th className="py-2.5 px-3 text-right">Output (MWh/yr)</th>
+                <th className="py-2.5 px-3 text-right">Battery (kW / kWh)</th>
                 <th className="py-2.5 px-3 text-right">Roof (sq ft)</th>
               </tr>
             </thead>
@@ -302,11 +313,12 @@ export default function CityPropertyMap() {
                     <td className="py-2 px-3">{s.address}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.startKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt((s.startKwh ?? 0) / 1000) : "–"}</td>
+                    <td className="py-2 px-3 text-right coa-num whitespace-nowrap">{(() => { const b = facilityBattery(s, f.ratio, f.hours); return b ? `${fmt(b.kw)} / ${fmt(b.kwh)}` : "–"; })()}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.roofSqft ?? 0) : "–"}</td>
                   </tr>
                 );
               })}
-              {!table.length && !error && <tr><td colSpan={7} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
+              {!table.length && !error && <tr><td colSpan={8} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -319,6 +331,7 @@ export default function CityPropertyMap() {
             <li><span className="text-foreground">Locations:</span> 212 addresses were matched to the City's official address points. Seven were placed by the U.S. Census street geocoder (street-level estimates), and three could not be located and appear only in the table.</li>
             <li><span className="text-foreground">Initial solar layout:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more. Larger roofs start at 60% of the roof maximum sq footage; smaller roofs start at a size matched to a typical commercial bill. It is the size the full solar layout starts with, and you can adjust it there.</li>
             <li><span className="text-foreground">Yearly output:</span> the estimated output of the initial solar layout, not of a completely filled roof.</li>
+            <li><span className="text-foreground">Battery estimate:</span> the same rule of thumb as the <Link to="/austin-der-planning" className="underline">Austin DER Planning</Link> map. Battery power (kW) = initial solar layout kW × the share you set under "Battery sizing"; battery energy (kWh) = that power × the hours of discharge. It does not use the building's actual electricity use, electrical service size or feeder capacity, and every site still needs an Austin Energy interconnection review.</li>
             <li><span className="text-foreground">Campuses:</span> the full layout also checks up to four neighboring buildings, so sites with several buildings can show a larger layout there than here.</li>
             <li><span className="text-foreground">Not included yet:</span> open land, parking lots and carports. Sites like substations, pump stations and pools often have little or no roof, so a low number here does not mean the land is unsuitable.</li>
             <li>These are initial estimates, not engineered designs, and more engineering is needed to confirm the actual system size. They ignore roof condition, structural limits, existing solar and equipment on the roof. Use "Full solar layout" on any property for a closer look.</li>

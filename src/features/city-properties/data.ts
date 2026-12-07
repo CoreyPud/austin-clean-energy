@@ -1,5 +1,7 @@
 import Papa from "papaparse";
 import { computeRecommendation, isSsoEligible } from "@/lib/property-solar";
+import { batteryEstimate, DURATION_OPTIONS, DEFAULT_FILTERS as BATTERY_DEFAULTS } from "../rfp-2026/data";
+export { DURATION_OPTIONS };
 
 /** Facility groups, in the order of the legend on the City's 2026 facilities map. */
 export const GROUPS = [
@@ -105,8 +107,14 @@ export function isRoofConfirmed(f: Facility): boolean {
   return f.solarStatus === "ok" && f.locationMethod === "city" && f.buildingDistanceFt != null && f.buildingDistanceFt <= MAX_BUILDING_MATCH_FT;
 }
 
-export interface Filters { q: string; group: string; district: string; minKw: number; confirmedOnly: boolean }
-export const DEFAULT_FILTERS: Filters = { q: "", group: "", district: "", minKw: 0, confirmedOnly: false };
+/** ratio and hours are the Austin DER Planning battery sizing rule: battery kW = solar kW × ratio, kWh = kW × hours. */
+export interface Filters { q: string; group: string; district: string; minKw: number; confirmedOnly: boolean; ratio: number; hours: number }
+export const DEFAULT_FILTERS: Filters = { q: "", group: "", district: "", minKw: 0, confirmedOnly: false, ratio: BATTERY_DEFAULTS.ratio, hours: BATTERY_DEFAULTS.hours };
+
+/** Battery screening size for one facility, from its initial solar layout. Null when no solar fits. */
+export function facilityBattery(f: Facility, ratio: number, hours: number) {
+  return f.solarStatus === "ok" && (f.startKw ?? 0) > 0 ? batteryEstimate(f.startKw!, ratio, hours) : null;
+}
 
 export function filterFacilities(list: Facility[], f: Filters): Facility[] {
   const q = f.q.trim().toLowerCase();
@@ -120,7 +128,7 @@ export function filterFacilities(list: Facility[], f: Filters): Facility[] {
   });
 }
 
-export function facilityStats(list: Facility[]) {
+export function facilityStats(list: Facility[], ratio = DEFAULT_FILTERS.ratio, hours = DEFAULT_FILTERS.hours) {
   const confirmed = list.filter(isRoofConfirmed);
   return {
     count: list.length,
@@ -128,17 +136,22 @@ export function facilityStats(list: Facility[]) {
     confirmedCount: confirmed.length,
     solarMw: confirmed.reduce((a, s) => a + (s.startKw ?? 0), 0) / 1000,
     solarGwh: confirmed.reduce((a, s) => a + (s.startKwh ?? 0), 0) / 1e6,
+    batteryMw: confirmed.reduce((a, s) => a + (facilityBattery(s, ratio, hours)?.kw ?? 0), 0) / 1000,
+    batteryMwh: confirmed.reduce((a, s) => a + (facilityBattery(s, ratio, hours)?.kwh ?? 0), 0) / 1000,
   };
 }
 
 export function filtersFromParams(p: URLSearchParams): Filters {
   const minKw = Number(p.get("minKw"));
+  const ratio = Number(p.get("ratio")), hours = Number(p.get("hours"));
   return {
     q: p.get("q") ?? "",
     group: p.get("dept") ?? "",
     district: p.get("district") ?? "",
     minKw: Number.isFinite(minKw) && minKw > 0 ? minKw : 0,
     confirmedOnly: p.get("confirmed") === "1",
+    ratio: ratio >= 0.25 && ratio <= 1 ? ratio : DEFAULT_FILTERS.ratio,
+    hours: (DURATION_OPTIONS as readonly number[]).includes(hours) ? hours : DEFAULT_FILTERS.hours,
   };
 }
 
@@ -147,6 +160,7 @@ export function filtersToParams(f: Filters, base?: URLSearchParams): URLSearchPa
   const set = (k: string, v: string) => (v ? p.set(k, v) : p.delete(k));
   set("q", f.q); set("dept", f.group); set("district", f.district);
   set("minKw", f.minKw > 0 ? String(f.minKw) : ""); set("confirmed", f.confirmedOnly ? "1" : "");
+  set("ratio", f.ratio === DEFAULT_FILTERS.ratio ? "" : String(f.ratio)); set("hours", f.hours === DEFAULT_FILTERS.hours ? "" : String(f.hours));
   return p;
 }
 

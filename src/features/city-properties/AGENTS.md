@@ -1,1 +1,2 @@
 - The map reads precomputed panel counts from public/data and derives every size through data.ts layoutSizes (shared solar filters + computeRecommendation) — matches the full layout without per-visit Google calls. Refresh counts with scripts/city_facility_layouts.ts.
+- Battery estimates reuse batteryEstimate and its defaults from ../rfp-2026/data.ts, applied to the initial solar layout kW — one sizing rule across both maps.
