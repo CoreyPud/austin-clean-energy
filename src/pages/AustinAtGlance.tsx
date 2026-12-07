@@ -412,6 +412,14 @@ const AustinAtGlance = () => {
           preview: <CouncilIconPreview icon={BatteryCharging} className="h-[226px]" />,
         },
         {
+          key: "city-of-austin-property",
+          to: "/city-of-austin-property",
+          title: "City of Austin Property",
+          description: "Map of 222 City facilities with a first-pass estimate of how much rooftop solar could fit on each building.",
+          cta: "Open the Property Map",
+          preview: <CouncilIconPreview icon={Landmark} className="h-[226px]" />,
+        },
+        {
           key: "digital-twin-map",
           to: "/digital-twin-map",
           title: "Digital Twin Map",

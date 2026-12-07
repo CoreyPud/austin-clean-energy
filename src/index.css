@@ -183,3 +183,24 @@ All colors MUST be HSL.
 .table-top-scrollbar::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.7);
 }
+
+/* City of Austin property map: department palette following the City's facility legend */
+.coa-property {
+  --coa-g0: 330 75% 60%;
+  --coa-g1: 28 90% 50%;
+  --coa-g2: 48 90% 45%;
+  --coa-g3: 275 55% 52%;
+  --coa-g4: 255 60% 74%;
+  --coa-g5: 200 15% 60%;
+  --coa-g6: 212 78% 50%;
+  --coa-g7: 35 40% 58%;
+  --coa-g8: 345 60% 32%;
+  --coa-g9: 215 10% 45%;
+  --coa-g10: 320 65% 42%;
+  --coa-g11: 22 50% 32%;
+  --coa-g12: 135 50% 38%;
+  --coa-g13: 178 65% 36%;
+  --coa-g14: 2 75% 50%;
+}
+.coa-property .leaflet-container { background: hsl(var(--muted)); font-family: inherit; }
+.coa-property .coa-num { font-variant-numeric: tabular-nums; }

@@ -82,6 +82,12 @@ const publicPages = [
     icon: TrendingUp,
   },
   {
+    path: "/city-of-austin-property",
+    title: "City of Austin Property",
+    description: "Map of City facilities with a first-pass estimate of how much rooftop solar could fit on each building.",
+    icon: Building2,
+  },
+  {
     path: "/austin-der-planning",
     title: "Austin DER Planning",
     description: "Candidate battery sites ranked by existing solar and ZIP-level new load, with a map and ranked table.",
