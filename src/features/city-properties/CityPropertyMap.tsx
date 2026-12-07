@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Link, useSearchParams } from "react-router-dom";
 import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from "react-leaflet";
 import type { Map as LeafletMap } from "leaflet";
@@ -12,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   type Facility, type Filters, DEFAULT_FILTERS, GROUPS, MAX_BUILDING_MATCH_FT,
-  districtLabel, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
+  LAYOUT_PROPERTY_TYPE, districtLabel, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
 } from "./data";
 
 const AUSTIN: [number, number] = [30.3, -97.75];
@@ -36,17 +38,28 @@ function MapRef({ onReady }: { onReady: (m: LeafletMap) => void }) {
   return null;
 }
 
-/** The solar lines shared by the hover popup, the selected-property card and nothing else. */
-function SolarFacts({ s }: { s: Facility }) {
+/** The solar lines shared by the hover popup and the selected-property card, so both always agree. */
+function SolarFacts({ s, detail = false }: { s: Facility; detail?: boolean }) {
   if (s.solarStatus === "not_located") return <p>Address could not be placed on the map, so no roof was measured.</p>;
   if (s.solarStatus === "no_building") return <p>Google has no roof data near this address.</p>;
   const confirmed = isRoofConfirmed(s);
+  const kw = s.solarKw ?? 0;
   return (
     <>
-      <p><span className="font-medium">Rooftop solar that fits:</span> {fmt(s.solarKw ?? 0)} kW DC</p>
-      {(s.solarKw ?? 0) > 0 && <p><span className="font-medium">Estimated output:</span> {fmt((s.solarKwh ?? 0) / 1000)} MWh per year</p>}
+      <p><span className="font-medium">Roof maximum:</span> {fmt(kw, 1)} kW DC ({fmt(s.panels ?? 0)} panels)</p>
+      {kw > 0 && (
+        <p>
+          <span className="font-medium">Full layout opens at:</span> {fmt(s.startKw ?? 0, 1)} kW DC
+          {s.startBasis === "standard-offer" ? ", 60% of the roof maximum (Standard Offer)" : ", sized to a typical commercial bill"}
+        </p>
+      )}
+      {kw > 0 && <p><span className="font-medium">Yearly output at roof maximum:</span> {fmt(s.solarKwh ?? 0)} kWh</p>}
       <p><span className="font-medium">Roof area measured:</span> {fmt(s.roofSqft ?? 0)} sq ft</p>
-      <p className="text-muted-foreground">Google's upper limit before the sun and roof-size screens: {fmt(s.googleMaxKw ?? 0)} kW. Imagery {s.imagery || "date not reported"}.</p>
+      {detail && (
+        <p className="text-muted-foreground">
+          Google's unscreened figure for this roof is {fmt(s.googleMaxKw ?? 0)} kW, before setbacks, walkways and the sun and roof-size rules, so it is not used. Imagery {s.imagery || "date not reported"}.
+        </p>
+      )}
       {!confirmed && (
         <p className="text-destructive">
           {s.locationMethod === "census"
@@ -70,6 +83,37 @@ export default function CityPropertyMap() {
   const root = useRef<HTMLDivElement>(null);
   const colors = useGroupColors(root);
 
+  // Same satellite imagery as the full solar layout. Falls back to the street map if it cannot load.
+  const { data: token } = useQuery({
+    queryKey: ["mapbox-token"],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const cached = (window as any).MAPBOX_TOKEN as string | undefined;
+      if (cached) return cached;
+      const { data, error } = await supabase.functions.invoke("get-mapbox-token");
+      if (error || !data?.token) throw new Error("Satellite imagery unavailable");
+      return ((window as any).MAPBOX_TOKEN = data.token as string);
+    },
+  });
+  const wantsSatellite = params.get("map") !== "street";
+  const satellite = wantsSatellite && !!token;
+  const setBasemap = (street: boolean) => {
+    const next = new URLSearchParams(params);
+    if (street) next.set("map", "street"); else next.delete("map");
+    setParams(next, { replace: true });
+  };
+
+  // Popups open downward for dots in the top half of the map, so the name and address are never cut off.
+  // Zoomed in on satellite, dots become rings so the roof underneath stays visible.
+  const [midLat, setMidLat] = useState(AUSTIN[0]);
+  const [closeUp, setCloseUp] = useState(false);
+  useEffect(() => {
+    if (!map) return;
+    const sync = () => { setMidLat(map.getCenter().lat); setCloseUp(map.getZoom() >= 16); };
+    map.on("moveend", sync);
+    return () => { map.off("moveend", sync); };
+  }, [map]);
+
   useEffect(() => {
     fetch("/data/city-facilities-2026.csv")
       .then((r) => { if (!r.ok) throw new Error("unavailable"); return r.text(); })
@@ -92,7 +136,7 @@ export default function CityPropertyMap() {
   const radius = (s: Facility) => Math.min(24, 5 + Math.sqrt(s.solarKw ?? 0) * 0.45);
   const focus = (s: Facility) => {
     setSelected(s.id);
-    if (s.lat != null && s.lon != null) map?.setView([s.lat, s.lon], 17);
+    if (s.lat != null && s.lon != null) map?.setView([s.lat, s.lon], 18);
   };
 
   return (
@@ -113,7 +157,7 @@ export default function CityPropertyMap() {
           {[
             ["Properties shown", fmt(stats.count), `${fmt(stats.mapped)} on the map`],
             ["Roofs measured with confidence", fmt(stats.confirmedCount), `within ${MAX_BUILDING_MATCH_FT} ft of the address`],
-            ["Rooftop solar that fits", `${fmt(stats.solarMw, 1)} MW DC`, "confident roofs only"],
+            ["Roof maximum, all properties", `${fmt(stats.solarMw, 1)} MW DC`, "confident roofs only"],
             ["Estimated yearly output", `${fmt(stats.solarGwh, 1)} GWh`, "confident roofs only"],
           ].map(([label, value, sub]) => (
             <div key={label} className="bg-card border rounded-md p-3">
@@ -168,23 +212,30 @@ export default function CityPropertyMap() {
                   <span className="inline-block h-2.5 w-2.5 rounded-full shrink-0" style={{ background: groupColor(g) }} />{g}
                 </button>
               ))}
-              <p className="text-xs text-muted-foreground pt-1">Bigger dots mean more rooftop solar fits. Hollow dots are roofs that could not be matched with confidence.</p>
+              <p className="text-xs text-muted-foreground pt-1">Bigger dots mean a larger roof maximum. Hollow dots are roofs that could not be matched with confidence. Zoom in on the satellite view to see the roof and trees.</p>
             </div>
           </aside>
 
           <div className="flex-1 min-w-0 space-y-3">
             <div className="relative h-[520px] rounded-md overflow-hidden border">
-              <MapContainer center={AUSTIN} zoom={11} preferCanvas zoomControl={false} className="h-full w-full">
+              <MapContainer center={AUSTIN} zoom={11} maxZoom={20} preferCanvas zoomControl={false} className="h-full w-full">
                 <MapRef onReady={setMap} />
-                <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                {satellite ? (
+                  <TileLayer key="satellite" attribution='&copy; Mapbox &copy; OpenStreetMap contributors &copy; Maxar' tileSize={512} zoomOffset={-1} maxZoom={20}
+                    url={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=${token}`} />
+                ) : (
+                  <TileLayer key="street" attribution='&copy; OpenStreetMap contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} maxZoom={20} />
+                )}
                 {colors[GROUPS[0]] && onMap.map((s) => {
                   const confirmed = isRoofConfirmed(s);
                   const isSel = s.id === selected;
+                  const below = s.lat! > midLat;
+                  const ring = satellite && closeUp;
                   return (
-                    <CircleMarker key={`${s.id}-${isSel}`} center={[s.lat!, s.lon!]} radius={isSel ? radius(s) + 4 : radius(s)}
-                      pathOptions={{ color: isSel ? "hsl(0 0% 10%)" : colors[s.group], weight: isSel ? 3 : confirmed ? 1 : 2, fillColor: colors[s.group], fillOpacity: confirmed ? 0.75 : 0.12 }}
+                    <CircleMarker key={`${s.id}-${isSel}-${below}-${satellite}-${ring}`} center={[s.lat!, s.lon!]} radius={isSel ? radius(s) + 4 : radius(s)}
+                      pathOptions={{ color: ring ? colors[s.group] : isSel ? "hsl(0 0% 10%)" : satellite && confirmed ? "hsl(0 0% 100%)" : colors[s.group], weight: ring || isSel ? 3 : confirmed ? (satellite ? 1.5 : 1) : 2.5, dashArray: ring && !confirmed ? "4 4" : undefined, fillColor: colors[s.group], fillOpacity: ring ? 0.08 : confirmed ? (satellite ? 0.9 : 0.75) : 0.12 }}
                       eventHandlers={{ click: () => setSelected(s.id) }}>
-                      <Tooltip direction="top">
+                      <Tooltip direction={below ? "bottom" : "top"}>
                         <div className="text-xs space-y-0.5 w-[250px] whitespace-normal">
                           <p className="font-semibold text-sm">{s.name}</p>
                           <p>{s.address}</p>
@@ -196,6 +247,10 @@ export default function CityPropertyMap() {
                   );
                 })}
               </MapContainer>
+              <div className="absolute top-3 left-3 z-[500] flex rounded-md border bg-card p-0.5 text-xs shadow-sm" role="group" aria-label="Map type">
+                <Button size="sm" variant={wantsSatellite ? "default" : "ghost"} className="h-7 px-2.5" aria-pressed={wantsSatellite} onClick={() => setBasemap(false)}>Satellite</Button>
+                <Button size="sm" variant={wantsSatellite ? "ghost" : "default"} className="h-7 px-2.5" aria-pressed={!wantsSatellite} onClick={() => setBasemap(true)}>Street map</Button>
+              </div>
               <div className="absolute top-3 right-3 z-[500] flex flex-col gap-1">
                 <Button size="icon" variant="secondary" className="h-8 w-8" onClick={() => map?.zoomIn()} aria-label="Zoom in"><Plus className="h-4 w-4" /></Button>
                 <Button size="icon" variant="secondary" className="h-8 w-8" onClick={() => map?.zoomOut()} aria-label="Zoom out"><Minus className="h-4 w-4" /></Button>
@@ -211,11 +266,11 @@ export default function CityPropertyMap() {
                     <p>{sel.address} · {sel.department} · {districtLabel(sel.district)}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button asChild size="sm"><Link to={`/solar-savings-austin?address=${encodeURIComponent(`${sel.address}, Austin, TX`)}`}>Full solar layout</Link></Button>
+                    <Button asChild size="sm"><Link to={`/solar-savings-austin?address=${encodeURIComponent(`${sel.address}, Austin, TX`)}&type=${LAYOUT_PROPERTY_TYPE}`}>Full solar layout</Link></Button>
                     <Button size="sm" variant="outline" onClick={() => setSelected(null)}>Close</Button>
                   </div>
                 </div>
-                <SolarFacts s={sel} />
+                <SolarFacts s={sel} detail />
               </div>
             )}
           </div>
@@ -229,7 +284,8 @@ export default function CityPropertyMap() {
                 <th className="py-2.5 px-3">Department</th>
                 <th className="py-2.5 px-3">District</th>
                 <th className="py-2.5 px-3">Address</th>
-                <th className="py-2.5 px-3 text-right">Rooftop solar (kW DC)</th>
+                <th className="py-2.5 px-3 text-right">Roof maximum (kW DC)</th>
+                <th className="py-2.5 px-3 text-right">Layout opens at (kW DC)</th>
                 <th className="py-2.5 px-3 text-right">Output (MWh/yr)</th>
                 <th className="py-2.5 px-3 text-right">Roof (sq ft)</th>
               </tr>
@@ -243,13 +299,14 @@ export default function CityPropertyMap() {
                     <td className="py-2 px-3">{s.department}</td>
                     <td className="py-2 px-3">{s.district}</td>
                     <td className="py-2 px-3">{s.address}</td>
-                    <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.solarKw ?? 0)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
+                    <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.solarKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
+                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.startKw ?? 0, 1) : "–"}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt((s.solarKwh ?? 0) / 1000) : "–"}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.roofSqft ?? 0) : "–"}</td>
                   </tr>
                 );
               })}
-              {!table.length && !error && <tr><td colSpan={7} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
+              {!table.length && !error && <tr><td colSpan={8} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -260,7 +317,9 @@ export default function CityPropertyMap() {
           <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
             <li><span className="text-foreground">Property list:</span> names, departments, council districts and addresses come from the City of Austin's Citywide Facilities 2026 document.</li>
             <li><span className="text-foreground">Locations:</span> 212 addresses were matched to the City's official address points. Seven were placed by the U.S. Census street geocoder (street-level estimates), and three could not be located and appear only in the table.</li>
-            <li><span className="text-foreground">Rooftop solar:</span> a one-time Google Solar lookup of the single building closest to each address. Only panels that get at least 80% of ideal sun, on roof surfaces of 2,000 sq ft or more, are counted. Campuses with several buildings are under-counted.</li>
+            <li><span className="text-foreground">Roof maximum:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more.</li>
+            <li><span className="text-foreground">Layout opens at:</span> the size the full solar layout starts with. Roofs large enough for Austin Energy's Standard Offer start at 60% of the roof maximum; smaller roofs start at a size matched to a typical commercial bill. You can raise it to the roof maximum there.</li>
+            <li><span className="text-foreground">Campuses:</span> the full layout also checks up to four neighboring buildings, so sites with several buildings can show a larger roof maximum there than here.</li>
             <li><span className="text-foreground">Not included yet:</span> open land, parking lots and carports. Sites like substations, pump stations and pools often have little or no roof, so a low number here does not mean the land is unsuitable.</li>
             <li>These are screening figures, not engineered designs. They ignore roof condition, structural limits, existing solar and equipment on the roof. Use "Full solar layout" on any property for a closer look.</li>
           </ul>

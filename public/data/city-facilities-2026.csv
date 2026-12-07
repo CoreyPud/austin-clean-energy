@@ -1,223 +1,223 @@
-name,department,group,district,address,lat,lon,location_method,matched_address,solar_status,solar_kw,solar_kwh,google_max_kw,roof_sqft,building_distance_ft,imagery,imagery_quality
-Future Public Safety HQ,AFD/APD/EMS,Public Safety,8,1501 S. Mopac Expy,30.260963,-97.789858,city,1501 S MOPAC EXPY SVRD NB,ok,304.4,501758,846.0,63455,46,2023-12,HIGH
-Public Safety Warehouse (Infinity Park),AFM/AFD/APD/EMS,Public Safety,ETJ,11708 McAngus Rd,30.146141,-97.652879,city,11708 MC ANGUS RD,ok,0.0,0,0.8,176,180,2023-12,HIGH
-St. Elmo Service Center,ATPW/Fleet,Austin Transportation & Public Works,2,4411 Meinardus Dr,30.210420,-97.751804,city,4411 MEINARDUS DR,ok,93.2,153532,152.0,10504,98,2023-12,HIGH
-Harold Court Service Center,ATPW/Fleet,Austin Transportation & Public Works,1,6301 Harold Ct,30.266819,-97.672094,city,6301 HAROLD CT,ok,46.4,76235,52.0,3881,30,2023-12,HIGH
-Austin-Bergstrom International Airport,Austin Aviation,Austin Aviation,2,3600 Presidential Blvd,30.202014,-97.666884,city,3600 PRESIDENTIAL BLVD,ok,3938.4,6484515,5684.4,372209,144,2022-04,HIGH
-Marshalling Yard - ACCD/HSO,Austin Convention Center,Austin Convention Center,3,904 Bastrop Hwy,30.228779,-97.683161,census,"904 BASTROP HWY, AUSTIN, TX, 78741",ok,87.6,149219,201.6,14449,354,2023-12,HIGH
-Austin Convention Center,Austin Convention Center,Austin Convention Center,9,500 E Cesar Chavez St,30.262210,-97.739673,city,500 E CESAR CHAVEZ ST,ok,0.0,0,41.2,3792,207,2023-12,HIGH
-Palmer Events Center,Austin Convention Center,Austin Convention Center,9,900 Barton Springs Rd,30.260246,-97.753831,city,900 BARTON SPRINGS RD,ok,43.2,69545,168.0,12888,292,2023-12,HIGH
-Decker Creek Power Station,Austin Energy,Austin Energy,1,8003 Decker Ln,30.305699,-97.618216,city,8003 DECKER LN,ok,0.0,0,42.8,3246,285,2023-12,HIGH
-Sand Hill Energy Center,Austin Energy,Austin Energy,2,1101 Fallwell Ln,30.210831,-97.612314,city,1101 FALLWELL LN,ok,0.8,1260,57.6,10715,79,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,2,2505 E Ben White Blvd Eb,30.214825,-97.736669,city,2505 E BEN WHITE BLVD SVRD EB,ok,0.0,0,1.2,166,10,2023-12,HIGH
-Austin Energy Offices,Austin Energy,Austin Energy,3,2500 Montopolis Dr,30.219844,-97.708774,city,2500 MONTOPOLIS DR,ok,1436.4,2384867,1552.8,92006,36,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,3,900 Cardinal Ln,30.233730,-97.768909,city,900 CARDINAL LN,ok,0.0,0,4.0,369,30,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,3,5109 1/2 Wilcox Ave,30.264801,-97.688869,city,5109 1/2 WILCOX AVE,ok,0.0,0,35.2,2558,92,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,3,2216 Riverview St,30.250283,-97.721998,city,2216 RIVERVIEW ST,ok,0.0,0,4.4,875,49,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,4,9134 1/2 Metric Blvd,30.373509,-97.721929,city,9134 1/2 METRIC BLVD,ok,283.2,466792,285.6,18240,236,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,4,9901 1/2 Middle Fiskville Rd,30.362284,-97.683193,city,9901 1/2 MIDDLE FISKVILLE RD,ok,0.0,0,10.4,867,82,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,4,1300 Rutherford Ln,30.339567,-97.687801,census,"1300 RUTHERFORD LN, AUSTIN, TX, 78753",ok,1260.8,2085046,1313.6,73820,358,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,5,1111 W Slaughter Ln,30.172157,-97.811469,city,1111 W SLAUGHTER LN,ok,0.0,0,4.8,357,46,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,7,7520 N Lamar Blvd,30.343504,-97.715538,city,7520 N LAMAR BLVD,ok,0.0,0,11.6,913,85,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,7,3101 Northland Dr,30.335584,-97.754898,city,3101 NORTHLAND DR,ok,0.0,0,9.6,837,112,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,7,2301 Gardenia Dr,30.433235,-97.688753,city,2301 GARDENIA DR,ok,0.0,0,4.4,378,52,2023-12,HIGH
-McNeil Electrical Substation,Austin Energy,Austin Energy,7,11900 Knollpark Dr,30.392468,-97.689073,city,11900 KNOLLPARK DR,ok,0.0,0,1.2,286,213,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,8,9612 Brodie Ln,30.187609,-97.848290,city,9612 BRODIE LN,ok,0.0,0,11.2,842,85,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,8,4905 Convict Hill Rd,30.217477,-97.851965,city,4905 CONVICT HILL RD,ok,0.0,0,45.2,4056,177,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,8,2002 S Capital of Texas Hwy Sb,30.266299,-97.819568,city,2002 S CAPITAL OF TEXAS HWY SB,ok,0.0,0,6.0,571,128,2023-12,HIGH
-Austin Energy HQ,Austin Energy,Austin Energy,9,4815 Mueller Blvd,30.301989,-97.704438,city,4815 MUELLER BLVD,ok,0.0,0,3.6,324,233,2023-12,HIGH
-Tom Miller Dam Electrical Facility,Austin Energy,Austin Energy,10,3627 1/2 Lake Austin Blvd,30.293349,-97.784396,city,3627 1/2 LAKE AUSTIN BLVD,ok,0.0,0,3.2,230,39,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,10,2423 Winsted Ln,30.294310,-97.759878,city,2423 WINSTED LN,ok,0.0,0,3.2,269,13,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,10,6622 Vaught Ranch Rd,30.374706,-97.806290,city,6622 VAUGHT RANCH RD,ok,0.0,0,3.6,332,92,2023-12,HIGH
-Electrical Substation,Austin Energy,Austin Energy,10,2400 W 35Th St,30.310495,-97.758005,city,2400 1/2 W 35TH ST,ok,0.0,0,2.0,182,23,2023-12,HIGH
-CoA Rutherford Lane Campus,Austin Facilities Management,Austin Facilities Management,1,1520 Rutherford Ln,30.337870,-97.680983,city,1520 RUTHERFORD LN,ok,2052.4,3417814,2176.8,133970,52,2023-12,HIGH
-AFD Headquarters,Austin Facilities Management,Austin Facilities Management,1,4201 Ed Bluestein Blvd Nb,30.277726,-97.666475,city,4201 ED BLUESTEIN BLVD NB,ok,874.0,1450064,888.0,53416,52,2023-12,HIGH
-Building Services HQ,Austin Facilities Management,Austin Facilities Management,3,411 Chicon St,30.260344,-97.722819,city,411 CHICON ST,ok,783.6,1314302,1010.8,62846,135,2023-12,HIGH
-5202 Ben White,Austin Facilities Management,Austin Facilities Management,3,5202 E Ben White Blvd,30.214383,-97.725018,city,5202 E BEN WHITE BLVD SVRD WB,ok,65.2,107084,65.6,4547,358,2023-12,HIGH
-Permitting & Development Center,Austin Facilities Management,Austin Facilities Management,4,6310 Wilhelmina Delco Dr,30.325231,-97.709858,city,6310 WILHELMINA DELCO DR,ok,95.6,154378,227.6,19128,62,2023-12,HIGH
-Former Home Depot & Chrysler Sites,Austin Facilities Management,Austin Facilities Management,4,7211 N I 35 Svrd Nb,30.333449,-97.703247,city,7211 N IH 35 SVRD NB,ok,0.0,0,52.4,4206,466,2023-12,HIGH
-City Hall,Austin Facilities Management,Austin Facilities Management,9,301 W 2nd St,30.264885,-97.746996,city,301 W 2ND ST,ok,404.4,658664,627.6,43234,89,2023-12,HIGH
-One Texas Center,Austin Facilities Management,Austin Facilities Management,9,505 Barton Springs Rd,30.257512,-97.749197,city,505 BARTON SPRINGS RD,ok,88.8,144477,176.0,16268,36,2023-12,HIGH
-Town Lake Center,Austin Facilities Management,Austin Facilities Management,9,721 Barton Springs Rd,30.258718,-97.751999,city,721 BARTON SPRINGS RD,ok,214.0,351522,338.8,26330,26,2023-12,HIGH
-Municipal Building,Austin Facilities Management,Austin Facilities Management,9,124 W 8th St,30.270347,-97.743104,city,124 W 8TH ST,ok,0.0,0,209.2,18789,72,2023-12,HIGH
-Grove Blvd Campus (Former Tokyo Electron),Austin Facilities Management,Austin Facilities Management,3,2400 Grove Blvd,30.222465,-97.709686,city,2400 GROVE BLVD,ok,691.6,1145613,1017.2,76111,75,2023-12,HIGH
-Long Center for the Performing Arts,Austin Financial Services,Austin Financial Services,9,701 W Riverside Dr,30.260629,-97.750394,city,701 W RIVERSIDE DR,ok,386.0,632804,902.0,66046,279,2023-12,HIGH
-University Park,Austin Financial Services,Austin Financial Services,9,3300 N Interstate 35,30.291313,-97.722741,city,3300 N IH 35 SVRD SB,ok,170.4,280329,296.8,26592,66,2023-12,HIGH
-Fire Station #41 / EMS #35,Austin Fire Department,Public Safety,1,11205 Harris Branch Pkwy,30.347051,-97.613229,city,11205 HARRIS BRANCH PKWY,ok,31.6,53061,78.0,7257,46,2023-12,HIGH
-Fire Station #5 / EMS #4,Austin Fire Department,Public Safety,1,1201 Webberville Rd,30.278122,-97.684089,city,1201 WEBBERVILLE RD,ok,56.8,94505,128.4,10016,13,2023-12,HIGH
-Fire Station #26,Austin Fire Department,Public Safety,1,6700 Wentworth Dr,30.293238,-97.631601,city,6700 WENTWORTH DR,ok,33.6,55207,81.2,5931,108,2023-12,HIGH
-Fire Station #36/EMS #15,Austin Fire Department,Public Safety,2,400 Ralph Ablanedo Dr,30.174433,-97.792057,city,400 1/2 RALPH ABLANEDO DR,ok,0.0,0,13.6,1291,138,2023-12,HIGH
-Fire Station #50/EMS #36,Austin Fire Department,Public Safety,2,7019 Elroy Rd,30.158678,-97.642915,city,7019 ELROY RD,ok,166.8,275623,203.6,15112,118,2023-12,HIGH
-Fire Station #24/EMS #28,Austin Fire Department,Public Safety,2,5811 Nuckols Crossing Rd,30.187242,-97.742275,city,5811 NUCKOLS CROSSING RD,ok,0.0,0,31.6,2920,7,2023-12,HIGH
-Fire Station #35,Austin Fire Department,Public Safety,2,5500 Burleson Rd,30.210081,-97.724676,city,5500 BURLESON RD,ok,49.6,82311,82.8,6457,49,2023-12,HIGH
-Fire Station #42/EMS #30,Austin Fire Department,Public Safety,2,2434 Cardinal Loop,30.216067,-97.655756,city,2434 CARDINAL LOOP,ok,32.0,53689,148.0,11656,13,2023-12,HIGH
-Fire Station #17,Austin Fire Department,Public Safety,3,4128 S 1st St,30.224926,-97.771230,city,4128 S 1ST ST,ok,47.2,76474,84.8,6661,36,2023-12,HIGH
-Fire Station #15,Austin Fire Department,Public Safety,3,829 Airport Blvd,30.256934,-97.692685,city,829 AIRPORT BLVD,ok,6.8,10828,58.0,4716,13,2023-12,HIGH
-Fire Station #22 / EMS #12,Austin Fire Department,Public Safety,3,5309 E Riverside Dr,30.229220,-97.713227,city,5309 E RIVERSIDE DR,ok,30.8,50849,71.2,6420,36,2023-12,HIGH
-Fire Station #7,Austin Fire Department,Public Safety,3,201 Chicon St,30.258161,-97.723847,city,201 CHICON ST,ok,0.0,0,39.6,3664,7,2023-12,HIGH
-Fire Station #8 / EMS #7,Austin Fire Department,Public Safety,4,8989 Research Blvd Nb,30.372418,-97.723100,city,8989 RESEARCH BLVD SVRD NB,ok,89.6,147167,125.6,8543,13,2023-12,HIGH
-Fire Station #23,Austin Fire Department,Public Safety,4,1330 E Rundberg Ln,30.352716,-97.678554,city,1330 E RUNDBERG LN,ok,0.0,0,59.6,4382,13,2023-12,HIGH
-Fire Station #30,Austin Fire Department,Public Safety,4,1021 W Braker Ln,30.383966,-97.692391,city,1021 W BRAKER LN,ok,0.0,0,111.2,8923,7,2023-12,HIGH
-Fire Station #23 / EMS #2,Austin Fire Department,Public Safety,5,6601 Manchaca Rd,30.206683,-97.805587,city,6601 MENCHACA RD,ok,24.8,40986,60.8,5252,13,2023-12,HIGH
-Fire Station #49,Austin Fire Department,Public Safety,5,11112 1/2 Old San Antonio Rd,30.143194,-97.801521,city,11112 1/2 OLD SAN ANTONIO RD,ok,74.8,125799,90.0,5922,154,2023-12,HIGH
-Fire Station #25 / EMS #10,Austin Fire Department,Public Safety,6,5228 Duval Rd,30.418121,-97.742750,city,5228 DUVAL RD,ok,0.0,0,5.6,528,75,2023-12,HIGH
-Fire Station #38 & EMS #19,Austin Fire Department,Public Safety,6,10111 Anderson Mill Rd,30.446516,-97.801895,city,10111 ANDERSON MILL RD,ok,92.8,154261,118.0,9784,26,2023-12,HIGH
-Fire Station 34 / EMS #27,Austin Fire Department,Public Safety,6,10041 Lake Creek Pkwy,30.465841,-97.786917,city,10041 LAKE CREEK PKWY,ok,96.8,160496,129.2,10478,0,2023-12,HIGH
-Fire Station 44,Austin Fire Department,Public Safety,6,11612 Four Iron Dr,30.432264,-97.778767,city,11612 FOUR IRON DR,ok,80.8,132951,102.0,7696,85,2023-12,HIGH
-Fire Station 45 / EMS 34,Austin Fire Department,Public Safety,6,9421 Spectrum Dr,30.482163,-97.765628,city,9421 SPECTRUM DR,ok,0.0,0,7.6,939,157,2023-12,HIGH
-Fire Station #16,Austin Fire Department,Public Safety,7,7000 Reese Ln,30.340153,-97.722911,city,7000 REESE LN,ok,34.0,56049,61.6,4154,7,2023-12,HIGH
-Fire Station #28,Austin Fire Department,Public Safety,7,2410 W Parmer Ln,30.419535,-97.701298,city,2410 W PARMER LN,ok,0.0,0,98.0,6881,10,2023-12,HIGH
-Fire Station #12,Austin Fire Department,Public Safety,7,2109 Hancock Dr,30.322346,-97.740237,city,2109 HANCOCK DR,ok,0.0,0,32.8,2906,13,2023-12,HIGH
-Fire Station #27,Austin Fire Department,Public Safety,8,5401 McCarty Ln,30.227807,-97.853634,city,5401 MC CARTY LN,ok,0.0,0,84.0,6818,16,2023-12,HIGH
-Fire Station #29,Austin Fire Department,Public Safety,8,3704 Davis Ln,,,none,,not_located,,,,,,,
-Fire Station #32,Austin Fire Department,Public Safety,8,2804 Montebello Rd,30.266905,-97.790469,city,2804 MONTEBELLO RD,ok,0.0,0,70.8,5571,49,2023-12,HIGH
-Fire Station #37,Austin Fire Department,Public Safety,8,8660 W Hwy. 71,30.250646,-97.894568,city,8660 W SH 71,ok,29.6,48454,83.6,6836,26,2023-12,HIGH
-Fire Station #43,Austin Fire Department,Public Safety,8,11401 Escarpment Blvd,30.182919,-97.897578,city,11401 ESCARPMENT BLVD,ok,24.8,39891,142.0,11814,13,2023-12,HIGH
-Fire Investigations,Austin Fire Department,Public Safety,9,3002 Guadalupe St,30.297048,-97.741979,city,3002 GUADALUPE ST,ok,0.0,0,59.6,4788,26,2023-12,HIGH
-Fire Station #1 / EMS #6,Austin Fire Department,Public Safety,9,401 E 5th St,30.265959,-97.739598,city,401 E 5TH ST,ok,0.4,627,78.8,7361,82,2023-12,HIGH
-Fire Station #14,Austin Fire Department,Public Safety,9,4305 Airport Blvd,30.299042,-97.709535,city,4305 AIRPORT BLVD,ok,60.8,100755,134.4,10061,56,2023-12,HIGH
-Fire Station #2,Austin Fire Department,Public Safety,9,506 W Martin Luther King Jr Blvd,30.282561,-97.743852,city,506 W MARTIN LUTHER KING JR BLVD,ok,0.0,0,60.0,4918,10,2023-12,HIGH
-Fire Station #3,Austin Fire Department,Public Safety,9,201 W 30th St,30.294704,-97.738648,city,201 W 30TH ST,ok,63.2,104158,80.0,5967,36,2023-12,HIGH
-Fire Station #4,Austin Fire Department,Public Safety,9,1000 Blanco St,30.276778,-97.754851,city,1000 BLANCO ST,ok,33.2,54628,35.2,3159,62,2023-12,HIGH
-Fire Station #6,Austin Fire Department,Public Safety,9,1705 S Congress Ave,30.246630,-97.750403,city,1705 S CONGRESS AVE,ok,0.0,0,81.2,7073,33,2023-12,HIGH
-Fire Station #9,Austin Fire Department,Public Safety,9,4301 Speedway,30.306507,-97.729498,city,4301 SPEEDWAY,ok,0.0,0,24.0,1915,23,2023-12,HIGH
-Fire Vehicle Air/Maintenance Shop,Austin Fire Department,Public Safety,9,2011 E 51st St,30.300913,-97.692839,city,2011 E 51ST ST,ok,214.4,355566,261.6,17115,16,2023-12,HIGH
-Fire Station #10,Austin Fire Department,Public Safety,10,3009 Windsor Rd,30.295528,-97.767180,city,3009 WINDSOR RD,ok,0.0,0,14.4,1696,7,2023-12,HIGH
-Fire Station #31,Austin Fire Department,Public Safety,10,5507 Fm 2222 Rd,30.357652,-97.786746,city,5507 FM 2222 RD,ok,28.4,48766,95.2,7675,16,2023-12,HIGH
-Fire Station #21,Austin Fire Department,Public Safety,10,4201 Spicewood Springs Rd,30.370703,-97.755933,city,4201 SPICEWOOD SPRINGS RD,ok,26.0,43165,51.6,4488,33,2023-12,HIGH
-Fire Station #33,Austin Fire Department,Public Safety,10,9409 Bluegrass Dr,30.399192,-97.767170,city,9409 BLUEGRASS DR,ok,0.0,0,113.2,8770,3,2023-12,HIGH
-Fire Station #19/EMS #8,Austin Fire Department,Public Safety,10,5211 Balcones Dr,30.334560,-97.758867,city,5211 BALCONES DR,ok,61.6,101669,110.4,8200,20,2023-12,HIGH
-Fire Station #39 - EMS Station #16 - DC 06,Austin Fire Department,Public Safety,10,7701 River Place Blvd,30.404337,-97.836827,city,7701 RIVER PLACE BLVD,ok,69.6,113907,118.0,9562,3,2023-12,HIGH
-Fire Station #54 - EMS Station #43,Austin Fire Department,Public Safety,10,9804 N FM 620,30.437620,-97.839029,city,9804 N FM 620 RD,ok,0.0,0,22.0,1540,46,2023-12,HIGH
-Fire Station #47 (owned by ESD #4),Austin Fire Department,Public Safety,10,4200 City Park Rd,30.355570,-97.832723,city,4200 CITY PARK RD,ok,0.0,0,44.0,2731,52,2023-12,HIGH
-Fleet Services Facility,Austin Fleet Mobility Services,Austin Fleet Mobility Services,3,6400 Bolm Rd,30.254913,-97.682615,city,6400 1/2 BOLM RD,ok,0.0,0,4.0,423,164,2023-12,HIGH
-Fleet Service Center #5,Austin Fleet Mobility Services,Austin Fleet Mobility Services,9,714 E 8th St,30.268054,-97.734427,city,714 E 8TH ST,ok,69.2,114046,93.6,10330,89,2023-12,HIGH
-Fleet Services HQ,Austin Fleet Mobility Services,Austin Fleet Mobility Services,1,1190 Hargrave St,30.275160,-97.708429,city,1190 HARGRAVE ST,ok,73.6,122135,91.6,5980,3,2023-12,HIGH
-Former Salvation Army Building,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,9,501 E 8th St,30.268361,-97.737437,city,501 E 8TH ST,ok,327.2,545050,348.8,23133,66,2023-12,HIGH
-Austin Southbridge Shelter,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,3,2711 S I-35,30.228715,-97.743034,city,2711 S IH 35 SVRD NB,ok,73.6,126551,184.8,13163,3,2023-12,HIGH
-Austin Northbridge Shelter,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,4,7400 N I-35,30.335747,-97.703028,city,7400 N IH 35 SVRD SB,ok,0.0,0,16.0,1274,197,2023-12,HIGH
-Pecan Gardens (Former Candlewood Suites),Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,6,10811 Pecan Park Blvd,30.463519,-97.803014,city,10811 PECAN PARK BLVD,ok,0.0,0,18.8,1828,167,2023-12,HIGH
-Bungalows at Century Park (Former TX Bungalows),Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,7,13311 Burnet Rd,30.433533,-97.698688,city,13311 BURNET RD,ok,51.6,91595,136.4,11310,52,2023-12,HIGH
-Austin Shelter for Women & Children,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,1,4613 Tannehill Ln,30.283921,-97.670487,city,4613 TANNEHILL LN,ok,0.0,0,13.6,1017,69,2023-12,HIGH
-Conley-Guerrero Senior Activity Center,Austin Parks & Recreation,Austin Parks & Recreation,1,810 1/2 Nile St,30.265825,-97.711210,city,810 1/2 NILE ST,ok,55.6,91337,285.2,21305,56,2023-12,HIGH
-Asian-American Resource Center,Austin Parks & Recreation,Austin Parks & Recreation,1,8401 Cameron Rd,30.340092,-97.681035,city,8401 CAMERON RD,ok,21.2,34114,185.2,16837,85,2023-12,HIGH
-North Austin Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,4,1000 W Rundberg Ln,30.364756,-97.699861,city,1000 W RUNDBERG LN,ok,254.4,419921,328.0,26573,108,2023-12,HIGH
-Gus Garza Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,4,1201 E Rundberg Ln,30.353827,-97.681659,city,1201 E RUNDBERG LN,ok,0.0,0,36.4,2941,226,2023-12,HIGH
-South Austin Senior Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,5,3911 Manchaca Rd,30.233409,-97.784579,city,3911 MENCHACA RD,ok,68.4,112434,182.4,14015,56,2023-12,HIGH
-Umlauf Sculpture Garden and Museum,Austin Parks & Recreation,Austin Parks & Recreation,5,605 Azie Morton,30.263579,-97.766151,city,605 AZIE MORTON RD,ok,12.4,19530,78.0,6777,108,2023-12,HIGH
-Pickfair Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,6,10904 Pickfair Dr,30.438783,-97.811060,city,10904 PICKFAIR DR,ok,0.0,0,28.8,2438,131,2023-12,HIGH
-Austin Nature & Science Center,Austin Parks & Recreation,Austin Parks & Recreation,8,301 Nature Center Dr,30.272089,-97.774973,city,301 NATURE CENTER DR,ok,0.0,0,80.4,6254,10,2023-12,HIGH
-McBeth Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,8,2401 Columbus Dr,30.266813,-97.778221,city,2401 COLUMBUS DR,ok,3.6,5709,28.8,2063,75,2023-12,HIGH
-Zilker Botanical Garden Center,Austin Parks & Recreation,Austin Parks & Recreation,8,2200 Barton Springs Rd,30.266145,-97.768734,census,"2200 BARTON SPRINGS RD, AUSTIN, TX, 78746",ok,0.0,0,10.4,992,476,2023-12,HIGH
-Fire Drill Tower,Austin Parks & Recreation,Austin Parks & Recreation,9,201 W Cesar Chavez St,30.263675,-97.746050,city,201 W CESAR CHAVEZ ST,ok,0.0,0,0.8,161,39,2023-12,HIGH
-Haskell House,Austin Parks & Recreation,Austin Parks & Recreation,9,1703 Waterston Ave,30.281902,-97.761630,city,1703 WATERSTON AVE,ok,0.0,0,7.6,1085,36,2023-12,HIGH
-PARD Annex Building,Austin Parks & Recreation,Austin Parks & Recreation,9,919 W 28th 1/2 St,,,none,,not_located,,,,,,,
-Hancock Recreation Center & Golf Course,Austin Parks & Recreation,Austin Parks & Recreation,9,811 E 41st St,30.300188,-97.723585,city,811 E 41ST ST,ok,0.0,0,0.0,67,62,2023-12,HIGH
-Lamar Senior Activity Center,Austin Parks & Recreation,Austin Parks & Recreation,9,2874 Shoal Crest Ave,30.297711,-97.747975,city,2874 SHOAL CREST AVE,ok,0.0,0,19.6,2366,105,2023-12,HIGH
-Mexican American Cultural Arts Center,Austin Parks & Recreation,Austin Parks & Recreation,9,600 River St,30.258205,-97.740017,city,600 RIVER ST,ok,32.8,51388,256.8,28744,13,2023-12,HIGH
-Austin Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,9,1301 Shoal Creek Blvd,30.278048,-97.749229,city,1301 SHOAL CREEK BLVD,ok,127.2,208041,248.4,17081,102,2023-12,HIGH
-Elisabet Nay Museum,Austin Parks & Recreation,Austin Parks & Recreation,9,304 E 44th St,30.306658,-97.726261,city,304 E 44TH ST,ok,0.0,0,11.6,1904,7,2023-12,HIGH
-Dougherty Arts Center,Austin Parks & Recreation,Austin Parks & Recreation,9,1110 Barton Springs Rd,30.260780,-97.756066,city,1110 BARTON SPRINGS RD,ok,93.2,153530,250.0,18109,39,2023-12,HIGH
-Big Stacy Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,700 E Live Oak St,30.239760,-97.747250,city,700 E LIVE OAK ST,ok,0.0,0,9.6,754,105,2023-12,HIGH
-Deep Eddy Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,401 Deep Eddy Ave,30.277515,-97.772817,city,401 DEEP EDDY AVE,ok,0.0,0,8.8,1193,59,2023-12,HIGH
-Springwoods Pool,Austin Parks & Recreation,Austin Parks & Recreation,6,13320 Lyndhurst St,30.468174,-97.783451,city,13320 LYNDHURST ST,ok,0.0,0,14.4,981,69,2023-12,HIGH
-Balcones Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,12017 Amherst Dr,30.412972,-97.719998,city,12017 AMHERST DR,ok,0.0,0,16.8,1477,105,2023-12,HIGH
-Brentwood Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,6710 Arroyo Seco,30.340651,-97.730564,city,6710 ARROYO SECO,ok,0.0,0,6.4,655,203,2023-12,HIGH
-Canyon Vista Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,8455 Spicewood Springs,30.428056,-97.785046,city,8455 SPICEWOOD SPRINGS RD,ok,0.0,0,1.6,185,180,2023-12,HIGH
-Civitan Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,513 Vargas Rd,30.236781,-97.691113,city,513 VARGAS RD,ok,0.0,0,34.4,3664,128,2023-12,HIGH
-Dick Nichols Pool,Austin Parks & Recreation,Austin Parks & Recreation,8,8011 Beckett Rd,30.214056,-97.862410,city,8011 BECKETT RD,ok,0.0,0,9.2,621,20,2023-12,HIGH
-Dittmar Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,1009 W Dittmar Dr,30.184425,-97.801786,city,1009 W DITTMAR RD,ok,0.0,0,3.2,310,89,2023-12,HIGH
-Dottie Jordan Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,2803 Loyola Ln,30.314192,-97.673559,city,2803 LOYOLA LN,ok,0.0,0,42.0,3334,7,2023-12,HIGH
-Dove Springs Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,5801 Ainez Dr,30.186840,-97.738225,city,5801 AINEZ DR,ok,0.0,0,18.4,1174,33,2023-12,HIGH
-Garrison Pool,Austin Parks & Recreation,Austin Parks & Recreation,5,6001 Menchaca Rd,30.212701,-97.801524,city,6001 MENCHACA RD,ok,0.0,0,3.6,309,233,2023-12,HIGH
-Gillis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2410 Durwood Ave,30.240839,-97.758434,city,2410 DURWOOD ST,ok,0.0,0,42.4,3167,148,2023-12,HIGH
-Givens Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,3811 E 12th St,30.276775,-97.690341,city,3811 E 12TH ST,ok,99.6,166118,266.4,20887,10,2023-12,HIGH
-Govalle Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,5200 Bolm Rd,30.259599,-97.691202,city,5200 BOLM RD,ok,0.0,0,17.6,1412,144,2023-12,HIGH
-Kennemer Pool,Austin Parks & Recreation,Austin Parks & Recreation,4,1031 Peyton Gin Rd,30.360297,-97.706034,city,1031 PAYTON GIN RD,ok,0.0,0,7.2,809,59,2023-12,HIGH
-Mabel Davis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,3427 Parker Ln,30.219941,-97.741897,city,3427 PARKER LN,ok,0.0,0,16.8,1413,10,2023-12,HIGH
-Martin Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,1626 Nash Hernandez Sr Dr,30.251156,-97.731120,city,1626 NASH HERNANDEZ SR RD,ok,0.0,0,84.8,7040,354,2023-12,HIGH
-Metz Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2309 Canterbury St,30.252868,-97.719159,city,2309 CANTERBURY ST,ok,0.0,0,16.4,1306,154,2023-12,HIGH
-Montopolis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,1200 Montopolis Dr,30.232139,-97.699349,city,1200 MONTOPOLIS DR,ok,162.8,265596,214.4,17151,112,2023-12,HIGH
-Murchison Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,7022 Hart Ln,30.354639,-97.757316,city,7022 HART LN,ok,0.0,0,4.4,336,3,2023-12,HIGH
-Northwest Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,7000 Ardath St,30.348968,-97.740148,city,7000 ARDATH ST,ok,0.0,0,2.4,224,148,2023-12,HIGH
-Parque Zaragoza Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2611 Webberville Rd,30.262894,-97.711738,city,2611 WEBBERVILLE RD,ok,0.0,0,21.6,1727,20,2023-12,HIGH
-Patterson Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,4200 Brookview Dr,30.296671,-97.710241,city,4200 BROOKVIEW RD,ok,0.0,0,2.4,259,16,2023-12,HIGH
-Ramsey Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,4201 Burnet Rd,30.311869,-97.743794,census,"4201 BURNET RD, AUSTIN, TX, 78756",ok,0.0,0,9.2,784,102,2023-12,HIGH
-Reed Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,2614 Pecos St,30.304933,-97.770411,city,2614 PECOS ST,ok,0.0,0,59.2,6144,59,2023-12,HIGH
-Rosewood Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,2300 Rosewood Ave,30.270687,-97.714205,city,2300 ROSEWOOD AVE,ok,0.0,0,3.2,332,207,2023-12,HIGH
-Shipe Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,4400 Ave G,30.307104,-97.727490,city,4400 AVENUE G,ok,0.0,0,1.2,236,10,2023-12,HIGH
-Stacy Wading Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,1401 Sunset Lane,30.247760,-97.744075,city,1401 SUNSET LN,ok,0.0,0,1.6,183,72,2023-12,HIGH
-Walnut Creek Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,12138 N Lamar Blvd,30.398501,-97.679843,city,12138 N LAMAR BLVD,ok,0.0,0,109.2,9948,259,2023-12,HIGH
-West Austin Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,1317 W 10th St,30.277325,-97.757112,city,1317 W 10TH ST,ok,0.0,0,12.0,1545,112,2023-12,HIGH
-Westenfield Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,2000 Enfield Rd,30.286371,-97.764633,census,"2000 ENFIELD RD, AUSTIN, TX, 78703",ok,0.0,0,15.6,1375,180,2023-12,HIGH
-APD Evidence Warehouse,Austin Police Department,Public Safety,1,4708 E Martin Luther King Jr Blvd,30.286639,-97.680171,city,4708 E MARTIN LUTHER KING JR BLVD,ok,900.4,1497771,933.6,54969,98,2023-12,HIGH
-South Police Substation,Austin Police Department,Public Safety,2,404 Ralph Ablanedo Dr,30.174444,-97.792349,city,404 RALPH ABLANEDO DR,ok,0.0,0,14.4,1332,174,2023-12,HIGH
-East Police Substation / Forensic Center,Austin Police Department,Public Safety,3,812 Springdale Rd,30.258938,-97.699982,city,812 SPRINGDALE RD,ok,0.0,0,13.2,1296,138,2023-12,HIGH
-North Police Sub-Station,Austin Police Department,Public Safety,7,12425 Lamplight Village Ave,30.414352,-97.696191,city,12425 LAMPLIGHT VILLAGE AVE,ok,50.0,86186,146.4,10011,13,2023-12,HIGH
-APD Headquarters,Austin Police Department,Public Safety,9,715 E 8th St,30.267559,-97.734676,city,715 E 8TH ST,ok,252.8,413576,422.0,33369,108,2023-12,HIGH
-Blackland Neighborhood Center,Austin Public Health,Austin Public Health,1,2005 & 2009 Salina St,30.280978,-97.722221,city,2005 SALINA ST,ok,0.0,0,54.8,4251,13,2023-12,HIGH
-Rosewood-Zaragosa WIC,Austin Public Health,Austin Public Health,1,2800 Webberville Rd,30.265624,-97.710035,city,2800 WEBBERVILLE RD,ok,106.8,173603,162.4,14300,23,2023-12,HIGH
-DeWitty Job Training Center,Austin Public Health,Austin Public Health,1,2209 Rosewood Ave,30.269921,-97.715864,city,2209 ROSEWOOD AVE,ok,24.8,43150,103.6,7763,3,2023-12,HIGH
-Austin Animal Center,Austin Public Health,Austin Public Health,3,7201 Levander Loop,30.251400,-97.690436,city,7201 LEVANDER LOOP,ok,0.0,0,51.6,4686,69,2023-12,HIGH
-East Austin Neighborhood Center,Austin Public Health,Austin Public Health,3,211 Comal St,30.259565,-97.727793,city,211 COMAL ST,ok,202.4,333854,302.8,22138,79,2023-12,HIGH
-Saul Gonzales Health Center,Austin Public Health,Austin Public Health,3,1823 E 7th St,30.262433,-97.722369,city,1823 E 7TH ST,ok,0.0,0,43.2,4236,33,2023-12,HIGH
-Austin Public Health Equity Unit,Austin Public Health,Austin Public Health,4,7403 Bennett Ave,30.333555,-97.698581,city,7403 BENNETT AVE,ok,0.0,0,75.2,5536,39,2023-12,HIGH
-Clarksville Community Health Center,Austin Public Health,Austin Public Health,9,1000 Toyath St,30.281079,-97.763652,city,1000 TOYATH ST,ok,0.0,0,23.6,2076,10,2023-12,HIGH
-Town Lake Animal Center,Austin Public Health,Austin Public Health,9,1156 W Cesar Chavez,30.269701,-97.759216,city,1156 W CESAR CHAVEZ ST,ok,31.6,51058,256.8,22659,46,2023-12,HIGH
-ARCH - Austin Resource Center for the Homeless,Austin Public Health,Austin Public Health,9,500 E 7th St,30.267982,-97.737619,city,500 E 7TH ST,ok,106.0,177936,198.4,15975,46,2023-12,HIGH
-SAFE Shelter (Former Super 8),Austin Public Health,Austin Public Health,1,5606 E 51st St,30.292973,-97.664540,city,5606 E 51ST ST,ok,31.6,54101,143.6,15325,39,2023-12,HIGH
-University Hills Branch Library,Austin Public Library,Austin Public Library,1,4721 Loyola Ln,30.308855,-97.666543,city,4721 LOYOLA LN,ok,48.4,84935,140.8,11037,62,2023-12,HIGH
-Carver Branch Library/Carver Museum,Austin Public Library,Austin Public Library,1,1161 Angelina St,30.269556,-97.724187,city,1161 ANGELINA ST,ok,148.8,247322,198.0,14956,46,2023-12,HIGH
-Dove Spring Branch Library,Austin Public Library,Austin Public Library,2,5803 Nuckols Crossing Rd,30.187835,-97.742095,city,5803 NUCKOLS CROSSING RD,ok,35.2,61883,147.2,10871,92,2023-12,HIGH
-Pleasant Hill Branch Library,Austin Public Library,Austin Public Library,2,211 E William Cannon Blvd,30.192258,-97.777148,city,211 E WILLIAM CANNON DR,ok,29.2,47655,91.2,8551,10,2023-12,HIGH
-Kirk Branch Library,Austin Public Library,Austin Public Library,3,3101 Oak Spring Dr,30.272740,-97.699885,city,3101 OAK SPRINGS DR,ok,165.6,272040,190.8,11685,98,2023-12,HIGH
-Terrazas Branch Library,Austin Public Library,Austin Public Library,3,1025 E Cesar Chavez St,30.259975,-97.733588,city,1025 E CESAR CHAVEZ ST,ok,76.0,126495,147.6,10640,46,2023-12,HIGH
-Cepeda Branch Library,Austin Public Library,Austin Public Library,3,651 N. Pleasant Valley Rd,30.259086,-97.708905,city,651 N PLEASANT VALLEY RD,ok,60.8,101832,107.6,8307,16,2023-12,HIGH
-Ruiz Branch Library,Austin Public Library,Austin Public Library,3,1600 Grove Blvd,30.230279,-97.706860,city,1600 GROVE BLVD,ok,0.0,0,2.8,316,105,2023-12,HIGH
-Little Walnut Creek Branch,Austin Public Library,Austin Public Library,4,835 W Rundberg Ln,30.363132,-97.698554,city,835 W RUNDBERG LN,ok,156.0,259648,181.2,11827,52,2023-12,HIGH
-Manchaca Branch Library,Austin Public Library,Austin Public Library,5,5500 Manchaca Rd,30.216605,-97.797311,city,5500 MENCHACA RD,ok,170.0,280562,196.0,13326,7,2023-12,HIGH
-Spicewood Springs Branch Library,Austin Public Library,Austin Public Library,6,8637 Spicewood Springs Rd,30.433571,-97.772902,city,8637 SPICEWOOD SPRINGS RD,ok,57.6,98829,206.4,14984,79,2023-12,HIGH
-Yarborough Branch Library,Austin Public Library,Austin Public Library,7,2202 Hancock Dr,30.323508,-97.741475,census,"2202 HANCOCK DR, AUSTIN, TX, 78756",ok,0.0,0,22.4,1692,118,2023-12,HIGH
-Milwood Branch Library,Austin Public Library,Austin Public Library,7,12500 Amherst Dr,30.422320,-97.715863,city,12500 AMHERST DR,ok,0.0,0,141.6,10014,105,2023-12,HIGH
-Windsor Park Branch Library,Austin Public Library,Austin Public Library,4,5833 Westminster Dr,30.311278,-97.690214,city,5833 WESTMINSTER DR,ok,29.6,51152,102.8,8475,141,2023-12,HIGH
-North Village Branch Library,Austin Public Library,Austin Public Library,7,2505 Steck Ave,30.362344,-97.730765,city,2505 STECK AVE,ok,82.0,141436,202.4,14337,102,2023-12,HIGH
-Will Hampton Branch at Oak Hill Library,Austin Public Library,Austin Public Library,8,5125 Convict Hill Rd,30.217598,-97.854976,city,5125 CONVICT HILL RD,ok,31.6,52912,115.6,9145,16,2023-12,HIGH
-Austin Central Library,Austin Public Library,Austin Public Library,9,710 W Cesar Chavez St,30.266130,-97.751785,city,710 W CESAR CHAVEZ ST,ok,172.0,276866,607.6,50140,56,2023-12,HIGH
-Faulk Central Library / Austin History Center,Austin Public Library,Austin Public Library,9,800 Guadalupe St,30.271250,-97.745782,city,800 GUADALUPE ST,ok,310.8,513035,353.2,25116,82,2023-12,HIGH
-Twin Oaks Branch Public Library,Austin Public Library,Austin Public Library,9,1800 S 5th St,30.248981,-97.761920,city,1800 S 5TH ST,ok,0.0,0,1.2,86,121,2023-12,HIGH
-Howson Branch Library,Austin Public Library,Austin Public Library,10,2500 Exposition Blvd,30.298247,-97.767541,city,2500 EXPOSITION BLVD,ok,106.0,173967,116.0,7023,26,2023-12,HIGH
-Old Quarry Branch Library,Austin Public Library,Austin Public Library,10,7051 Village Center Dr,30.352986,-97.755134,city,7051 VILLAGE CENTER DR,ok,85.6,143061,108.4,8624,16,2023-12,HIGH
-Solid Waste Facility,Austin Resource Recovery,Austin Resource Recovery,2,10108 Fm 812 Rd,30.156634,-97.673011,city,10108 FM 812 RD,ok,0.0,0,1.2,132,112,2022-04,HIGH
-ARR South Service Station,Austin Resource Recovery,Austin Resource Recovery,2,3810 Todd Ln,30.213347,-97.737064,city,3810 TODD LN,ok,202.8,336463,226.8,14556,43,2023-12,HIGH
-Webberville Road Service Center,Austin Water,Austin Water,1,2600 Webberville Rd,30.264279,-97.712409,city,2600 WEBBERVILLE RD,ok,217.6,360158,295.2,21610,46,2023-12,HIGH
-Webberville / Walnut Creek WWTP & Laboratory,Austin Water,Austin Water,1,7113 FM 969,30.282240,-97.653591,city,7113 FM 969 RD,ok,0.0,0,6.4,657,433,2023-12,HIGH
-South Austin Regional WWTP,Austin Water,Austin Water,2,13009 Fallwell Ln,,,none,,not_located,,,,,,,
-Armadillo Lift Station,Austin Water,Austin Water,2,910 Armadillo Rd,30.199623,-97.790853,city,910 ARMADILLO RD,ok,0.0,0,32.8,2888,240,2023-12,HIGH
-Pearce Lift Station,Austin Water,Austin Water,2,13321 1/2 Pearce Ln,30.166508,-97.617766,city,13321 1/2 PEARCE LN,ok,0.0,0,0.8,97,39,2023-12,HIGH
-Glen Bell Service Center,Austin Water,Austin Water,2,3907 S Industrial Dr,30.214026,-97.740589,city,3907 SOUTH INDUSTRIAL DR,ok,0.0,0,27.6,2435,23,2023-12,HIGH
-Slaughter Lift Station,Austin Water,Austin Water,5,1116 W Slaughter Ln,30.174250,-97.812660,city,1116 W SLAUGHTER LN,ok,0.0,0,54.0,3950,56,2023-12,HIGH
-Balcones Village Annexation,Austin Water,Austin Water,6,9000 Spring Lake Dr,30.436864,-97.793945,city,9000 SPRING LAKE DR,ok,0.0,0,2.0,272,26,2023-12,HIGH
-Anderson Mill Lift Station,Austin Water,Austin Water,6,10515 1/2 Mellow Meadows Dr,30.459019,-97.800286,city,10515 1/2 MELLOW MEADOWS,ok,0.0,0,22.4,1674,89,2023-12,HIGH
-Jollyville Lift Station,Austin Water,Austin Water,6,7329 McNeil Dr,30.434425,-97.767826,city,7329 MC NEIL DR,ok,0.0,0,3.6,398,59,2023-12,HIGH
-Balcones Lift Station,Austin Water,Austin Water,6,11207 Spicewood Pkwy,30.437877,-97.798170,city,11207 SPICEWOOD PKWY,ok,0.0,0,26.0,2136,121,2023-12,HIGH
-Dessau Water Treatment Plant,Austin Water,Austin Water,7,1601 Fish Ln,30.405507,-97.640001,city,1601 1/2 FISH LN,ok,0.0,0,4.0,438,256,2023-12,HIGH
-Austin Water North Service Center,Austin Water,Austin Water,7,907 W. Koenig Lane,30.327201,-97.727338,census,"907 W KOENIG LN, AUSTIN, TX, 78756",ok,32.0,53184,32.4,2053,89,2023-12,HIGH
-Howard Lane Pump Station,Austin Water,Austin Water,7,13812 Avenue I,30.433306,-97.684874,city,13812 AVENUE I,ok,144.8,242517,184.0,12870,3,2023-12,HIGH
-Loop 360 Reservoir and Pump Station,Austin Water,Austin Water,8,1702 Barclay Dr,30.275959,-97.825821,city,1702 BARCLAY DR,ok,0.0,0,36.0,2331,105,2022-04,HIGH
-Slaughter Lane Reservoir,Austin Water,Austin Water,8,7435 W Slaughter Ln,30.216728,-97.894259,city,7435 W SLAUGHTER LN,ok,41.6,71035,124.8,9565,82,2023-12,HIGH
-Thomas Springs Water Tower,Austin Water,Austin Water,8,8005 Thomas Springs Rd,30.246528,-97.925559,city,8005 THOMAS SPRINGS RD,ok,0.0,0,9.6,1002,190,2023-12,HIGH
-Ulrich Water Treatment Plant,Austin Water,Austin Water,8,1000 Forest View Dr,30.289973,-97.796093,city,1000 FOREST VIEW DR,ok,0.0,0,6.4,600,112,2023-12,HIGH
-Leuthan Lane Lift Station,Austin Water,Austin Water,8,5827 Terravista Dr,30.246380,-97.873026,city,5827 1/2 TERRAVISTA DR,ok,0.0,0,52.0,4472,180,2023-12,HIGH
-Waller Creek Center,Austin Water,Austin Water,9,625 E 10th St,30.269487,-97.734664,city,625 E 10TH ST,ok,40.4,67160,138.0,13799,49,2023-12,HIGH
-Albert Davis Water Treatment Plant,Austin Water,Austin Water,10,3352 Mount Bonnell Rd,30.315351,-97.774167,city,3352 MOUNT BONNELL RD,ok,0.0,0,56.4,4337,157,2023-12,HIGH
-Spicewood Lift Station,Austin Water,Austin Water,10,8100 Spicewood Ln,30.371336,-97.754720,city,8100 SPICEWOOD LN,ok,0.0,0,22.0,2262,30,2023-12,HIGH
-712 E. Huntland Building,Austin Water,Austin Water,4,712 E. Huntland Dr,30.330721,-97.706347,city,712 E HUNTLAND DR,ok,242.0,400786,361.6,27169,7,2023-12,HIGH
-Brittlyns Lift Station,Austin Water,Austin Water,10,5711 1/2 Brittlyns Ct,30.383376,-97.851242,city,5711 1/2 BRITTLYNS CT,ok,0.0,0,16.0,1564,144,2023-12,HIGH
-Silicon Labs Building I (Ground Lease),EDD/AFS,Austin Economic Development,9,200 W Cesar Chavez St,30.264231,-97.746371,city,200 W CESAR CHAVEZ ST,ok,330.0,525305,500.8,40828,26,2023-12,HIGH
-Silicon Labs Building II (Ground Lease),EDD/AFS,Austin Economic Development,9,400 W Cesar Chavez St,30.264564,-97.748130,city,400 W CESAR CHAVEZ ST,ok,431.6,711607,510.0,37118,151,2023-12,HIGH
-African American Cultural Facility,EDD/APL,Austin Economic Development,1,912 E 11th St,30.269972,-97.730884,city,912 E 11TH ST,ok,0.0,0,9.6,1074,3,2023-12,HIGH
-Former Health South Building,EDD/Housing,Austin Economic Development,9,1215 Red River St,30.273108,-97.734707,city,1215 RED RIVER ST,ok,54.4,88718,62.8,6844,171,2023-12,HIGH
-EMS Station #14,EMS,Public Safety,4,7200 Berkman Dr,30.325070,-97.689400,city,7200 BERKMAN DR,ok,0.0,0,89.2,6666,85,2023-12,HIGH
-EMS Station #5,EMS,Public Safety,7,5710 N Lamar Blvd,30.326731,-97.726422,city,5710 N LAMAR BLVD,ok,28.8,47190,30.8,2889,92,2023-12,HIGH
-EMS Station #33,EMS,Public Safety,9,4514 James Wheat St,30.299750,-97.709217,city,4514 JAMES WHEAT ST,ok,0.0,0,78.4,5536,33,2023-12,HIGH
-EMS Station #17,EMS,Public Safety,10,2307 Foster Ave,30.277347,-97.772530,city,2307 FOSTER AVE,ok,0.0,0,58.0,4591,20,2023-12,HIGH
+name,department,group,district,address,lat,lon,location_method,matched_address,solar_status,google_max_kw,roof_sqft,building_distance_ft,imagery,imagery_quality,panels,panel_watts,sunshine_hours
+Future Public Safety HQ,AFD/APD/EMS,Public Safety,8,1501 S. Mopac Expy,30.260963,-97.789858,city,1501 S MOPAC EXPY SVRD NB,ok,846.0,63455,46,2023-12,HIGH,608,400,1742
+Public Safety Warehouse (Infinity Park),AFM/AFD/APD/EMS,Public Safety,ETJ,11708 McAngus Rd,30.146141,-97.652879,city,11708 MC ANGUS RD,ok,0.8,176,180,2023-12,HIGH,0,400,1533
+St. Elmo Service Center,ATPW/Fleet,Austin Transportation & Public Works,2,4411 Meinardus Dr,30.210420,-97.751804,city,4411 MEINARDUS DR,ok,152.0,10504,98,2023-12,HIGH,182,400,1694
+Harold Court Service Center,ATPW/Fleet,Austin Transportation & Public Works,1,6301 Harold Ct,30.266819,-97.672094,city,6301 HAROLD CT,ok,52.0,3881,30,2023-12,HIGH,71,400,1721
+Austin-Bergstrom International Airport,Austin Aviation,Austin Aviation,2,3600 Presidential Blvd,30.202014,-97.666884,city,3600 PRESIDENTIAL BLVD,ok,5684.4,372209,144,2022-04,HIGH,8081,400,1694
+Marshalling Yard - ACCD/HSO,Austin Convention Center,Austin Convention Center,3,904 Bastrop Hwy,30.228779,-97.683161,census,"904 BASTROP HWY, AUSTIN, TX, 78741",ok,201.6,14449,354,2023-12,HIGH,166,400,1774
+Austin Convention Center,Austin Convention Center,Austin Convention Center,9,500 E Cesar Chavez St,30.262210,-97.739673,city,500 E CESAR CHAVEZ ST,ok,41.2,3792,207,2023-12,HIGH,0,400,1433
+Palmer Events Center,Austin Convention Center,Austin Convention Center,9,900 Barton Springs Rd,30.260246,-97.753831,city,900 BARTON SPRINGS RD,ok,168.0,12888,292,2023-12,HIGH,96,400,1667
+Decker Creek Power Station,Austin Energy,Austin Energy,1,8003 Decker Ln,30.305699,-97.618216,city,8003 DECKER LN,ok,42.8,3246,285,2023-12,HIGH,0,400,1653
+Sand Hill Energy Center,Austin Energy,Austin Energy,2,1101 Fallwell Ln,30.210831,-97.612314,city,1101 FALLWELL LN,ok,57.6,10715,79,2023-12,HIGH,0,400,1584
+Electrical Substation,Austin Energy,Austin Energy,2,2505 E Ben White Blvd Eb,30.214825,-97.736669,city,2505 E BEN WHITE BLVD SVRD EB,ok,1.2,166,10,2023-12,HIGH,0,400,1704
+Austin Energy Offices,Austin Energy,Austin Energy,3,2500 Montopolis Dr,30.219844,-97.708774,city,2500 MONTOPOLIS DR,ok,1552.8,92006,36,2023-12,HIGH,3307,400,1691
+Electrical Substation,Austin Energy,Austin Energy,3,900 Cardinal Ln,30.233730,-97.768909,city,900 CARDINAL LN,ok,4.0,369,30,2023-12,HIGH,0,400,1667
+Electrical Substation,Austin Energy,Austin Energy,3,5109 1/2 Wilcox Ave,30.264801,-97.688869,city,5109 1/2 WILCOX AVE,ok,35.2,2558,92,2023-12,HIGH,0,400,1735
+Electrical Substation,Austin Energy,Austin Energy,3,2216 Riverview St,30.250283,-97.721998,city,2216 RIVERVIEW ST,ok,4.4,875,49,2023-12,HIGH,0,400,1700
+Electrical Substation,Austin Energy,Austin Energy,4,9134 1/2 Metric Blvd,30.373509,-97.721929,city,9134 1/2 METRIC BLVD,ok,285.6,18240,236,2023-12,HIGH,581,400,1672
+Electrical Substation,Austin Energy,Austin Energy,4,9901 1/2 Middle Fiskville Rd,30.362284,-97.683193,city,9901 1/2 MIDDLE FISKVILLE RD,ok,10.4,867,82,2023-12,HIGH,0,400,1716
+Electrical Substation,Austin Energy,Austin Energy,4,1300 Rutherford Ln,30.339567,-97.687801,census,"1300 RUTHERFORD LN, AUSTIN, TX, 78753",ok,1313.6,73820,358,2023-12,HIGH,2877,400,1679
+Electrical Substation,Austin Energy,Austin Energy,5,1111 W Slaughter Ln,30.172157,-97.811469,city,1111 W SLAUGHTER LN,ok,4.8,357,46,2023-12,HIGH,0,400,1680
+Electrical Substation,Austin Energy,Austin Energy,7,7520 N Lamar Blvd,30.343504,-97.715538,city,7520 N LAMAR BLVD,ok,11.6,913,85,2023-12,HIGH,0,400,1730
+Electrical Substation,Austin Energy,Austin Energy,7,3101 Northland Dr,30.335584,-97.754898,city,3101 NORTHLAND DR,ok,9.6,837,112,2023-12,HIGH,0,400,1744
+Electrical Substation,Austin Energy,Austin Energy,7,2301 Gardenia Dr,30.433235,-97.688753,city,2301 GARDENIA DR,ok,4.4,378,52,2023-12,HIGH,0,400,1708
+McNeil Electrical Substation,Austin Energy,Austin Energy,7,11900 Knollpark Dr,30.392468,-97.689073,city,11900 KNOLLPARK DR,ok,1.2,286,213,2023-12,HIGH,0,400,1628
+Electrical Substation,Austin Energy,Austin Energy,8,9612 Brodie Ln,30.187609,-97.848290,city,9612 BRODIE LN,ok,11.2,842,85,2023-12,HIGH,0,400,1710
+Electrical Substation,Austin Energy,Austin Energy,8,4905 Convict Hill Rd,30.217477,-97.851965,city,4905 CONVICT HILL RD,ok,45.2,4056,177,2023-12,HIGH,0,400,1722
+Electrical Substation,Austin Energy,Austin Energy,8,2002 S Capital of Texas Hwy Sb,30.266299,-97.819568,city,2002 S CAPITAL OF TEXAS HWY SB,ok,6.0,571,128,2023-12,HIGH,0,400,1701
+Austin Energy HQ,Austin Energy,Austin Energy,9,4815 Mueller Blvd,30.301989,-97.704438,city,4815 MUELLER BLVD,ok,3.6,324,233,2023-12,HIGH,0,400,1713
+Tom Miller Dam Electrical Facility,Austin Energy,Austin Energy,10,3627 1/2 Lake Austin Blvd,30.293349,-97.784396,city,3627 1/2 LAKE AUSTIN BLVD,ok,3.2,230,39,2023-12,HIGH,0,400,1637
+Electrical Substation,Austin Energy,Austin Energy,10,2423 Winsted Ln,30.294310,-97.759878,city,2423 WINSTED LN,ok,3.2,269,13,2023-12,HIGH,0,400,1305
+Electrical Substation,Austin Energy,Austin Energy,10,6622 Vaught Ranch Rd,30.374706,-97.806290,city,6622 VAUGHT RANCH RD,ok,3.6,332,92,2023-12,HIGH,0,400,1635
+Electrical Substation,Austin Energy,Austin Energy,10,2400 W 35Th St,30.310495,-97.758005,city,2400 1/2 W 35TH ST,ok,2.0,182,23,2023-12,HIGH,0,400,1614
+CoA Rutherford Lane Campus,Austin Facilities Management,Austin Facilities Management,1,1520 Rutherford Ln,30.337870,-97.680983,city,1520 RUTHERFORD LN,ok,2176.8,133970,52,2023-12,HIGH,4505,400,1691
+AFD Headquarters,Austin Facilities Management,Austin Facilities Management,1,4201 Ed Bluestein Blvd Nb,30.277726,-97.666475,city,4201 ED BLUESTEIN BLVD NB,ok,888.0,53416,52,2023-12,HIGH,1995,400,1684
+Building Services HQ,Austin Facilities Management,Austin Facilities Management,3,411 Chicon St,30.260344,-97.722819,city,411 CHICON ST,ok,1010.8,62846,135,2023-12,HIGH,1746,400,1747
+5202 Ben White,Austin Facilities Management,Austin Facilities Management,3,5202 E Ben White Blvd,30.214383,-97.725018,city,5202 E BEN WHITE BLVD SVRD WB,ok,65.6,4547,358,2023-12,HIGH,86,400,1671
+Permitting & Development Center,Austin Facilities Management,Austin Facilities Management,4,6310 Wilhelmina Delco Dr,30.325231,-97.709858,city,6310 WILHELMINA DELCO DR,ok,227.6,19128,62,2023-12,HIGH,146,400,1674
+Former Home Depot & Chrysler Sites,Austin Facilities Management,Austin Facilities Management,4,7211 N I 35 Svrd Nb,30.333449,-97.703247,city,7211 N IH 35 SVRD NB,ok,52.4,4206,466,2023-12,HIGH,0,400,1704
+City Hall,Austin Facilities Management,Austin Facilities Management,9,301 W 2nd St,30.264885,-97.746996,city,301 W 2ND ST,ok,627.6,43234,89,2023-12,HIGH,865,400,1684
+One Texas Center,Austin Facilities Management,Austin Facilities Management,9,505 Barton Springs Rd,30.257512,-97.749197,city,505 BARTON SPRINGS RD,ok,176.0,16268,36,2023-12,HIGH,169,400,1682
+Town Lake Center,Austin Facilities Management,Austin Facilities Management,9,721 Barton Springs Rd,30.258718,-97.751999,city,721 BARTON SPRINGS RD,ok,338.8,26330,26,2023-12,HIGH,429,400,1705
+Municipal Building,Austin Facilities Management,Austin Facilities Management,9,124 W 8th St,30.270347,-97.743104,city,124 W 8TH ST,ok,209.2,18789,72,2023-12,HIGH,0,400,1586
+Grove Blvd Campus (Former Tokyo Electron),Austin Facilities Management,Austin Facilities Management,3,2400 Grove Blvd,30.222465,-97.709686,city,2400 GROVE BLVD,ok,1017.2,76111,75,2023-12,HIGH,1378,400,1763
+Long Center for the Performing Arts,Austin Financial Services,Austin Financial Services,9,701 W Riverside Dr,30.260629,-97.750394,city,701 W RIVERSIDE DR,ok,902.0,66046,279,2023-12,HIGH,835,400,1683
+University Park,Austin Financial Services,Austin Financial Services,9,3300 N Interstate 35,30.291313,-97.722741,city,3300 N IH 35 SVRD SB,ok,296.8,26592,66,2023-12,HIGH,349,400,1703
+Fire Station #41 / EMS #35,Austin Fire Department,Public Safety,1,11205 Harris Branch Pkwy,30.347051,-97.613229,city,11205 HARRIS BRANCH PKWY,ok,78.0,7257,46,2023-12,HIGH,55,400,1775
+Fire Station #5 / EMS #4,Austin Fire Department,Public Safety,1,1201 Webberville Rd,30.278122,-97.684089,city,1201 WEBBERVILLE RD,ok,128.4,10016,13,2023-12,HIGH,101,400,1725
+Fire Station #26,Austin Fire Department,Public Safety,1,6700 Wentworth Dr,30.293238,-97.631601,city,6700 WENTWORTH DR,ok,81.2,5931,108,2023-12,HIGH,59,400,1688
+Fire Station #36/EMS #15,Austin Fire Department,Public Safety,2,400 Ralph Ablanedo Dr,30.174433,-97.792057,city,400 1/2 RALPH ABLANEDO DR,ok,13.6,1291,138,2023-12,HIGH,0,400,1612
+Fire Station #50/EMS #36,Austin Fire Department,Public Safety,2,7019 Elroy Rd,30.158678,-97.642915,city,7019 ELROY RD,ok,203.6,15112,118,2023-12,HIGH,288,400,1694
+Fire Station #24/EMS #28,Austin Fire Department,Public Safety,2,5811 Nuckols Crossing Rd,30.187242,-97.742275,city,5811 NUCKOLS CROSSING RD,ok,31.6,2920,7,2023-12,HIGH,0,400,1703
+Fire Station #35,Austin Fire Department,Public Safety,2,5500 Burleson Rd,30.210081,-97.724676,city,5500 BURLESON RD,ok,82.8,6457,49,2023-12,HIGH,99,400,1700
+Fire Station #42/EMS #30,Austin Fire Department,Public Safety,2,2434 Cardinal Loop,30.216067,-97.655756,city,2434 CARDINAL LOOP,ok,148.0,11656,13,2023-12,HIGH,57,400,1728
+Fire Station #17,Austin Fire Department,Public Safety,3,4128 S 1st St,30.224926,-97.771230,city,4128 S 1ST ST,ok,84.8,6661,36,2023-12,HIGH,102,400,1648
+Fire Station #15,Austin Fire Department,Public Safety,3,829 Airport Blvd,30.256934,-97.692685,city,829 AIRPORT BLVD,ok,58.0,4716,13,2023-12,HIGH,11,400,1652
+Fire Station #22 / EMS #12,Austin Fire Department,Public Safety,3,5309 E Riverside Dr,30.229220,-97.713227,city,5309 E RIVERSIDE DR,ok,71.2,6420,36,2023-12,HIGH,56,400,1692
+Fire Station #7,Austin Fire Department,Public Safety,3,201 Chicon St,30.258161,-97.723847,city,201 CHICON ST,ok,39.6,3664,7,2023-12,HIGH,0,400,1679
+Fire Station #8 / EMS #7,Austin Fire Department,Public Safety,4,8989 Research Blvd Nb,30.372418,-97.723100,city,8989 RESEARCH BLVD SVRD NB,ok,125.6,8543,13,2023-12,HIGH,176,400,1694
+Fire Station #23,Austin Fire Department,Public Safety,4,1330 E Rundberg Ln,30.352716,-97.678554,city,1330 E RUNDBERG LN,ok,59.6,4382,13,2023-12,HIGH,0,400,1716
+Fire Station #30,Austin Fire Department,Public Safety,4,1021 W Braker Ln,30.383966,-97.692391,city,1021 W BRAKER LN,ok,111.2,8923,7,2023-12,HIGH,0,400,1806
+Fire Station #23 / EMS #2,Austin Fire Department,Public Safety,5,6601 Manchaca Rd,30.206683,-97.805587,city,6601 MENCHACA RD,ok,60.8,5252,13,2023-12,HIGH,41,400,1705
+Fire Station #49,Austin Fire Department,Public Safety,5,11112 1/2 Old San Antonio Rd,30.143194,-97.801521,city,11112 1/2 OLD SAN ANTONIO RD,ok,90.0,5922,154,2023-12,HIGH,142,400,1726
+Fire Station #25 / EMS #10,Austin Fire Department,Public Safety,6,5228 Duval Rd,30.418121,-97.742750,city,5228 DUVAL RD,ok,5.6,528,75,2023-12,HIGH,0,400,1707
+Fire Station #38 & EMS #19,Austin Fire Department,Public Safety,6,10111 Anderson Mill Rd,30.446516,-97.801895,city,10111 ANDERSON MILL RD,ok,118.0,9784,26,2023-12,HIGH,177,400,1707
+Fire Station 34 / EMS #27,Austin Fire Department,Public Safety,6,10041 Lake Creek Pkwy,30.465841,-97.786917,city,10041 LAKE CREEK PKWY,ok,129.2,10478,0,2023-12,HIGH,173,400,1721
+Fire Station 44,Austin Fire Department,Public Safety,6,11612 Four Iron Dr,30.432264,-97.778767,city,11612 FOUR IRON DR,ok,102.0,7696,85,2023-12,HIGH,157,400,1769
+Fire Station 45 / EMS 34,Austin Fire Department,Public Safety,6,9421 Spectrum Dr,30.482163,-97.765628,city,9421 SPECTRUM DR,ok,7.6,939,157,2023-12,HIGH,0,400,1709
+Fire Station #16,Austin Fire Department,Public Safety,7,7000 Reese Ln,30.340153,-97.722911,city,7000 REESE LN,ok,61.6,4154,7,2023-12,HIGH,55,400,1696
+Fire Station #28,Austin Fire Department,Public Safety,7,2410 W Parmer Ln,30.419535,-97.701298,city,2410 W PARMER LN,ok,98.0,6881,10,2023-12,HIGH,0,400,1728
+Fire Station #12,Austin Fire Department,Public Safety,7,2109 Hancock Dr,30.322346,-97.740237,city,2109 HANCOCK DR,ok,32.8,2906,13,2023-12,HIGH,0,400,1692
+Fire Station #27,Austin Fire Department,Public Safety,8,5401 McCarty Ln,30.227807,-97.853634,city,5401 MC CARTY LN,ok,84.0,6818,16,2023-12,HIGH,0,400,1727
+Fire Station #29,Austin Fire Department,Public Safety,8,3704 Davis Ln,,,none,,not_located,,,,,,,,
+Fire Station #32,Austin Fire Department,Public Safety,8,2804 Montebello Rd,30.266905,-97.790469,city,2804 MONTEBELLO RD,ok,70.8,5571,49,2023-12,HIGH,0,400,1688
+Fire Station #37,Austin Fire Department,Public Safety,8,8660 W Hwy. 71,30.250646,-97.894568,city,8660 W SH 71,ok,83.6,6836,26,2023-12,HIGH,55,400,1712
+Fire Station #43,Austin Fire Department,Public Safety,8,11401 Escarpment Blvd,30.182919,-97.897578,city,11401 ESCARPMENT BLVD,ok,142.0,11814,13,2023-12,HIGH,26,400,1669
+Fire Investigations,Austin Fire Department,Public Safety,9,3002 Guadalupe St,30.297048,-97.741979,city,3002 GUADALUPE ST,ok,59.6,4788,26,2023-12,HIGH,0,400,1744
+Fire Station #1 / EMS #6,Austin Fire Department,Public Safety,9,401 E 5th St,30.265959,-97.739598,city,401 E 5TH ST,ok,78.8,7361,82,2023-12,HIGH,0,400,1663
+Fire Station #14,Austin Fire Department,Public Safety,9,4305 Airport Blvd,30.299042,-97.709535,city,4305 AIRPORT BLVD,ok,134.4,10061,56,2023-12,HIGH,105,400,1689
+Fire Station #2,Austin Fire Department,Public Safety,9,506 W Martin Luther King Jr Blvd,30.282561,-97.743852,city,506 W MARTIN LUTHER KING JR BLVD,ok,60.0,4918,10,2023-12,HIGH,0,400,1609
+Fire Station #3,Austin Fire Department,Public Safety,9,201 W 30th St,30.294704,-97.738648,city,201 W 30TH ST,ok,80.0,5967,36,2023-12,HIGH,119,400,1681
+Fire Station #4,Austin Fire Department,Public Safety,9,1000 Blanco St,30.276778,-97.754851,city,1000 BLANCO ST,ok,35.2,3159,62,2023-12,HIGH,55,400,1667
+Fire Station #6,Austin Fire Department,Public Safety,9,1705 S Congress Ave,30.246630,-97.750403,city,1705 S CONGRESS AVE,ok,81.2,7073,33,2023-12,HIGH,0,400,1695
+Fire Station #9,Austin Fire Department,Public Safety,9,4301 Speedway,30.306507,-97.729498,city,4301 SPEEDWAY,ok,24.0,1915,23,2023-12,HIGH,0,400,1620
+Fire Vehicle Air/Maintenance Shop,Austin Fire Department,Public Safety,9,2011 E 51st St,30.300913,-97.692839,city,2011 E 51ST ST,ok,261.6,17115,16,2023-12,HIGH,457,400,1721
+Fire Station #10,Austin Fire Department,Public Safety,10,3009 Windsor Rd,30.295528,-97.767180,city,3009 WINDSOR RD,ok,14.4,1696,7,2023-12,HIGH,0,400,1463
+Fire Station #31,Austin Fire Department,Public Safety,10,5507 Fm 2222 Rd,30.357652,-97.786746,city,5507 FM 2222 RD,ok,95.2,7675,16,2023-12,HIGH,35,400,1772
+Fire Station #21,Austin Fire Department,Public Safety,10,4201 Spicewood Springs Rd,30.370703,-97.755933,city,4201 SPICEWOOD SPRINGS RD,ok,51.6,4488,33,2023-12,HIGH,34,400,1709
+Fire Station #33,Austin Fire Department,Public Safety,10,9409 Bluegrass Dr,30.399192,-97.767170,city,9409 BLUEGRASS DR,ok,113.2,8770,3,2023-12,HIGH,0,400,1805
+Fire Station #19/EMS #8,Austin Fire Department,Public Safety,10,5211 Balcones Dr,30.334560,-97.758867,city,5211 BALCONES DR,ok,110.4,8200,20,2023-12,HIGH,119,400,1676
+Fire Station #39 - EMS Station #16 - DC 06,Austin Fire Department,Public Safety,10,7701 River Place Blvd,30.404337,-97.836827,city,7701 RIVER PLACE BLVD,ok,118.0,9562,3,2023-12,HIGH,126,400,1733
+Fire Station #54 - EMS Station #43,Austin Fire Department,Public Safety,10,9804 N FM 620,30.437620,-97.839029,city,9804 N FM 620 RD,ok,22.0,1540,46,2023-12,HIGH,0,400,1700
+Fire Station #47 (owned by ESD #4),Austin Fire Department,Public Safety,10,4200 City Park Rd,30.355570,-97.832723,city,4200 CITY PARK RD,ok,44.0,2731,52,2023-12,HIGH,0,400,1706
+Fleet Services Facility,Austin Fleet Mobility Services,Austin Fleet Mobility Services,3,6400 Bolm Rd,30.254913,-97.682615,city,6400 1/2 BOLM RD,ok,4.0,423,164,2023-12,HIGH,0,400,1606
+Fleet Service Center #5,Austin Fleet Mobility Services,Austin Fleet Mobility Services,9,714 E 8th St,30.268054,-97.734427,city,714 E 8TH ST,ok,93.6,10330,89,2023-12,HIGH,125,400,1694
+Fleet Services HQ,Austin Fleet Mobility Services,Austin Fleet Mobility Services,1,1190 Hargrave St,30.275160,-97.708429,city,1190 HARGRAVE ST,ok,91.6,5980,3,2023-12,HIGH,152,400,1692
+Former Salvation Army Building,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,9,501 E 8th St,30.268361,-97.737437,city,501 E 8TH ST,ok,348.8,23133,66,2023-12,HIGH,700,400,1690
+Austin Southbridge Shelter,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,3,2711 S I-35,30.228715,-97.743034,city,2711 S IH 35 SVRD NB,ok,184.8,13163,3,2023-12,HIGH,148,400,1738
+Austin Northbridge Shelter,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,4,7400 N I-35,30.335747,-97.703028,city,7400 N IH 35 SVRD SB,ok,16.0,1274,197,2023-12,HIGH,0,400,1692
+Pecan Gardens (Former Candlewood Suites),Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,6,10811 Pecan Park Blvd,30.463519,-97.803014,city,10811 PECAN PARK BLVD,ok,18.8,1828,167,2023-12,HIGH,0,400,1700
+Bungalows at Century Park (Former TX Bungalows),Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,7,13311 Burnet Rd,30.433533,-97.698688,city,13311 BURNET RD,ok,136.4,11310,52,2023-12,HIGH,102,400,1791
+Austin Shelter for Women & Children,Austin Homeless Strategies & Operations,Austin Homeless Strategies & Operations,1,4613 Tannehill Ln,30.283921,-97.670487,city,4613 TANNEHILL LN,ok,13.6,1017,69,2023-12,HIGH,0,400,1707
+Conley-Guerrero Senior Activity Center,Austin Parks & Recreation,Austin Parks & Recreation,1,810 1/2 Nile St,30.265825,-97.711210,city,810 1/2 NILE ST,ok,285.2,21305,56,2023-12,HIGH,107,400,1763
+Asian-American Resource Center,Austin Parks & Recreation,Austin Parks & Recreation,1,8401 Cameron Rd,30.340092,-97.681035,city,8401 CAMERON RD,ok,185.2,16837,85,2023-12,HIGH,29,400,1763
+North Austin Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,4,1000 W Rundberg Ln,30.364756,-97.699861,city,1000 W RUNDBERG LN,ok,328.0,26573,108,2023-12,HIGH,512,400,1690
+Gus Garza Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,4,1201 E Rundberg Ln,30.353827,-97.681659,city,1201 E RUNDBERG LN,ok,36.4,2941,226,2023-12,HIGH,0,400,1718
+South Austin Senior Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,5,3911 Manchaca Rd,30.233409,-97.784579,city,3911 MENCHACA RD,ok,182.4,14015,56,2023-12,HIGH,122,400,1713
+Umlauf Sculpture Garden and Museum,Austin Parks & Recreation,Austin Parks & Recreation,5,605 Azie Morton,30.263579,-97.766151,city,605 AZIE MORTON RD,ok,78.0,6777,108,2023-12,HIGH,7,400,1644
+Pickfair Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,6,10904 Pickfair Dr,30.438783,-97.811060,city,10904 PICKFAIR DR,ok,28.8,2438,131,2023-12,HIGH,0,400,1748
+Austin Nature & Science Center,Austin Parks & Recreation,Austin Parks & Recreation,8,301 Nature Center Dr,30.272089,-97.774973,city,301 NATURE CENTER DR,ok,80.4,6254,10,2023-12,HIGH,0,400,1695
+McBeth Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,8,2401 Columbus Dr,30.266813,-97.778221,city,2401 COLUMBUS DR,ok,28.8,2063,75,2023-12,HIGH,5,400,1599
+Zilker Botanical Garden Center,Austin Parks & Recreation,Austin Parks & Recreation,8,2200 Barton Springs Rd,30.266145,-97.768734,census,"2200 BARTON SPRINGS RD, AUSTIN, TX, 78746",ok,10.4,992,476,2023-12,HIGH,0,400,1739
+Fire Drill Tower,Austin Parks & Recreation,Austin Parks & Recreation,9,201 W Cesar Chavez St,30.263675,-97.746050,city,201 W CESAR CHAVEZ ST,ok,0.8,161,39,2023-12,HIGH,0,400,1653
+Haskell House,Austin Parks & Recreation,Austin Parks & Recreation,9,1703 Waterston Ave,30.281902,-97.761630,city,1703 WATERSTON AVE,ok,7.6,1085,36,2023-12,HIGH,0,400,1652
+PARD Annex Building,Austin Parks & Recreation,Austin Parks & Recreation,9,919 W 28th 1/2 St,,,none,,not_located,,,,,,,,
+Hancock Recreation Center & Golf Course,Austin Parks & Recreation,Austin Parks & Recreation,9,811 E 41st St,30.300188,-97.723585,city,811 E 41ST ST,ok,0.0,67,62,2023-12,HIGH,0,400,2000
+Lamar Senior Activity Center,Austin Parks & Recreation,Austin Parks & Recreation,9,2874 Shoal Crest Ave,30.297711,-97.747975,city,2874 SHOAL CREST AVE,ok,19.6,2366,105,2023-12,HIGH,0,400,1756
+Mexican American Cultural Arts Center,Austin Parks & Recreation,Austin Parks & Recreation,9,600 River St,30.258205,-97.740017,city,600 RIVER ST,ok,256.8,28744,13,2023-12,HIGH,47,400,1613
+Austin Recreation Center,Austin Parks & Recreation,Austin Parks & Recreation,9,1301 Shoal Creek Blvd,30.278048,-97.749229,city,1301 SHOAL CREEK BLVD,ok,248.4,17081,102,2023-12,HIGH,272,400,1732
+Elisabet Nay Museum,Austin Parks & Recreation,Austin Parks & Recreation,9,304 E 44th St,30.306658,-97.726261,city,304 E 44TH ST,ok,11.6,1904,7,2023-12,HIGH,0,400,1689
+Dougherty Arts Center,Austin Parks & Recreation,Austin Parks & Recreation,9,1110 Barton Springs Rd,30.260780,-97.756066,city,1110 BARTON SPRINGS RD,ok,250.0,18109,39,2023-12,HIGH,188,400,1692
+Big Stacy Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,700 E Live Oak St,30.239760,-97.747250,city,700 E LIVE OAK ST,ok,9.6,754,105,2023-12,HIGH,0,400,1550
+Deep Eddy Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,401 Deep Eddy Ave,30.277515,-97.772817,city,401 DEEP EDDY AVE,ok,8.8,1193,59,2023-12,HIGH,0,400,1646
+Springwoods Pool,Austin Parks & Recreation,Austin Parks & Recreation,6,13320 Lyndhurst St,30.468174,-97.783451,city,13320 LYNDHURST ST,ok,14.4,981,69,2023-12,HIGH,0,400,1711
+Balcones Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,12017 Amherst Dr,30.412972,-97.719998,city,12017 AMHERST DR,ok,16.8,1477,105,2023-12,HIGH,0,400,1764
+Brentwood Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,6710 Arroyo Seco,30.340651,-97.730564,city,6710 ARROYO SECO,ok,6.4,655,203,2023-12,HIGH,0,400,1776
+Canyon Vista Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,8455 Spicewood Springs,30.428056,-97.785046,city,8455 SPICEWOOD SPRINGS RD,ok,1.6,185,180,2023-12,HIGH,0,400,1692
+Civitan Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,513 Vargas Rd,30.236781,-97.691113,city,513 VARGAS RD,ok,34.4,3664,128,2023-12,HIGH,0,400,1749
+Dick Nichols Pool,Austin Parks & Recreation,Austin Parks & Recreation,8,8011 Beckett Rd,30.214056,-97.862410,city,8011 BECKETT RD,ok,9.2,621,20,2023-12,HIGH,0,400,1615
+Dittmar Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,1009 W Dittmar Dr,30.184425,-97.801786,city,1009 W DITTMAR RD,ok,3.2,310,89,2023-12,HIGH,0,400,1697
+Dottie Jordan Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,2803 Loyola Ln,30.314192,-97.673559,city,2803 LOYOLA LN,ok,42.0,3334,7,2023-12,HIGH,0,400,1737
+Dove Springs Pool,Austin Parks & Recreation,Austin Parks & Recreation,2,5801 Ainez Dr,30.186840,-97.738225,city,5801 AINEZ DR,ok,18.4,1174,33,2023-12,HIGH,0,400,1648
+Garrison Pool,Austin Parks & Recreation,Austin Parks & Recreation,5,6001 Menchaca Rd,30.212701,-97.801524,city,6001 MENCHACA RD,ok,3.6,309,233,2023-12,HIGH,0,400,1286
+Gillis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2410 Durwood Ave,30.240839,-97.758434,city,2410 DURWOOD ST,ok,42.4,3167,148,2023-12,HIGH,0,400,1670
+Givens Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,3811 E 12th St,30.276775,-97.690341,city,3811 E 12TH ST,ok,266.4,20887,10,2023-12,HIGH,151,400,1748
+Govalle Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,5200 Bolm Rd,30.259599,-97.691202,city,5200 BOLM RD,ok,17.6,1412,144,2023-12,HIGH,0,400,1618
+Kennemer Pool,Austin Parks & Recreation,Austin Parks & Recreation,4,1031 Peyton Gin Rd,30.360297,-97.706034,city,1031 PAYTON GIN RD,ok,7.2,809,59,2023-12,HIGH,0,400,1679
+Mabel Davis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,3427 Parker Ln,30.219941,-97.741897,city,3427 PARKER LN,ok,16.8,1413,10,2023-12,HIGH,0,400,1725
+Martin Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,1626 Nash Hernandez Sr Dr,30.251156,-97.731120,city,1626 NASH HERNANDEZ SR RD,ok,84.8,7040,354,2023-12,HIGH,0,400,1705
+Metz Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2309 Canterbury St,30.252868,-97.719159,city,2309 CANTERBURY ST,ok,16.4,1306,154,2023-12,HIGH,0,400,1434
+Montopolis Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,1200 Montopolis Dr,30.232139,-97.699349,city,1200 MONTOPOLIS DR,ok,214.4,17151,112,2023-12,HIGH,323,400,1681
+Murchison Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,7022 Hart Ln,30.354639,-97.757316,city,7022 HART LN,ok,4.4,336,3,2023-12,HIGH,0,400,1744
+Northwest Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,7000 Ardath St,30.348968,-97.740148,city,7000 ARDATH ST,ok,2.4,224,148,2023-12,HIGH,0,400,1466
+Parque Zaragoza Pool,Austin Parks & Recreation,Austin Parks & Recreation,3,2611 Webberville Rd,30.262894,-97.711738,city,2611 WEBBERVILLE RD,ok,21.6,1727,20,2023-12,HIGH,0,400,1670
+Patterson Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,4200 Brookview Dr,30.296671,-97.710241,city,4200 BROOKVIEW RD,ok,2.4,259,16,2023-12,HIGH,0,400,1738
+Ramsey Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,4201 Burnet Rd,30.311869,-97.743794,census,"4201 BURNET RD, AUSTIN, TX, 78756",ok,9.2,784,102,2023-12,HIGH,0,400,1667
+Reed Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,2614 Pecos St,30.304933,-97.770411,city,2614 PECOS ST,ok,59.2,6144,59,2023-12,HIGH,0,400,1756
+Rosewood Pool,Austin Parks & Recreation,Austin Parks & Recreation,1,2300 Rosewood Ave,30.270687,-97.714205,city,2300 ROSEWOOD AVE,ok,3.2,332,207,2023-12,HIGH,0,400,1656
+Shipe Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,4400 Ave G,30.307104,-97.727490,city,4400 AVENUE G,ok,1.2,236,10,2023-12,HIGH,0,400,1533
+Stacy Wading Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,1401 Sunset Lane,30.247760,-97.744075,city,1401 SUNSET LN,ok,1.6,183,72,2023-12,HIGH,0,400,1339
+Walnut Creek Pool,Austin Parks & Recreation,Austin Parks & Recreation,7,12138 N Lamar Blvd,30.398501,-97.679843,city,12138 N LAMAR BLVD,ok,109.2,9948,259,2023-12,HIGH,0,400,1797
+West Austin Pool,Austin Parks & Recreation,Austin Parks & Recreation,9,1317 W 10th St,30.277325,-97.757112,city,1317 W 10TH ST,ok,12.0,1545,112,2023-12,HIGH,0,400,1726
+Westenfield Pool,Austin Parks & Recreation,Austin Parks & Recreation,10,2000 Enfield Rd,30.286371,-97.764633,census,"2000 ENFIELD RD, AUSTIN, TX, 78703",ok,15.6,1375,180,2023-12,HIGH,0,400,1691
+APD Evidence Warehouse,Austin Police Department,Public Safety,1,4708 E Martin Luther King Jr Blvd,30.286639,-97.680171,city,4708 E MARTIN LUTHER KING JR BLVD,ok,933.6,54969,98,2023-12,HIGH,2004,400,1692
+South Police Substation,Austin Police Department,Public Safety,2,404 Ralph Ablanedo Dr,30.174444,-97.792349,city,404 RALPH ABLANEDO DR,ok,14.4,1332,174,2023-12,HIGH,0,400,1758
+East Police Substation / Forensic Center,Austin Police Department,Public Safety,3,812 Springdale Rd,30.258938,-97.699982,city,812 SPRINGDALE RD,ok,13.2,1296,138,2023-12,HIGH,0,400,1620
+North Police Sub-Station,Austin Police Department,Public Safety,7,12425 Lamplight Village Ave,30.414352,-97.696191,city,12425 LAMPLIGHT VILLAGE AVE,ok,146.4,10011,13,2023-12,HIGH,90,400,1748
+APD Headquarters,Austin Police Department,Public Safety,9,715 E 8th St,30.267559,-97.734676,city,715 E 8TH ST,ok,422.0,33369,108,2023-12,HIGH,523,400,1680
+Blackland Neighborhood Center,Austin Public Health,Austin Public Health,1,2005 & 2009 Salina St,30.280978,-97.722221,city,2005 SALINA ST,ok,54.8,4251,13,2023-12,HIGH,0,400,1760
+Rosewood-Zaragosa WIC,Austin Public Health,Austin Public Health,1,2800 Webberville Rd,30.265624,-97.710035,city,2800 WEBBERVILLE RD,ok,162.4,14300,23,2023-12,HIGH,229,400,1695
+DeWitty Job Training Center,Austin Public Health,Austin Public Health,1,2209 Rosewood Ave,30.269921,-97.715864,city,2209 ROSEWOOD AVE,ok,103.6,7763,3,2023-12,HIGH,39,400,1770
+Austin Animal Center,Austin Public Health,Austin Public Health,3,7201 Levander Loop,30.251400,-97.690436,city,7201 LEVANDER LOOP,ok,51.6,4686,69,2023-12,HIGH,0,400,1662
+East Austin Neighborhood Center,Austin Public Health,Austin Public Health,3,211 Comal St,30.259565,-97.727793,city,211 COMAL ST,ok,302.8,22138,79,2023-12,HIGH,419,400,1715
+Saul Gonzales Health Center,Austin Public Health,Austin Public Health,3,1823 E 7th St,30.262433,-97.722369,city,1823 E 7TH ST,ok,43.2,4236,33,2023-12,HIGH,0,400,1697
+Austin Public Health Equity Unit,Austin Public Health,Austin Public Health,4,7403 Bennett Ave,30.333555,-97.698581,city,7403 BENNETT AVE,ok,75.2,5536,39,2023-12,HIGH,0,400,1755
+Clarksville Community Health Center,Austin Public Health,Austin Public Health,9,1000 Toyath St,30.281079,-97.763652,city,1000 TOYATH ST,ok,23.6,2076,10,2023-12,HIGH,0,400,1720
+Town Lake Animal Center,Austin Public Health,Austin Public Health,9,1156 W Cesar Chavez,30.269701,-97.759216,city,1156 W CESAR CHAVEZ ST,ok,256.8,22659,46,2023-12,HIGH,42,400,1678
+ARCH - Austin Resource Center for the Homeless,Austin Public Health,Austin Public Health,9,500 E 7th St,30.267982,-97.737619,city,500 E 7TH ST,ok,198.4,15975,46,2023-12,HIGH,215,400,1749
+SAFE Shelter (Former Super 8),Austin Public Health,Austin Public Health,1,5606 E 51st St,30.292973,-97.664540,city,5606 E 51ST ST,ok,143.6,15325,39,2023-12,HIGH,62,400,1727
+University Hills Branch Library,Austin Public Library,Austin Public Library,1,4721 Loyola Ln,30.308855,-97.666543,city,4721 LOYOLA LN,ok,140.8,11037,62,2023-12,HIGH,83,400,1775
+Carver Branch Library/Carver Museum,Austin Public Library,Austin Public Library,1,1161 Angelina St,30.269556,-97.724187,city,1161 ANGELINA ST,ok,198.0,14956,46,2023-12,HIGH,273,400,1695
+Dove Spring Branch Library,Austin Public Library,Austin Public Library,2,5803 Nuckols Crossing Rd,30.187835,-97.742095,city,5803 NUCKOLS CROSSING RD,ok,147.2,10871,92,2023-12,HIGH,67,400,1771
+Pleasant Hill Branch Library,Austin Public Library,Austin Public Library,2,211 E William Cannon Blvd,30.192258,-97.777148,city,211 E WILLIAM CANNON DR,ok,91.2,8551,10,2023-12,HIGH,40,400,1695
+Kirk Branch Library,Austin Public Library,Austin Public Library,3,3101 Oak Spring Dr,30.272740,-97.699885,city,3101 OAK SPRINGS DR,ok,190.8,11685,98,2023-12,HIGH,362,400,1686
+Terrazas Branch Library,Austin Public Library,Austin Public Library,3,1025 E Cesar Chavez St,30.259975,-97.733588,city,1025 E CESAR CHAVEZ ST,ok,147.6,10640,46,2023-12,HIGH,151,400,1695
+Cepeda Branch Library,Austin Public Library,Austin Public Library,3,651 N. Pleasant Valley Rd,30.259086,-97.708905,city,651 N PLEASANT VALLEY RD,ok,107.6,8307,16,2023-12,HIGH,102,400,1707
+Ruiz Branch Library,Austin Public Library,Austin Public Library,3,1600 Grove Blvd,30.230279,-97.706860,city,1600 GROVE BLVD,ok,2.8,316,105,2023-12,HIGH,0,400,1673
+Little Walnut Creek Branch,Austin Public Library,Austin Public Library,4,835 W Rundberg Ln,30.363132,-97.698554,city,835 W RUNDBERG LN,ok,181.2,11827,52,2023-12,HIGH,303,400,1675
+Manchaca Branch Library,Austin Public Library,Austin Public Library,5,5500 Manchaca Rd,30.216605,-97.797311,city,5500 MENCHACA RD,ok,196.0,13326,7,2023-12,HIGH,366,400,1686
+Spicewood Springs Branch Library,Austin Public Library,Austin Public Library,6,8637 Spicewood Springs Rd,30.433571,-97.772902,city,8637 SPICEWOOD SPRINGS RD,ok,206.4,14984,79,2023-12,HIGH,102,400,1749
+Yarborough Branch Library,Austin Public Library,Austin Public Library,7,2202 Hancock Dr,30.323508,-97.741475,census,"2202 HANCOCK DR, AUSTIN, TX, 78756",ok,22.4,1692,118,2023-12,HIGH,0,400,1673
+Milwood Branch Library,Austin Public Library,Austin Public Library,7,12500 Amherst Dr,30.422320,-97.715863,city,12500 AMHERST DR,ok,141.6,10014,105,2023-12,HIGH,0,400,1774
+Windsor Park Branch Library,Austin Public Library,Austin Public Library,4,5833 Westminster Dr,30.311278,-97.690214,city,5833 WESTMINSTER DR,ok,102.8,8475,141,2023-12,HIGH,58,400,1784
+North Village Branch Library,Austin Public Library,Austin Public Library,7,2505 Steck Ave,30.362344,-97.730765,city,2505 STECK AVE,ok,202.4,14337,102,2023-12,HIGH,170,400,1747
+Will Hampton Branch at Oak Hill Library,Austin Public Library,Austin Public Library,8,5125 Convict Hill Rd,30.217598,-97.854976,city,5125 CONVICT HILL RD,ok,115.6,9145,16,2023-12,HIGH,44,400,1786
+Austin Central Library,Austin Public Library,Austin Public Library,9,710 W Cesar Chavez St,30.266130,-97.751785,city,710 W CESAR CHAVEZ ST,ok,607.6,50140,56,2023-12,HIGH,343,400,1696
+Faulk Central Library / Austin History Center,Austin Public Library,Austin Public Library,9,800 Guadalupe St,30.271250,-97.745782,city,800 GUADALUPE ST,ok,353.2,25116,82,2023-12,HIGH,676,400,1688
+Twin Oaks Branch Public Library,Austin Public Library,Austin Public Library,9,1800 S 5th St,30.248981,-97.761920,city,1800 S 5TH ST,ok,1.2,86,121,2023-12,HIGH,0,400,1622
+Howson Branch Library,Austin Public Library,Austin Public Library,10,2500 Exposition Blvd,30.298247,-97.767541,city,2500 EXPOSITION BLVD,ok,116.0,7023,26,2023-12,HIGH,223,400,1673
+Old Quarry Branch Library,Austin Public Library,Austin Public Library,10,7051 Village Center Dr,30.352986,-97.755134,city,7051 VILLAGE CENTER DR,ok,108.4,8624,16,2023-12,HIGH,163,400,1695
+Solid Waste Facility,Austin Resource Recovery,Austin Resource Recovery,2,10108 Fm 812 Rd,30.156634,-97.673011,city,10108 FM 812 RD,ok,1.2,132,112,2022-04,HIGH,0,400,1671
+ARR South Service Station,Austin Resource Recovery,Austin Resource Recovery,2,3810 Todd Ln,30.213347,-97.737064,city,3810 TODD LN,ok,226.8,14556,43,2023-12,HIGH,411,400,1717
+Webberville Road Service Center,Austin Water,Austin Water,1,2600 Webberville Rd,30.264279,-97.712409,city,2600 WEBBERVILLE RD,ok,295.2,21610,46,2023-12,HIGH,474,400,1728
+Webberville / Walnut Creek WWTP & Laboratory,Austin Water,Austin Water,1,7113 FM 969,30.282240,-97.653591,city,7113 FM 969 RD,ok,6.4,657,433,2023-12,HIGH,0,400,1676
+South Austin Regional WWTP,Austin Water,Austin Water,2,13009 Fallwell Ln,,,none,,not_located,,,,,,,,
+Armadillo Lift Station,Austin Water,Austin Water,2,910 Armadillo Rd,30.199623,-97.790853,city,910 ARMADILLO RD,ok,32.8,2888,240,2023-12,HIGH,0,400,1733
+Pearce Lift Station,Austin Water,Austin Water,2,13321 1/2 Pearce Ln,30.166508,-97.617766,city,13321 1/2 PEARCE LN,ok,0.8,97,39,2023-12,HIGH,0,400,1676
+Glen Bell Service Center,Austin Water,Austin Water,2,3907 S Industrial Dr,30.214026,-97.740589,city,3907 SOUTH INDUSTRIAL DR,ok,27.6,2435,23,2023-12,HIGH,0,400,1697
+Slaughter Lift Station,Austin Water,Austin Water,5,1116 W Slaughter Ln,30.174250,-97.812660,city,1116 W SLAUGHTER LN,ok,54.0,3950,56,2023-12,HIGH,0,400,1707
+Balcones Village Annexation,Austin Water,Austin Water,6,9000 Spring Lake Dr,30.436864,-97.793945,city,9000 SPRING LAKE DR,ok,2.0,272,26,2023-12,HIGH,0,400,1636
+Anderson Mill Lift Station,Austin Water,Austin Water,6,10515 1/2 Mellow Meadows Dr,30.459019,-97.800286,city,10515 1/2 MELLOW MEADOWS,ok,22.4,1674,89,2023-12,HIGH,0,400,1689
+Jollyville Lift Station,Austin Water,Austin Water,6,7329 McNeil Dr,30.434425,-97.767826,city,7329 MC NEIL DR,ok,3.6,398,59,2023-12,HIGH,0,400,1619
+Balcones Lift Station,Austin Water,Austin Water,6,11207 Spicewood Pkwy,30.437877,-97.798170,city,11207 SPICEWOOD PKWY,ok,26.0,2136,121,2023-12,HIGH,0,400,1755
+Dessau Water Treatment Plant,Austin Water,Austin Water,7,1601 Fish Ln,30.405507,-97.640001,city,1601 1/2 FISH LN,ok,4.0,438,256,2023-12,HIGH,0,400,1741
+Austin Water North Service Center,Austin Water,Austin Water,7,907 W. Koenig Lane,30.327201,-97.727338,census,"907 W KOENIG LN, AUSTIN, TX, 78756",ok,32.4,2053,89,2023-12,HIGH,49,400,1703
+Howard Lane Pump Station,Austin Water,Austin Water,7,13812 Avenue I,30.433306,-97.684874,city,13812 AVENUE I,ok,184.0,12870,3,2023-12,HIGH,296,400,1759
+Loop 360 Reservoir and Pump Station,Austin Water,Austin Water,8,1702 Barclay Dr,30.275959,-97.825821,city,1702 BARCLAY DR,ok,36.0,2331,105,2022-04,HIGH,0,400,1738
+Slaughter Lane Reservoir,Austin Water,Austin Water,8,7435 W Slaughter Ln,30.216728,-97.894259,city,7435 W SLAUGHTER LN,ok,124.8,9565,82,2023-12,HIGH,66,400,1736
+Thomas Springs Water Tower,Austin Water,Austin Water,8,8005 Thomas Springs Rd,30.246528,-97.925559,city,8005 THOMAS SPRINGS RD,ok,9.6,1002,190,2023-12,HIGH,0,400,1709
+Ulrich Water Treatment Plant,Austin Water,Austin Water,8,1000 Forest View Dr,30.289973,-97.796093,city,1000 FOREST VIEW DR,ok,6.4,600,112,2023-12,HIGH,0,400,1734
+Leuthan Lane Lift Station,Austin Water,Austin Water,8,5827 Terravista Dr,30.246380,-97.873026,city,5827 1/2 TERRAVISTA DR,ok,52.0,4472,180,2023-12,HIGH,0,400,1725
+Waller Creek Center,Austin Water,Austin Water,9,625 E 10th St,30.269487,-97.734664,city,625 E 10TH ST,ok,138.0,13799,49,2023-12,HIGH,59,400,1677
+Albert Davis Water Treatment Plant,Austin Water,Austin Water,10,3352 Mount Bonnell Rd,30.315351,-97.774167,city,3352 MOUNT BONNELL RD,ok,56.4,4337,157,2023-12,HIGH,0,400,1769
+Spicewood Lift Station,Austin Water,Austin Water,10,8100 Spicewood Ln,30.371336,-97.754720,city,8100 SPICEWOOD LN,ok,22.0,2262,30,2023-12,HIGH,0,400,1755
+712 E. Huntland Building,Austin Water,Austin Water,4,712 E. Huntland Dr,30.330721,-97.706347,city,712 E HUNTLAND DR,ok,361.6,27169,7,2023-12,HIGH,485,400,1693
+Brittlyns Lift Station,Austin Water,Austin Water,10,5711 1/2 Brittlyns Ct,30.383376,-97.851242,city,5711 1/2 BRITTLYNS CT,ok,16.0,1564,144,2023-12,HIGH,0,400,1664
+Silicon Labs Building I (Ground Lease),EDD/AFS,Austin Economic Development,9,200 W Cesar Chavez St,30.264231,-97.746371,city,200 W CESAR CHAVEZ ST,ok,500.8,40828,26,2023-12,HIGH,756,400,1626
+Silicon Labs Building II (Ground Lease),EDD/AFS,Austin Economic Development,9,400 W Cesar Chavez St,30.264564,-97.748130,city,400 W CESAR CHAVEZ ST,ok,510.0,37118,151,2023-12,HIGH,964,400,1680
+African American Cultural Facility,EDD/APL,Austin Economic Development,1,912 E 11th St,30.269972,-97.730884,city,912 E 11TH ST,ok,9.6,1074,3,2023-12,HIGH,0,400,1694
+Former Health South Building,EDD/Housing,Austin Economic Development,9,1215 Red River St,30.273108,-97.734707,city,1215 RED RIVER ST,ok,62.8,6844,171,2023-12,HIGH,98,400,1694
+EMS Station #14,EMS,Public Safety,4,7200 Berkman Dr,30.325070,-97.689400,city,7200 BERKMAN DR,ok,89.2,6666,85,2023-12,HIGH,0,400,1749
+EMS Station #5,EMS,Public Safety,7,5710 N Lamar Blvd,30.326731,-97.726422,city,5710 N LAMAR BLVD,ok,30.8,2889,92,2023-12,HIGH,39,400,1682
+EMS Station #33,EMS,Public Safety,9,4514 James Wheat St,30.299750,-97.709217,city,4514 JAMES WHEAT ST,ok,78.4,5536,33,2023-12,HIGH,0,400,1744
+EMS Station #17,EMS,Public Safety,10,2307 Foster Ave,30.277347,-97.772530,city,2307 FOSTER AVE,ok,58.0,4591,20,2023-12,HIGH,0,400,1705

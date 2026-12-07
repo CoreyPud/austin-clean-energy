@@ -1,4 +1,5 @@
 import Papa from "papaparse";
+import { computeRecommendation, isSsoEligible } from "@/lib/property-solar";
 
 /** Facility groups, in the order of the legend on the City's 2026 facilities map. */
 export const GROUPS = [
@@ -26,8 +27,15 @@ export interface Facility {
   locationMethod: LocationMethod;
   matchedAddress: string;
   solarStatus: SolarStatus;
+  /** Buildable panels under the full layout's rules; every size below is derived from this. */
+  panels: number | null;
+  /** The most the roof fits (kW DC) and its yearly output — the layout page's "Solar potential". */
   solarKw: number | null;
   solarKwh: number | null;
+  /** The size the full layout opens at, and why. */
+  startKw: number | null;
+  startKwh: number | null;
+  startBasis: "standard-offer" | "bill" | null;
   googleMaxKw: number | null;
   roofSqft: number | null;
   buildingDistanceFt: number | null;
@@ -41,9 +49,30 @@ const num = (v: unknown): number | null => {
   return Number.isFinite(x) ? x : null;
 };
 
+/** City facilities open in the full layout as this property type, so both pages apply the same rules. */
+export const LAYOUT_PROPERTY_TYPE = "commercial";
+
+/** Roof maximum and the full layout's opening size, from the same model the layout page runs. */
+export function layoutSizes(panels: number, panelWatts: number, sunshineHours: number | null) {
+  if (!(panels > 0)) return { maxKw: 0, maxKwh: 0, startKw: 0, startKwh: 0, startBasis: null };
+  const site = { maxPanels: panels, panelCapacityWatts: panelWatts, sunshineHours, propertyType: LAYOUT_PROPERTY_TYPE };
+  const maxKw = (panels * panelWatts) / 1000;
+  const standardOffer = isSsoEligible({ maxKw }, "commercial", false);
+  const max = computeRecommendation(site, { systemKwOverride: maxKw })!;
+  const start = computeRecommendation(site, { billingMode: standardOffer ? "sso" : "vos" })!;
+  return {
+    maxKw: max.recommendedKw, maxKwh: max.annualProductionKwh,
+    startKw: start.recommendedKw, startKwh: start.annualProductionKwh,
+    startBasis: (standardOffer ? "standard-offer" : "bill") as "standard-offer" | "bill",
+  };
+}
+
 export function parseFacilities(csv: string): Facility[] {
   const { data } = Papa.parse<Record<string, string>>(csv, { header: true, skipEmptyLines: true });
-  return data.map((r, i) => ({
+  return data.map((r, i) => {
+    const panels = num(r.panels);
+    const z = panels == null ? null : layoutSizes(panels, num(r.panel_watts) ?? 400, num(r.sunshine_hours));
+    return {
     id: i,
     name: r.name ?? "",
     department: r.department ?? "",
@@ -55,14 +84,19 @@ export function parseFacilities(csv: string): Facility[] {
     locationMethod: (r.location_method as LocationMethod) || "none",
     matchedAddress: r.matched_address ?? "",
     solarStatus: (r.solar_status as SolarStatus) || "not_located",
-    solarKw: num(r.solar_kw),
-    solarKwh: num(r.solar_kwh),
+    panels,
+    solarKw: z?.maxKw ?? null,
+    solarKwh: z?.maxKwh ?? null,
+    startKw: z?.startKw ?? null,
+    startKwh: z?.startKwh ?? null,
+    startBasis: z?.startBasis ?? null,
     googleMaxKw: num(r.google_max_kw),
     roofSqft: num(r.roof_sqft),
     buildingDistanceFt: num(r.building_distance_ft),
     imagery: r.imagery ?? "",
     imageryQuality: r.imagery_quality ?? "",
-  }));
+    };
+  });
 }
 
 /** True when the roof Google measured is close enough to the City's own address point to be
