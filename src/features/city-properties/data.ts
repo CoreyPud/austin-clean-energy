@@ -114,7 +114,7 @@ export function filterFacilities(list: Facility[], f: Filters): Facility[] {
     if (f.group && s.group !== f.group) return false;
     if (f.district && s.district !== f.district) return false;
     if (f.confirmedOnly && !isRoofConfirmed(s)) return false;
-    if (f.minKw > 0 && (s.solarKw ?? 0) < f.minKw) return false;
+    if (f.minKw > 0 && (s.startKw ?? 0) < f.minKw) return false;
     if (q && !`${s.name} ${s.address} ${s.department} ${s.group}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -126,8 +126,8 @@ export function facilityStats(list: Facility[]) {
     count: list.length,
     mapped: list.filter((s) => s.lat != null).length,
     confirmedCount: confirmed.length,
-    solarMw: confirmed.reduce((a, s) => a + (s.solarKw ?? 0), 0) / 1000,
-    solarGwh: confirmed.reduce((a, s) => a + (s.solarKwh ?? 0), 0) / 1e6,
+    solarMw: confirmed.reduce((a, s) => a + (s.startKw ?? 0), 0) / 1000,
+    solarGwh: confirmed.reduce((a, s) => a + (s.startKwh ?? 0), 0) / 1e6,
   };
 }
 

@@ -16,12 +16,12 @@ describe("city property solar screening", () => {
     assert.deepEqual(list.map(isRoofConfirmed), [true, false, false, false]);
   });
 
-  it("totals only confirmed roofs and never treats missing solar as zero", () => {
+  it("totals the initial layout of confirmed roofs only and never treats missing solar as zero", () => {
     const s = facilityStats(list);
     assert.equal(s.count, 4);
     assert.equal(s.mapped, 3);
     assert.equal(s.confirmedCount, 1);
-    assert.equal(s.solarMw, 0.4);
+    assert.equal(s.solarMw, 0.24); // initial layout: 60% of the 400 kW roof maximum
     assert.equal(list[3].solarKw, null);
   });
 

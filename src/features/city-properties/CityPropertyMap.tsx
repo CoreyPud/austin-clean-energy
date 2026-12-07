@@ -39,27 +39,27 @@ function MapRef({ onReady }: { onReady: (m: LeafletMap) => void }) {
 }
 
 /** The solar lines shared by the hover popup and the selected-property card, so both always agree. */
-function SolarFacts({ s, detail = false }: { s: Facility; detail?: boolean }) {
+function SolarFacts({ s }: { s: Facility }) {
   if (s.solarStatus === "not_located") return <p>Address could not be placed on the map, so no roof was measured.</p>;
   if (s.solarStatus === "no_building") return <p>Google has no roof data near this address.</p>;
   const confirmed = isRoofConfirmed(s);
-  const kw = s.solarKw ?? 0;
+  const kw = s.startKw ?? 0;
+  const sixty = s.startBasis === "standard-offer";
   return (
     <>
-      <p><span className="font-medium">Roof maximum:</span> {fmt(kw, 1)} kW DC ({fmt(s.panels ?? 0)} panels)</p>
-      {kw > 0 && (
-        <p>
-          <span className="font-medium">Full layout opens at:</span> {fmt(s.startKw ?? 0, 1)} kW DC
-          {s.startBasis === "standard-offer" ? ", 60% of the roof maximum (Standard Offer)" : ", sized to a typical commercial bill"}
-        </p>
+      {kw > 0 ? (
+        <>
+          <p>
+            <span className="font-medium">Initial solar layout:</span> {fmt(kw, 1)} kW DC
+            {sixty ? ", 60% of the roof maximum sq footage" : ", sized to a typical commercial bill"}
+          </p>
+          <p><span className="font-medium">{sixty ? "Yearly output at 60% roof maximum:" : "Yearly output at this size:"}</span> {fmt(s.startKwh ?? 0)} kWh</p>
+        </>
+      ) : (
+        <p><span className="font-medium">Initial solar layout:</span> no panels fit this roof under the layout rules</p>
       )}
-      {kw > 0 && <p><span className="font-medium">Yearly output at roof maximum:</span> {fmt(s.solarKwh ?? 0)} kWh</p>}
       <p><span className="font-medium">Roof area measured:</span> {fmt(s.roofSqft ?? 0)} sq ft</p>
-      {detail && (
-        <p className="text-muted-foreground">
-          Google's unscreened figure for this roof is {fmt(s.googleMaxKw ?? 0)} kW, before setbacks, walkways and the sun and roof-size rules, so it is not used. Imagery {s.imagery || "date not reported"}.
-        </p>
-      )}
+      {kw > 0 && <p className="text-muted-foreground">Initial estimate. More engineering is needed to confirm the actual system size.</p>}
       {!confirmed && (
         <p className="text-destructive">
           {s.locationMethod === "census"
@@ -123,8 +123,8 @@ export default function CityPropertyMap() {
 
   const filtered = useMemo(() => filterFacilities(all, f), [all, f]);
   const stats = useMemo(() => facilityStats(filtered), [filtered]);
-  const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.solarKw ?? 0) - (a.solarKw ?? 0)), [filtered]);
-  const table = useMemo(() => [...filtered].sort((a, b) => (b.solarKw ?? -1) - (a.solarKw ?? -1)), [filtered]);
+  const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.startKw ?? 0) - (a.startKw ?? 0)), [filtered]);
+  const table = useMemo(() => [...filtered].sort((a, b) => (b.startKw ?? -1) - (a.startKw ?? -1)), [filtered]);
   const groupCounts = useMemo(() => {
     const m = new Map<string, number>();
     all.forEach((s) => m.set(s.group, (m.get(s.group) ?? 0) + 1));
@@ -133,7 +133,7 @@ export default function CityPropertyMap() {
   const sel = selected == null ? null : all.find((s) => s.id === selected) ?? null;
   const isFiltered = JSON.stringify(f) !== JSON.stringify(DEFAULT_FILTERS);
 
-  const radius = (s: Facility) => Math.min(24, 5 + Math.sqrt(s.solarKw ?? 0) * 0.45);
+  const radius = (s: Facility) => Math.min(24, 5 + Math.sqrt(s.startKw ?? 0) * 0.45);
   const focus = (s: Facility) => {
     setSelected(s.id);
     if (s.lat != null && s.lon != null) map?.setView([s.lat, s.lon], 18);
@@ -157,7 +157,7 @@ export default function CityPropertyMap() {
           {[
             ["Properties shown", fmt(stats.count), `${fmt(stats.mapped)} on the map`],
             ["Roofs measured with confidence", fmt(stats.confirmedCount), `within ${MAX_BUILDING_MATCH_FT} ft of the address`],
-            ["Roof maximum, all properties", `${fmt(stats.solarMw, 1)} MW DC`, "confident roofs only"],
+            ["Initial solar layout, all properties", `${fmt(stats.solarMw, 1)} MW DC`, "confident roofs only"],
             ["Estimated yearly output", `${fmt(stats.solarGwh, 1)} GWh`, "confident roofs only"],
           ].map(([label, value, sub]) => (
             <div key={label} className="bg-card border rounded-md p-3">
@@ -212,7 +212,7 @@ export default function CityPropertyMap() {
                   <span className="inline-block h-2.5 w-2.5 rounded-full shrink-0" style={{ background: groupColor(g) }} />{g}
                 </button>
               ))}
-              <p className="text-xs text-muted-foreground pt-1">Bigger dots mean a larger roof maximum. Hollow dots are roofs that could not be matched with confidence. Zoom in on the satellite view to see the roof and trees.</p>
+              <p className="text-xs text-muted-foreground pt-1">Bigger dots mean a larger initial solar layout. Hollow dots are roofs that could not be matched with confidence. Zoom in on the satellite view to see the roof and trees.</p>
             </div>
           </aside>
 
@@ -270,7 +270,7 @@ export default function CityPropertyMap() {
                     <Button size="sm" variant="outline" onClick={() => setSelected(null)}>Close</Button>
                   </div>
                 </div>
-                <SolarFacts s={sel} detail />
+                <SolarFacts s={sel} />
               </div>
             )}
           </div>
@@ -284,8 +284,7 @@ export default function CityPropertyMap() {
                 <th className="py-2.5 px-3">Department</th>
                 <th className="py-2.5 px-3">District</th>
                 <th className="py-2.5 px-3">Address</th>
-                <th className="py-2.5 px-3 text-right">Roof maximum (kW DC)</th>
-                <th className="py-2.5 px-3 text-right">Layout opens at (kW DC)</th>
+                <th className="py-2.5 px-3 text-right">Initial solar layout (kW DC)</th>
                 <th className="py-2.5 px-3 text-right">Output (MWh/yr)</th>
                 <th className="py-2.5 px-3 text-right">Roof (sq ft)</th>
               </tr>
@@ -299,14 +298,13 @@ export default function CityPropertyMap() {
                     <td className="py-2 px-3">{s.department}</td>
                     <td className="py-2 px-3">{s.district}</td>
                     <td className="py-2 px-3">{s.address}</td>
-                    <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.solarKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
-                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.startKw ?? 0, 1) : "–"}</td>
-                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt((s.solarKwh ?? 0) / 1000) : "–"}</td>
+                    <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.startKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
+                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt((s.startKwh ?? 0) / 1000) : "–"}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.roofSqft ?? 0) : "–"}</td>
                   </tr>
                 );
               })}
-              {!table.length && !error && <tr><td colSpan={8} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
+              {!table.length && !error && <tr><td colSpan={7} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -317,11 +315,11 @@ export default function CityPropertyMap() {
           <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
             <li><span className="text-foreground">Property list:</span> names, departments, council districts and addresses come from the City of Austin's Citywide Facilities 2026 document.</li>
             <li><span className="text-foreground">Locations:</span> 212 addresses were matched to the City's official address points. Seven were placed by the U.S. Census street geocoder (street-level estimates), and three could not be located and appear only in the table.</li>
-            <li><span className="text-foreground">Roof maximum:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more.</li>
-            <li><span className="text-foreground">Layout opens at:</span> the size the full solar layout starts with. Roofs large enough for Austin Energy's Standard Offer start at 60% of the roof maximum; smaller roofs start at a size matched to a typical commercial bill. You can raise it to the roof maximum there.</li>
-            <li><span className="text-foreground">Campuses:</span> the full layout also checks up to four neighboring buildings, so sites with several buildings can show a larger roof maximum there than here.</li>
+            <li><span className="text-foreground">Initial solar layout:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more. Larger roofs start at 60% of the roof maximum sq footage; smaller roofs start at a size matched to a typical commercial bill. It is the size the full solar layout starts with, and you can adjust it there.</li>
+            <li><span className="text-foreground">Yearly output:</span> the estimated output of the initial solar layout, not of a completely filled roof.</li>
+            <li><span className="text-foreground">Campuses:</span> the full layout also checks up to four neighboring buildings, so sites with several buildings can show a larger layout there than here.</li>
             <li><span className="text-foreground">Not included yet:</span> open land, parking lots and carports. Sites like substations, pump stations and pools often have little or no roof, so a low number here does not mean the land is unsuitable.</li>
-            <li>These are screening figures, not engineered designs. They ignore roof condition, structural limits, existing solar and equipment on the roof. Use "Full solar layout" on any property for a closer look.</li>
+            <li>These are initial estimates, not engineered designs, and more engineering is needed to confirm the actual system size. They ignore roof condition, structural limits, existing solar and equipment on the roof. Use "Full solar layout" on any property for a closer look.</li>
           </ul>
         </section>
       </div>
