@@ -297,7 +297,7 @@ export default function CityPropertyMap() {
                 <th className="py-2.5 px-3">District</th>
                 <th className="py-2.5 px-3">Address</th>
                 <th className="py-2.5 px-3 text-right">Initial solar layout (kW DC)</th>
-                <th className="py-2.5 px-3 text-right">Output (MWh/yr)</th>
+                <th className="py-2.5 px-3 text-right">Solar output (kWh/year)</th>
                 <th className="py-2.5 px-3 text-right">Battery (kW / kWh)</th>
                 <th className="py-2.5 px-3 text-right">Roof (sq ft)</th>
               </tr>
@@ -312,7 +312,7 @@ export default function CityPropertyMap() {
                     <td className="py-2 px-3">{s.district}</td>
                     <td className="py-2 px-3">{s.address}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.startKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
-                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt((s.startKwh ?? 0) / 1000) : "–"}</td>
+                    <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.startKwh ?? 0) : "–"}</td>
                     <td className="py-2 px-3 text-right coa-num whitespace-nowrap">{(() => { const b = facilityBattery(s, f.ratio, f.hours); return b ? `${fmt(b.kw)} / ${fmt(b.kwh)}` : "–"; })()}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.roofSqft ?? 0) : "–"}</td>
                   </tr>
