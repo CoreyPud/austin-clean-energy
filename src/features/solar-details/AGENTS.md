@@ -1,0 +1,1 @@
+- The Google roof tab (google-roof.ts, tested) reads the shared roof lookup, browser cache and solar filters one-way and scales each roof plane to Google's shaded sun, zeroing the shading loss line — avoids double-counting shade and extra Google calls without changing proposal outputs.

@@ -39,4 +39,4 @@
 - Search boxes use the shared SearchField/ClearButton in src/components/ui/search-field.tsx (X outside the field, Escape clears) with query filtering in tested pure functions — keeps one clear affordance and testable matching across pages.
 - Saved-property playlists live in owner-scoped property_playlists and property_playlist_items (CASCADE delete on playlists keeps saved_assessments intact), with tested filtering/counts in src/lib/saved-property-table.ts; policy info popovers in MetricHelp.tsx use Popover with mouse-hover support so touch taps stay open on mobile.
 - Assessment links pin roof lookups by lat/lng; src/lib/assessment-cache.ts caches results to save Google calls.
-- Solar Details: supplied files in src/features/solar-details stay unconnected to assessment models; AI via Gateway.
+- Solar Details: supplied files stay apart from assessment financial models; AI via Gateway; see its AGENTS.md.

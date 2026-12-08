@@ -11,10 +11,11 @@ import {
 import { NrelCheck, compareWithNrel, lifetimeProduction, runPvModel } from "./pvwatts-engine";
 import { EquipmentLibrary, Resolved, applyEquipment, loadEquipment, saveEquipment } from "./pvwatts-equipment";
 import EquipmentPanel from "./EquipmentPanel";
+import GoogleRoofRun from "./GoogleRoofRun";
 import { DayProfile, LossWaterfall, MonthlyBars } from "./pvwatts-charts";
 import "./pvwatts-admin.css";
 
-type Tab = Section | "Equipment" | "Test run";
+type Tab = Section | "Equipment" | "Test run" | "Google roof";
 const fmt = (n: number, d = 0) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 
 const TAG_HELP: Record<Tag, string> = {
@@ -232,7 +233,7 @@ function TestRun({ s, resolved }: { s: PvSettings; resolved: Resolved }) {
 export default function PvWattsAdminSettings() {
   const [s, setS] = useState<PvSettings>(() => loadSettings());
   const savedJson = useRef(JSON.stringify(s));
-  const [tab, setTab] = useState<Tab>("System");
+  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get("address") ? "Google roof" : "System"));
   const [notice, setNotice] = useState("");
   const [lib, setLibState] = useState<EquipmentLibrary>(() => loadEquipment());
   const setLib = (l: EquipmentLibrary) => { setLibState(l); saveEquipment(l); };
@@ -260,7 +261,7 @@ export default function PvWattsAdminSettings() {
     rd.readAsText(f);
   };
 
-  const tabs: Tab[] = [...SECTIONS, "Equipment", "Test run"];
+  const tabs: Tab[] = [...SECTIONS, "Equipment", "Test run", "Google roof"];
   const sectionDefs = (sec: Section) => SETTING_DEFS.filter(d => d.section === sec);
   const sectionHasError = (sec: Section) => sectionDefs(sec).some(d => errors[d.key]) || (sec === "Losses" && Object.keys(errors).some(k => k.startsWith("losses.")));
 
@@ -288,13 +289,13 @@ export default function PvWattsAdminSettings() {
       <nav className="pva-tabs" role="tablist" aria-label="Settings sections">
         {tabs.map(t => (
           <button key={t} role="tab" aria-selected={tab === t} className={`pva-tab${tab === t ? " pva-tab-on" : ""}`} onClick={() => setTab(t)}>
-            {t}{t !== "Test run" && t !== "Equipment" && sectionHasError(t) ? " •" : ""}
+            {t}{t !== "Test run" && t !== "Equipment" && t !== "Google roof" && sectionHasError(t) ? " •" : ""}
           </button>
         ))}
       </nav>
 
       <main className="pva-panel" role="tabpanel">
-        {tab === "Test run" ? <TestRun s={resolved.settings} resolved={resolved} /> : tab === "Equipment" ? <EquipmentPanel lib={lib} setLib={setLib} resolved={resolved} /> : (
+        {tab === "Google roof" ? <GoogleRoofRun s={s} resolved={resolved} lib={lib} /> : tab === "Test run" ? <TestRun s={resolved.settings} resolved={resolved} /> : tab === "Equipment" ? <EquipmentPanel lib={lib} setLib={setLib} resolved={resolved} /> : (
           <>
             {sectionDefs(tab).map(d => <SettingRow key={d.key} def={d} s={s} set={set} error={errors[d.key]} />)}
             {tab === "Losses" && <LossesPanel s={s} set={set} errors={errors} />}
