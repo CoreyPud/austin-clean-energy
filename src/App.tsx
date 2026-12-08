@@ -86,6 +86,7 @@ import AustinLoadZoneOutlook from "./pages/AustinLoadZoneOutlook";
 import DigitalTwinMap from "./pages/DigitalTwinMap";
 import Rfp2026 from "./pages/Rfp2026";
 import CityOfAustinProperty from "./pages/CityOfAustinProperty";
+import SolarDetails from "./pages/SolarDetails";
 import PeakSavingsCalculatorPage from "./pages/PeakSavingsCalculatorPage";
 import BuildingLoadCurves from "./pages/BuildingLoadCurves";
 import InnovationGapPage from "./pages/InnovationGap";
@@ -181,6 +182,7 @@ const AppRoutes = () => {
           <Route path="/digital-twin-map" element={<DigitalTwinMap />} />
           <Route path="/austin-der-planning" element={<Rfp2026 />} />
           <Route path="/city-of-austin-property" element={<CityOfAustinProperty />} />
+          <Route path="/solar-details" element={<SolarDetails />} />
           <Route path="/peak-savings-irr-calculator" element={<PeakSavingsCalculatorPage />} />
           <Route path="/building-load-curves-battery" element={<BuildingLoadCurves />} />
           <Route path="/innovation-gap" element={<InnovationGapPage />} />
