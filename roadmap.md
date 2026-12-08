@@ -1,0 +1,3 @@
+- [x] Verify and aggregate published Austin typical-year monthly weather.
+- [x] Rename combined tab Detailed Solar and clarify sources and limitations.
+- [x] Check saved-input migration, monthly totals, and the running page.

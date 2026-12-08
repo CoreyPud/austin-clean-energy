@@ -1,5 +1,5 @@
 // GoogleRoofRun.tsx
-// "Google roof" tab: looks up a real roof, applies the site's roof-fit rules, then runs the settings
+// "Detailed Solar" tab: looks up a real roof, applies the site's roof-fit rules, then runs the settings
 // from the other tabs on each roof plane. See google-roof.ts for the method.
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { edgeFunctionErrorMessage } from "@/lib/edge-function-error";
 import { readAssessmentCache, writeAssessmentCache } from "@/lib/assessment-cache";
-import { MONTHS, PvSettings } from "./pvwatts-settings-data";
+import { MONTHS, PvSettings, AUSTIN_WEATHER, usesAustinMonthlyWeather } from "./pvwatts-settings-data";
 import { EquipmentLibrary, Resolved } from "./pvwatts-equipment";
 import { DayProfile, LossWaterfall, MonthlyBars } from "./pvwatts-charts";
 import { buildableRoofPanels, decodePanels, roofPlanes, runRoofModel, type RoofSegmentInfo } from "./google-roof";
@@ -96,7 +96,7 @@ export default function GoogleRoofRun({ s, resolved, lib }: { s: PvSettings; res
 
   return (
     <div className="pva-test">
-      <p className="pva-help">Combines both methods for one real building. Google supplies the roof: which surfaces can hold panels, their tilt and direction, and the sun that reaches them with trees and neighbouring buildings accounted for. The settings on the other tabs supply the rest: month-by-month shape, panel heat, the itemised losses, the inverter, and any spec-sheet equipment you switched on.</p>
+      <p className="pva-help">Detailed Solar combines Google roof data with the PVWatts-style production model for one real building—not NREL’s official PVWatts calculator. Google supplies the roof: which surfaces can hold panels, their tilt and direction, and the sun that reaches them with trees and neighbouring buildings accounted for. The settings on the other tabs supply the rest: month-by-month shape, panel heat, the itemised losses, the inverter, and any spec-sheet equipment you switched on.</p>
       <form className="pva-card" onSubmit={submit}>
         <h3>Look up a roof</h3>
         <div className="pva-inline">
@@ -140,7 +140,8 @@ export default function GoogleRoofRun({ s, resolved, lib }: { s: PvSettings; res
               <li><span className="pva-tag pva-tag-derived">derived</span> Buildable panels: the site's roof-fit rules for this property type.</li>
               <li><span className="pva-tag pva-tag-derived">derived</span> Panel size {fmt(panelWatts)} W: {specWatts ? `spec sheet (${specPanel?.name}); Google's panel count assumes its ${fmt(googleWatts)} W panel footprint, so check that yours fits.` : "Google's reference panel. Switch on a panel on the Equipment tab to use its rating."}</li>
               <li><span className="pva-tag pva-tag-assumption">assumption</span> Every surface is run as "Fixed - Roof mount" at the roof's own tilt: no tilt-up racking, no row-to-row shading, no bifacial gain.</li>
-              <li><span className="pva-tag pva-tag-assumption">assumption</span> Month-by-month shape and air temperature still come from the placeholder Austin weather; Google sets each surface's yearly total.</li>
+              <li><span className={`pva-tag pva-tag-${usesAustinMonthlyWeather(s) ? "derived" : "assumption"}`}>{usesAustinMonthlyWeather(s) ? "derived" : "assumption"}</span> {usesAustinMonthlyWeather(s) ? "Monthly sunshine and temperature are averaged from published Austin Camp Mabry TMY3 weather (station 722544)." : "Monthly sunshine or temperature has been customized in Location & weather; it is not the unedited TMY3 baseline."} <a className="pva-src" href={AUSTIN_WEATHER.sourcePage} target="_blank" rel="noreferrer">Weather source</a> Google supplies each surface's annual shade-adjusted solar resource; the monthly model is scaled to that resource, applies equipment and losses, then sums monthly AC output to obtain annual output.</li>
+              <li><span className="pva-tag pva-tag-assumption">assumption</span> Wind speed and day/night temperature swing remain simplified settings. Typical-year weather is not a forecast.</li>
               {result.shadingStillInLosses
                 ? <li><span className="pva-tag pva-tag-assumption">assumption</span> Losses are set to one manual figure ({fmt(s.manualLossPct, 1)}%), so shading cannot be separated out. If that figure includes shading, shade is counted twice here.</li>
                 : <li><span className="pva-tag pva-tag-derived">derived</span> The Shading line on the Losses tab is left out here, because Google's sun figure already includes shade.</li>}
@@ -156,11 +157,19 @@ export default function GoogleRoofRun({ s, resolved, lib }: { s: PvSettings; res
                   <td>{p.tiltDeg < 3 ? "Flat" : `${compass(p.azimuthDeg)} (${fmt(p.azimuthDeg)}°)`}</td><td>{fmt(p.googleSunHours)}</td><td>{fmt(p.modelSunHours)}</td><td>{fmt(p.sunFactor * 100)}%</td></tr>
               ))}</tbody>
             </table></div>
-            <p className="pva-help">"Google vs settings" compares Google's measured sun on that surface with what the weather settings predict for an unshaded surface at the same tilt and direction. Below 100% means shade, or that the placeholder weather is sunnier than Google's data; the two cannot be told apart here. Google's figure is the one used.</p>
+            <p className="pva-help">"Google vs settings" compares Google's measured sun on that surface with what the weather settings predict for an unshaded surface at the same tilt and direction. Below 100% means shade, or that the selected weather baseline is sunnier than Google's data; the two cannot be told apart here. Google's figure is the one used.</p>
           </section>
 
           <section className="pva-card"><h3>Monthly AC energy</h3>
             <MonthlyBars unit="kWh AC" label="Monthly AC energy on this roof" series={[{ name: "AC energy", values: result.acMonthly, cls: "pva-bar-total" }]} /></section>
+          <section className="pva-card"><h3>Monthly output totals</h3>
+            <div className="pva-scroll"><table className="pva-table">
+              <thead><tr><th>Month</th><th>AC output (kWh)</th></tr></thead>
+              <tbody>{MONTHS.map((m, i) => <tr key={m}><td>{m}</td><td>{fmt(result.acMonthly[i])}</td></tr>)}</tbody>
+              <tfoot><tr><th>Annual total (sum of months)</th><th>{fmt(result.acAnnual)}</th></tr></tfoot>
+            </table></div>
+            <p className="pva-help">Annual output is calculated from unrounded monthly values; displayed rounded values may differ slightly when added.</p>
+          </section>
           <section className="pva-card"><h3>Where the energy goes (annual)</h3><LossWaterfall steps={result.waterfall} /></section>
           <section className="pva-card"><h3>Typical day</h3>
             <label className="pva-inline">Month <select className="pva-input pva-narrow" value={month} onChange={e => setMonth(Number(e.target.value))}>{MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}</select></label>

@@ -26,7 +26,7 @@ export default function SolarDetails() {
         </Link>
         <p className="mt-3 text-2xl font-bold text-foreground">Solar Details</p>
         <aside className="mt-2 rounded-lg border bg-muted/30 p-3 text-xs leading-relaxed text-muted-foreground">
-          <strong className="font-semibold text-foreground">Test page.</strong> This is a simplified production model, not NREL's PVWatts, and its monthly weather is a placeholder for Austin. The Google roof tab runs these settings on a real roof using Google's roof and shade data; it does not change the solar proposal tool's numbers. Settings and the equipment library are saved only in this browser. Uploaded spec sheets are sent to an AI service to be read; check every value against the printed sheet.
+          <strong className="font-semibold text-foreground">Test page.</strong> Detailed Solar combines Google's roof and shade data with a simplified PVWatts-style production model and published Austin Camp Mabry TMY3 monthly sunshine and temperature. It is not NREL's official PVWatts calculator or a forecast. Annual output is the sum of monthly output; it does not change the solar proposal tool's numbers. Settings and the equipment library are saved only in this browser. Uploaded spec sheets are sent to an AI service to be read; check every value against the printed sheet.
         </aside>
       </div>
       <PvWattsAdminSettings />

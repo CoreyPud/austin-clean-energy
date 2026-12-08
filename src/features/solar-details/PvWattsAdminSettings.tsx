@@ -6,7 +6,7 @@ import React, { useMemo, useRef, useState } from "react";
 import {
   ARRAY_TYPES, LOSS_META, MONTHS, PvSettings, SECTIONS, SETTING_DEFS, SOURCES, Section, SettingDef, Tag,
   effectiveLossPct, loadSettings, mergeWithDefaults, resetSettings, saveSettings, settingWarnings,
-  totalLossPct, validateSettings, DEFAULT_SETTINGS,
+  totalLossPct, validateSettings, DEFAULT_SETTINGS, usesAustinMonthlyWeather,
 } from "./pvwatts-settings-data";
 import { NrelCheck, compareWithNrel, lifetimeProduction, runPvModel } from "./pvwatts-engine";
 import { EquipmentLibrary, Resolved, applyEquipment, loadEquipment, saveEquipment } from "./pvwatts-equipment";
@@ -15,7 +15,7 @@ import GoogleRoofRun from "./GoogleRoofRun";
 import { DayProfile, LossWaterfall, MonthlyBars } from "./pvwatts-charts";
 import "./pvwatts-admin.css";
 
-type Tab = Section | "Equipment" | "Test run" | "Google roof";
+type Tab = Section | "Equipment" | "Test run" | "Detailed Solar";
 const fmt = (n: number, d = 0) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 
 const TAG_HELP: Record<Tag, string> = {
@@ -66,14 +66,15 @@ function MonthlyInputs({ def, values, onChange, invalid }: { def: SettingDef; va
 function SettingRow({ def, s, set, error }: { def: SettingDef; s: PvSettings; set: (k: keyof PvSettings, v: unknown) => void; error?: string }) {
   const id = `pva-${def.key}`;
   const value = (s as unknown as Record<string, unknown>)[def.key];
+  const customWeather = (def.key === "ghiMonthly" || def.key === "tempMonthly") && JSON.stringify(value) !== JSON.stringify(DEFAULT_SETTINGS[def.key]);
   const disabled = (def.key === "soilingMonthly" && !s.useMonthlySoiling) || (def.key === "manualLossPct" && s.lossMode !== "manual");
   return (
     <div className={`pva-row${disabled ? " pva-disabled" : ""}`}>
       <div className="pva-row-label">
         <label htmlFor={id}>{def.label}{def.units ? <em> ({def.units})</em> : null}</label>
         <div className="pva-meta">
-          <TagBadge tag={def.tag} />
-          <SourceLink source={def.source} />
+          <TagBadge tag={customWeather ? "assumption" : def.tag} />
+          {customWeather ? <span className="pva-src">Custom inputs; original baseline below</span> : <SourceLink source={def.source} />}
           {def.api && <code className="pva-api" title="Matching parameter in NREL's API">{def.api}</code>}
           {def.pvwattsDefault && <span className="pva-default">PVWatts default: {def.pvwattsDefault}</span>}
         </div>
@@ -147,7 +148,7 @@ function NrelPanel({ s, gamma }: { s: PvSettings; gamma?: number }) {
   return (
     <section className="pva-card">
       <h3>Check against NREL's PVWatts</h3>
-      <p className="pva-help">Sends the values currently in the form to NREL's service and compares annual AC energy. NREL uses real hourly weather for the site, so differences also come from the placeholder weather on this page. NREL can only take its three module-type presets, so a panel's own temperature coefficient is not sent. Needs an <a className="pva-src" href="https://developer.nrel.gov/signup/" target="_blank" rel="noreferrer">NREL API key</a>; DEMO_KEY is rate limited. This is the only part of the page that sends data off your device.</p>
+      <p className="pva-help">Sends the values currently in the form to NREL's service and compares annual AC energy. NREL uses its own hourly weather dataset for the site; this page uses editable monthly Austin Camp Mabry TMY3 averages and representative days. These are not identical weather datasets or models. NREL can only take its three module-type presets, so a panel's own temperature coefficient is not sent. Needs an <a className="pva-src" href="https://developer.nrel.gov/signup/" target="_blank" rel="noreferrer">NREL API key</a>; DEMO_KEY is rate limited. This comparison sends the inputs to NREL; roof lookups and spec-sheet reading use separate services.</p>
       <div className="pva-inline">
         <label>API key <input className="pva-input" value={key} onChange={e => setKey(e.target.value)} /></label>
         <button type="button" className="pva-btn" onClick={go} disabled={busy}>{busy ? "Asking NREL..." : "Compare"}</button>
@@ -180,7 +181,7 @@ function TestRun({ s, resolved }: { s: PvSettings; resolved: Resolved }) {
   const arr = ARRAY_TYPES.find(a => a.code === s.arrayType);
   return (
     <div className="pva-test">
-      <p className="pva-help">Runs on the values currently in the form, saved or not. Every figure here is <TagBadge tag="derived" /> from the settings and the placeholder weather.</p>
+      <p className="pva-help">Runs on the values currently in the form, saved or not. Every figure here is <TagBadge tag="derived" /> from the settings and {usesAustinMonthlyWeather(s) ? "Austin Camp Mabry TMY3 monthly averages" : "custom monthly weather inputs"}. Annual output is the sum of the twelve monthly outputs.</p>
       {resolved.active && resolved.notes.length > 0 && (
         <section className="pva-card"><h3>Equipment in use</h3><ul className="pva-notes">{resolved.notes.map(n => <li key={n.text}><TagBadge tag={n.tag} /> {n.text}</li>)}</ul></section>
       )}
@@ -219,7 +220,7 @@ function TestRun({ s, resolved }: { s: PvSettings; resolved: Resolved }) {
         <h3>What this page does not tell you</h3>
         <ul>
           <li>It is not NREL's model. It uses one representative day per month, so it cannot see cloudy-day swings and will understate inverter clipping.</li>
-          <li>The weather is a placeholder for Austin that you type in. Real accuracy needs NSRDB hourly or typical-year data for the actual site.</li>
+          <li>The default monthly sunshine and temperature come from published Austin Camp Mabry TMY3 typical-year weather, not live weather. Wind speed and day/night temperature swing remain simplified editable assumptions; hourly simulation is needed for more accurate clipping and temperature effects.</li>
           <li>Tilt is ignored for trackers, and tracker shading is simplified.</li>
           <li>Module efficiency and temperature figures come from a 2019 NREL paper; the live calculator may use newer ones.</li>
           <li>Thermal constants, optical constants, and the bifacial rear-side model are our assumptions (tagged on the Model constants tab).</li>
@@ -233,7 +234,7 @@ function TestRun({ s, resolved }: { s: PvSettings; resolved: Resolved }) {
 export default function PvWattsAdminSettings() {
   const [s, setS] = useState<PvSettings>(() => loadSettings());
   const savedJson = useRef(JSON.stringify(s));
-  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get("address") ? "Google roof" : "System"));
+  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get("address") ? "Detailed Solar" : "System"));
   const [notice, setNotice] = useState("");
   const [lib, setLibState] = useState<EquipmentLibrary>(() => loadEquipment());
   const setLib = (l: EquipmentLibrary) => { setLibState(l); saveEquipment(l); };
@@ -261,7 +262,7 @@ export default function PvWattsAdminSettings() {
     rd.readAsText(f);
   };
 
-  const tabs: Tab[] = [...SECTIONS, "Equipment", "Test run", "Google roof"];
+  const tabs: Tab[] = [...SECTIONS, "Equipment", "Test run", "Detailed Solar"];
   const sectionDefs = (sec: Section) => SETTING_DEFS.filter(d => d.section === sec);
   const sectionHasError = (sec: Section) => sectionDefs(sec).some(d => errors[d.key]) || (sec === "Losses" && Object.keys(errors).some(k => k.startsWith("losses.")));
 
@@ -270,7 +271,7 @@ export default function PvWattsAdminSettings() {
       <header className="pva-head">
         <div>
           <h1>Solar estimate settings</h1>
-          <p className="pva-sub">PVWatts-style inputs for the proposal tool. Effective system losses: <strong>{fmt(effectiveLossPct(resolved.settings), 2)}%</strong> <TagBadge tag="derived" /></p>
+          <p className="pva-sub">PVWatts-style settings for this separate test model; Detailed Solar combines them with Google roof and shade data. Effective system losses: <strong>{fmt(effectiveLossPct(resolved.settings), 2)}%</strong> <TagBadge tag="derived" /></p>
         </div>
         <div className="pva-actions">
           <button type="button" className="pva-btn pva-primary" onClick={save} disabled={!dirty || hasErrors}>{dirty ? "Save changes" : "Saved"}</button>
@@ -289,13 +290,13 @@ export default function PvWattsAdminSettings() {
       <nav className="pva-tabs" role="tablist" aria-label="Settings sections">
         {tabs.map(t => (
           <button key={t} role="tab" aria-selected={tab === t} className={`pva-tab${tab === t ? " pva-tab-on" : ""}`} onClick={() => setTab(t)}>
-            {t}{t !== "Test run" && t !== "Equipment" && t !== "Google roof" && sectionHasError(t) ? " •" : ""}
+            {t}{t !== "Test run" && t !== "Equipment" && t !== "Detailed Solar" && sectionHasError(t) ? " •" : ""}
           </button>
         ))}
       </nav>
 
       <main className="pva-panel" role="tabpanel">
-        {tab === "Google roof" ? <GoogleRoofRun s={s} resolved={resolved} lib={lib} /> : tab === "Test run" ? <TestRun s={resolved.settings} resolved={resolved} /> : tab === "Equipment" ? <EquipmentPanel lib={lib} setLib={setLib} resolved={resolved} /> : (
+        {tab === "Detailed Solar" ? <GoogleRoofRun s={s} resolved={resolved} lib={lib} /> : tab === "Test run" ? <TestRun s={resolved.settings} resolved={resolved} /> : tab === "Equipment" ? <EquipmentPanel lib={lib} setLib={setLib} resolved={resolved} /> : (
           <>
             {sectionDefs(tab).map(d => <SettingRow key={d.key} def={d} s={s} set={set} error={errors[d.key]} />)}
             {tab === "Losses" && <LossesPanel s={s} set={set} errors={errors} />}

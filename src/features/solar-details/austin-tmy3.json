@@ -1,0 +1,53 @@
+{
+  "station": "Austin Camp Mabry",
+  "stationId": "722544",
+  "dataset": "NREL NSRDB TMY3 (EnergyPlus EPW)",
+  "latitude": 30.32,
+  "longitude": -97.77,
+  "sourceUrl": "https://energyplus-weather.s3.amazonaws.com/north_and_central_america_wmo_region_4/USA/TX/USA_TX_Austin-Camp.Mabry.722544_TMY3/USA_TX_Austin-Camp.Mabry.722544_TMY3.epw",
+  "sourcePage": "https://energyplus.net/weather-location/north_and_central_america_wmo_region_4/USA/TX/USA_TX_Austin-Camp.Mabry.722544_TMY3",
+  "sourceSha256": "e3ac62dc47b66574f5e415ef299d6c7a8e472fecd73c6c1872356324ee4781af",
+  "hoursPerMonth": [
+    744,
+    672,
+    744,
+    720,
+    744,
+    720,
+    744,
+    744,
+    720,
+    744,
+    720,
+    744
+  ],
+  "ghiMonthly": [
+    3.015935,
+    3.626929,
+    4.850355,
+    5.402767,
+    5.914032,
+    6.666033,
+    6.760129,
+    6.353097,
+    5.227833,
+    4.3,
+    3.341167,
+    2.789935
+  ],
+  "tempMonthly": [
+    10.00336,
+    11.883185,
+    15.704973,
+    20.815417,
+    23.635618,
+    27.24875,
+    28.857527,
+    29.201478,
+    25.777083,
+    19.767473,
+    15.199583,
+    10.222849
+  ],
+  "method": "GHI: sum hourly Wh/m2 / days / 1000; temperature: mean hourly dry-bulb C. Typical-year regional baseline, not live or property-specific weather."
+}

@@ -3,6 +3,10 @@
 // Every setting carries a tag: "sourced" (from a published NREL document), "derived" (computed from other
 // settings) or "assumption" (our choice, not NREL's). Change assumptions here, in one place.
 
+import austinWeather from "./austin-tmy3.json";
+
+export const AUSTIN_WEATHER = austinWeather;
+
 export type Tag = "sourced" | "derived" | "assumption";
 
 export const SOURCES = {
@@ -11,6 +15,7 @@ export const SOURCES = {
   v6: { label: "PVWatts v6 release notes", url: "https://pvwatts.nrel.gov/version_6.php" },
   paper: { label: "NREL PVWatts v8 paper (2019)", url: "https://nrel.gov/docs/fy19osti/74097.pdf" },
   pvlib: { label: "pvlib pvwatts_losses defaults (mirror PVWatts Loss Calculator)", url: "https://tessl.io/registry/tessl/pypi-pvlib/0.13.0/files/docs/losses.md" },
+  weather: { label: "Austin Camp Mabry TMY3 (station 722544)", url: AUSTIN_WEATHER.sourcePage },
   none: { label: "Our choice, not from NREL", url: "" },
 } as const;
 
@@ -83,8 +88,8 @@ export interface PvSettings {
 
 export const DEFAULT_SETTINGS: PvSettings = {
   latitude: 30.27, longitude: -97.74, // Austin, TX as the starting point
-  ghiMonthly: [3.1, 4.0, 5.0, 5.7, 6.1, 6.6, 6.5, 6.2, 5.2, 4.3, 3.4, 2.9],
-  tempMonthly: [10.6, 12.8, 16.7, 21.1, 25.0, 28.3, 30.0, 30.0, 26.7, 21.7, 15.6, 11.1],
+  ghiMonthly: [...AUSTIN_WEATHER.ghiMonthly],
+  tempMonthly: [...AUSTIN_WEATHER.tempMonthly],
   tempSwingC: 7, windSpeedMs: 3,
   systemCapacityKw: 4, moduleType: 0, arrayType: 0, tilt: 30, azimuth: 180,
   dcAcRatio: 1.2, gcr: 0.4, invEffPct: 96, bifaciality: 0,
@@ -113,8 +118,8 @@ const A = "api" as const;
 export const SETTING_DEFS: SettingDef[] = [
   { key: "latitude", label: "Latitude", api: "lat", section: "Location & weather", kind: "number", units: "deg", min: -90, max: 90, step: 0.01, help: "Site latitude. The PVWatts calculator looks this up from an address.", tag: "sourced", source: A },
   { key: "longitude", label: "Longitude", api: "lon", section: "Location & weather", kind: "number", units: "deg", min: -180, max: 180, step: 0.01, help: "Site longitude. Used only for the NREL comparison; the model runs on solar time.", tag: "sourced", source: A },
-  { key: "ghiMonthly", label: "Monthly average solar resource (GHI)", section: "Location & weather", kind: "monthly", units: "kWh/m2/day", min: 0, max: 12, step: 0.1, help: "Daily horizontal irradiation for each month. PLACEHOLDER values for Austin: replace with NSRDB data for the real site.", tag: "assumption", source: "none" },
-  { key: "tempMonthly", label: "Monthly average temperature", section: "Location & weather", kind: "monthly", units: "C", min: -40, max: 60, step: 0.1, help: "Daily mean air temperature. Placeholder for Austin: replace with site data.", tag: "assumption", source: "none" },
+  { key: "ghiMonthly", label: "Monthly average solar resource (GHI)", section: "Location & weather", kind: "monthly", units: "kWh/m2/day", min: 0, max: 12, step: 0.1, help: "Daily horizontal irradiation averaged from the published Austin Camp Mabry TMY3 hourly file. Typical-year regional baseline, not live weather. Edits are custom inputs.", tag: "derived", source: "weather" },
+  { key: "tempMonthly", label: "Monthly average temperature", section: "Location & weather", kind: "monthly", units: "C", min: -40, max: 60, step: 0.1, help: "Monthly mean dry-bulb temperature from the same Austin Camp Mabry TMY3 file. Typical-year regional baseline, not property-specific weather. Edits are custom inputs.", tag: "derived", source: "weather" },
   { key: "tempSwingC", label: "Day/night temperature swing (amplitude)", section: "Location & weather", kind: "number", units: "C", min: 0, max: 20, step: 0.5, help: "Peak is assumed at 3 pm. PVWatts uses hourly weather instead.", tag: "assumption", source: "none" },
   { key: "windSpeedMs", label: "Wind speed", section: "Location & weather", kind: "number", units: "m/s", min: 0, max: 30, step: 0.5, help: "Constant wind speed for module cooling. PVWatts uses hourly wind.", tag: "assumption", source: "none" },
 
@@ -194,8 +199,23 @@ export function mergeWithDefaults(raw: unknown): PvSettings {
   return base;
 }
 
+const LEGACY_WEATHER = {
+  ghiMonthly: [3.1, 4.0, 5.0, 5.7, 6.1, 6.6, 6.5, 6.2, 5.2, 4.3, 3.4, 2.9],
+  tempMonthly: [10.6, 12.8, 16.7, 21.1, 25.0, 28.3, 30.0, 30.0, 26.7, 21.7, 15.6, 11.1],
+};
+export function usesAustinMonthlyWeather(s: PvSettings): boolean {
+  return ["ghiMonthly", "tempMonthly"].every(k => JSON.stringify(s[k]) === JSON.stringify(DEFAULT_SETTINGS[k]));
+}
+export function migrateLegacyWeather(s: PvSettings): PvSettings {
+  const next = { ...s };
+  for (const k of ["ghiMonthly", "tempMonthly"] as const) {
+    if (JSON.stringify(s[k]) === JSON.stringify(LEGACY_WEATHER[k])) next[k] = [...DEFAULT_SETTINGS[k]];
+  }
+  return next;
+}
+
 export function loadSettings(): PvSettings {
-  try { const t = localStorage.getItem(KEY); return mergeWithDefaults(t ? JSON.parse(t) : null); }
+  try { const t = localStorage.getItem(KEY); return migrateLegacyWeather(mergeWithDefaults(t ? JSON.parse(t) : null)); }
   catch { return mergeWithDefaults(null); }
 }
 export function saveSettings(s: PvSettings): boolean {
