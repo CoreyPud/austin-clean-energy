@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { addMonths, addWeeks, format, startOfDay } from "date-fns";
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, LogIn, LogOut, MapPin, Pencil, Plus, Trash2 } from "lucide-react";
@@ -56,10 +56,13 @@ export default function CleanCalendar() {
   const range = useMemo(() => viewRange(view, anchor), [view, anchor]);
   const rangeStart = range.start.toISOString(), rangeEnd = range.end.toISOString();
 
+  const loadSeq = useRef(0);
   const loadEvents = useCallback(async () => {
+    const seq = ++loadSeq.current;
     setLoadError(null);
     const { data, error } = await supabase.from("clean_calendar_events").select("*")
       .lte("starts_at", rangeEnd).gte("ends_at", rangeStart).order("starts_at", { ascending: true }).limit(1000);
+    if (seq !== loadSeq.current) return; // a newer month/week was requested; drop this stale answer
     if (error) setLoadError("The calendar couldn't load right now. Please refresh to try again.");
     else setEvents((data ?? []).map((row) => eventFromRow(row as Record<string, unknown>)));
     setLoading(false);
