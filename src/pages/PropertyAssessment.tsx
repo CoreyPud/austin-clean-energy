@@ -40,7 +40,7 @@ import { pickSsoScenario } from "@/lib/sso-proforma";
 
 import SatellitePane, { SolarPanel } from "@/components/SatellitePane";
 import { useSolarFilter } from "@/components/SolarFilterPanel";
-import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, type AddedRoofPayload, type BlockedArea } from "@/lib/roof-layout-edits";
+import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, togglePanelEdit, panelKey, hasPanelEdits, NO_PANEL_EDITS, type AddedRoofPayload, type BlockedArea, type PanelEdits } from "@/lib/roof-layout-edits";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -169,12 +169,19 @@ const PropertyAssessment = () => {
   // Roof surfaces (Google Solar segments) the user switched off -- e.g. trees, ground, carports.
   const [excludedSegments, setExcludedSegments] = useState<Set<number>>(new Set());
   const [preferredSegments, setPreferredSegments] = useState<number[]>([]);
-  useEffect(() => { setExcludedSegments(new Set()); setPreferredSegments([]); }, [assessmentRun]);
+  // Panels added or removed one at a time on top of the surface selections.
+  const [panelEdits, setPanelEdits] = useState<PanelEdits>(NO_PANEL_EDITS);
+  useEffect(() => { setExcludedSegments(new Set()); setPreferredSegments([]); setPanelEdits(NO_PANEL_EDITS); }, [assessmentRun]);
   const toggleSegment = (seg: number) => {
     const active = activeSurfaceCounts[seg] ?? 0;
     const available = roofSurfaces.find(surface => surface.seg === seg)?.count ?? 0;
     setSystemKw(roofToggleSystemKw(systemKw, active, available, si?.panelCapacityWatts ?? 0));
     setPreferredSegments(prev => active > 0 ? prev.filter(s => s !== seg) : [seg, ...prev.filter(s => s !== seg)]);
+    // A whole-surface choice replaces any single-panel edits made on that surface.
+    const segKeys = new Set((areaEligibleAssessmentPanels ?? []).filter(p => p.segmentIndex === seg).map(panelKey));
+    setPanelEdits(prev => hasPanelEdits(prev)
+      ? { pinned: prev.pinned.filter(k => !segKeys.has(k)), removed: prev.removed.filter(k => !segKeys.has(k)) }
+      : prev);
     setExcludedSegments(prev => {
       const next = new Set(prev);
       if (active > 0) next.add(seg); else next.delete(seg);
@@ -187,16 +194,18 @@ const PropertyAssessment = () => {
     eligible.forEach(p => { counts[p.segmentIndex] = (counts[p.segmentIndex] ?? 0) + 1; });
     return Object.entries(counts).map(([seg, count]) => ({ seg: Number(seg), count })).sort((a, b) => b.count - a.count);
   }, [areaEligibleAssessmentPanels, propertyType, assessmentAzimuths, assessmentSegmentAreas]);
+  // A panel added by hand on a deselected surface joins the layout without re-including its surface.
+  const pinnedPanelKeys = useMemo(() => new Set(panelEdits.pinned), [panelEdits.pinned]);
   const selectedSurfacePanels = useMemo(
-    () => areaEligibleAssessmentPanels?.filter(p => !excludedSegments.has(p.segmentIndex)),
-    [areaEligibleAssessmentPanels, excludedSegments],
+    () => areaEligibleAssessmentPanels?.filter(p => !excludedSegments.has(p.segmentIndex) || pinnedPanelKeys.has(panelKey(p))),
+    [areaEligibleAssessmentPanels, excludedSegments, pinnedPanelKeys],
   );
   const inactiveSurfacePanels = useMemo(() => {
-    const candidates = areaEligibleAssessmentPanels?.filter(p => excludedSegments.has(p.segmentIndex)) ?? [];
+    const candidates = areaEligibleAssessmentPanels?.filter(p => excludedSegments.has(p.segmentIndex) && !pinnedPanelKeys.has(panelKey(p))) ?? [];
     return candidates.length
       ? applySolarFilters(candidates, { propertyType, azimuths: assessmentAzimuths, segmentAreas: assessmentSegmentAreas }).panels
       : [];
-  }, [areaEligibleAssessmentPanels, excludedSegments, propertyType, assessmentAzimuths, assessmentSegmentAreas]);
+  }, [areaEligibleAssessmentPanels, excludedSegments, pinnedPanelKeys, propertyType, assessmentAzimuths, assessmentSegmentAreas]);
 
   const solarFilter = useSolarFilter({
     panels: selectedSurfacePanels,
@@ -204,7 +213,15 @@ const PropertyAssessment = () => {
     azimuths: assessmentAzimuths,
     segmentAreas: assessmentSegmentAreas,
   });
-  const buildablePanels = solarFilter.filteredPanelCount ?? si?.maxPanels ?? null;
+  // Panels removed by hand no longer count toward the largest system the roof can hold.
+  const handRemovedCount = useMemo(() => {
+    if (!panelEdits.removed.length) return 0;
+    const removed = new Set(panelEdits.removed);
+    return (solarFilter.paneProps.panels ?? []).filter(p => removed.has(panelKey(p))).length;
+  }, [panelEdits.removed, solarFilter.paneProps.panels]);
+  const buildablePanels = solarFilter.filteredPanelCount != null
+    ? solarFilter.filteredPanelCount - handRemovedCount
+    : si?.maxPanels ?? null;
 
   // Single-sourced with PropertyPage.tsx via computeRecommendation: same sizing, rebate/PBI
   // eligibility, and production-per-kW (including the 0.86 NREL PVWatts derate) logic either
@@ -225,7 +242,15 @@ const PropertyAssessment = () => {
     : null;
 
   const [systemKw, setSystemKw] = useState<number>(4);
-  const orderedPanels = useMemo(() => orderedLayoutPanels(solarFilter.paneProps.panels ?? [], preferredSegments), [solarFilter.paneProps.panels, preferredSegments]);
+  const orderedPanels = useMemo(() => orderedLayoutPanels(solarFilter.paneProps.panels ?? [], preferredSegments, panelEdits), [solarFilter.paneProps.panels, preferredSegments, panelEdits]);
+  const togglePanel = (key: string) => {
+    const watts = si?.panelCapacityWatts ?? 0;
+    if (!(watts > 0)) return;
+    const activeCount = Math.max(0, Math.round(systemKw * 1000 / watts));
+    const { edits, delta } = togglePanelEdit(solarFilter.paneProps.panels ?? [], preferredSegments, activeCount, panelEdits, key);
+    setPanelEdits(edits);
+    setSystemKw(Math.max(0, Math.round((systemKw + delta * watts / 1000) * 1000) / 1000));
+  };
   const activeSurfaceCounts = useMemo(() => activeRoofPanelCounts(orderedPanels, systemKw, si?.panelCapacityWatts ?? 0), [orderedPanels, systemKw, si?.panelCapacityWatts]);
   const [billingMode, setBillingMode] = useState<"vos" | "sso">("vos");
   const [financeMode, setFinanceMode] = useState<"cash" | "finance">("cash");
@@ -967,6 +992,8 @@ const PropertyAssessment = () => {
                             onAddBlockedArea={(area) => setBlockedAreas((prev) => [...prev, area])}
                             onClearBlockedAreas={() => setBlockedAreas([])}
                             onSegmentClick={roofSurfaces.length > 0 ? toggleSegment : undefined}
+                            panelEdits={panelEdits}
+                            onPanelClick={roofSurfaces.length > 0 && si?.panelCapacityWatts ? togglePanel : undefined}
                             selectedPanelCount={
                               assessmentPanels && si?.panelCapacityWatts
                                 ? Math.round(systemKw * 1000 / si.panelCapacityWatts)
@@ -980,7 +1007,7 @@ const PropertyAssessment = () => {
                         {roofSurfaces.length > 0 && (
                           <div className="p-3 border-t border-border space-y-2">
                             <p className="text-xs text-muted-foreground">
-                              Roof surfaces — click a surface on the map or below to include or remove it (for example panels placed on trees, ground or a carport). System size and savings update automatically.
+                              Roof surfaces — click a surface on the map or below to include or remove it (for example panels placed on trees, ground or a carport). To change one panel at a time, choose “Edit single panels” on the map and click a panel. System size and savings update automatically.
                             </p>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs" aria-label="Roof surface color key">
                               <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" aria-hidden="true" />Green = included in system size and savings</span>
@@ -1005,8 +1032,8 @@ const PropertyAssessment = () => {
                                   </Button>
                                 );
                               })}
-                              {excludedSegments.size > 0 && (
-                                <Button type="button" size="sm" variant="ghost" className="h-7 text-xs" onClick={() => { setExcludedSegments(new Set()); setPreferredSegments([]); setNeedsResize(true); }}>
+                              {(excludedSegments.size > 0 || hasPanelEdits(panelEdits)) && (
+                                <Button type="button" size="sm" variant="ghost" className="h-7 text-xs" onClick={() => { setExcludedSegments(new Set()); setPreferredSegments([]); setPanelEdits(NO_PANEL_EDITS); setNeedsResize(true); }}>
                                   Reset
                                 </Button>
                               )}

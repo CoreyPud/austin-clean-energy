@@ -16,7 +16,7 @@ async def main():
             "?address=1211%20E%20Oltorf%20St,%20Austin,%20TX%2078704&type=multi-family"
         )
         await page.locator("#address").press("Enter")
-        add = page.get_by_role("button", name="Add more panels", exact=True)
+        add = page.get_by_role("button", name="Add roof section", exact=True)
         await add.wait_for(timeout=120000)
         await page.wait_for_timeout(12000)
         await add.scroll_into_view_if_needed()

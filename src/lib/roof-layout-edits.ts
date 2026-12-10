@@ -1,7 +1,29 @@
 import { panelTsrf, type SolarPanel } from "@/lib/solar-filters";
 
-/** Same contiguous, high-sunlight priority for map colors and roof selection sizing. */
-export function orderedLayoutPanels(panels: SolarPanel[], preferredSegments: number[] = []): SolarPanel[] {
+/** Single-panel edits on top of the automatic layout, keyed by panelKey. */
+export interface PanelEdits {
+  /** Panels the user added by hand; they are always first in the layout order. */
+  pinned: string[];
+  /** Panels the user took out by hand; they never count toward system size. */
+  removed: string[];
+}
+export const NO_PANEL_EDITS: PanelEdits = { pinned: [], removed: [] };
+export const panelKey = (p: Pick<SolarPanel, "lat" | "lon">) => `${p.lat.toFixed(7)},${p.lon.toFixed(7)}`;
+export const hasPanelEdits = (edits?: PanelEdits) => !!edits && (edits.pinned.length > 0 || edits.removed.length > 0);
+
+/** Same contiguous, high-sunlight priority for map colors and roof selection sizing.
+ *  With edits, hand-added panels come first and hand-removed panels are left out entirely.
+ *  Pinned panels are ordered outside the automatic chain and removed ones are filtered after
+ *  it, so one edit never reshuffles which other panels are included. */
+export function orderedLayoutPanels(panels: SolarPanel[], preferredSegments: number[] = [], edits?: PanelEdits): SolarPanel[] {
+  if (hasPanelEdits(edits)) {
+    const pinned = new Set(edits.pinned), removed = new Set(edits.removed);
+    const byKey = new Map(panels.map(p => [panelKey(p), p] as const));
+    const front = edits.pinned.filter(k => !removed.has(k)).map(k => byKey.get(k)).filter((p): p is SolarPanel => !!p);
+    const rest = orderedLayoutPanels(panels.filter(p => !pinned.has(panelKey(p))), preferredSegments)
+      .filter(p => !removed.has(panelKey(p)));
+    return [...front, ...rest];
+  }
   if (preferredSegments.length) {
     const preferred = new Set(preferredSegments);
     return [
@@ -41,6 +63,25 @@ export function activeRoofPanelCounts(orderedPanels: SolarPanel[], systemKw: num
     counts[panel.segmentIndex] = (counts[panel.segmentIndex] ?? 0) + 1;
   }
   return counts;
+}
+
+/** Add or remove exactly one panel. An included panel is removed (-1); any other panel is added (+1).
+ *  `panels` is the buildable layout the map shows and `activeCount` the number included now. */
+export function togglePanelEdit(
+  panels: SolarPanel[], preferredSegments: number[], activeCount: number, edits: PanelEdits, key: string,
+): { edits: PanelEdits; delta: 1 | -1 } {
+  const index = orderedLayoutPanels(panels, preferredSegments, edits).findIndex(p => panelKey(p) === key);
+  if (index >= 0 && index < activeCount) {
+    return { edits: { pinned: edits.pinned, removed: [...edits.removed, key] }, delta: -1 };
+  }
+  const restored: PanelEdits = { pinned: edits.pinned, removed: edits.removed.filter(k => k !== key) };
+  if (edits.pinned.includes(key)) return { edits: restored, delta: 1 };
+  if (edits.removed.includes(key)) {
+    // Put a removed panel back in its own place when that place is still inside the layout.
+    const place = orderedLayoutPanels(panels, preferredSegments, restored).findIndex(p => panelKey(p) === key);
+    if (place >= 0 && place <= activeCount) return { edits: restored, delta: 1 };
+  }
+  return { edits: { pinned: [...restored.pinned, key], removed: restored.removed }, delta: 1 };
 }
 
 /** Remove only selected panels, or include all available panels on a blue/yellow roof. */

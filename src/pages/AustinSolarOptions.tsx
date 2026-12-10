@@ -20,7 +20,7 @@ import { billToMonthlyKwh } from "@/lib/solar-model";
 import { classifyProperty, computeRecommendation, defaultOmPerKwYear, DEFAULT_MONTHLY_BILL, estimateProductionPerKw, fromGoogleSolarInsights, isSsoEligible } from "@/lib/property-solar";
 import type { FederalSolarOptions } from "@/lib/solar-federal-incentives";
 import { applySolarFilters, filterPanelsByRoofSegmentArea } from "@/lib/solar-filters";
-import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, type AddedRoofPayload, type BlockedArea } from "@/lib/roof-layout-edits";
+import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, togglePanelEdit, panelKey, hasPanelEdits, NO_PANEL_EDITS, type AddedRoofPayload, type BlockedArea, type PanelEdits } from "@/lib/roof-layout-edits";
 import OptionResults from "@/features/solar-options/OptionResults";
 import { annualizeBillUsage, screenSolarOptions, type BillPayer, type FinanceGoal, type SolarOption } from "@/features/solar-options/screening";
 
@@ -58,6 +58,9 @@ export default function AustinSolarOptions() {
   const [billKey, setBillKey] = useState(0);
   const [excluded, setExcluded] = useState<Set<number>>(new Set());
   const [preferredSegments, setPreferredSegments] = useState<number[]>([]);
+  // Panels added or removed one at a time on top of the surface selections.
+  const [panelEdits, setPanelEdits] = useState<PanelEdits>(NO_PANEL_EDITS);
+  const pinnedPanelKeys = useMemo(() => new Set(panelEdits.pinned), [panelEdits.pinned]);
   const [addedRoofs, setAddedRoofs] = useState<AddedRoofPayload[]>([]);
   const [addingRoof, setAddingRoof] = useState(false);
   const [blockedAreas, setBlockedAreas] = useState<BlockedArea[]>([]);
@@ -100,14 +103,20 @@ export default function AustinSolarOptions() {
   );
   const surfacePanels = useMemo(() => applySolarFilters(areaEligiblePanels ?? EMPTY_PANELS, { propertyType, azimuths, segmentAreas }).panels, [areaEligiblePanels, propertyType, azimuths, segmentAreas]);
   const surfaces = useMemo(() => [...new Set(surfacePanels.map(panel => panel.segmentIndex))], [surfacePanels]);
-  const chosenPanels = useMemo(() => areaEligiblePanels?.filter(panel => !excluded.has(panel.segmentIndex)), [areaEligiblePanels, excluded]);
+  const chosenPanels = useMemo(() => areaEligiblePanels?.filter(panel => !excluded.has(panel.segmentIndex) || pinnedPanelKeys.has(panelKey(panel))), [areaEligiblePanels, excluded, pinnedPanelKeys]);
   const inactivePanels = useMemo(() => {
-    const candidates = areaEligiblePanels?.filter(panel => excluded.has(panel.segmentIndex)) ?? [];
+    const candidates = areaEligiblePanels?.filter(panel => excluded.has(panel.segmentIndex) && !pinnedPanelKeys.has(panelKey(panel))) ?? [];
     return candidates.length ? applySolarFilters(candidates, { propertyType, azimuths, segmentAreas }).panels : [];
-  }, [areaEligiblePanels, excluded, propertyType, azimuths, segmentAreas]);
+  }, [areaEligiblePanels, excluded, pinnedPanelKeys, propertyType, azimuths, segmentAreas]);
   const filter = useSolarFilter({ panels: chosenPanels, propertyType, azimuths, segmentAreas });
   const si = results?.solarInsights;
-  const count = filter.filteredPanelCount ?? si?.maxPanels ?? 0;
+  // Panels removed by hand no longer count toward the largest system the roof can hold.
+  const handRemovedCount = useMemo(() => {
+    if (!panelEdits.removed.length) return 0;
+    const removed = new Set(panelEdits.removed);
+    return (filter.paneProps.panels ?? EMPTY_PANELS).filter(panel => removed.has(panelKey(panel))).length;
+  }, [panelEdits.removed, filter.paneProps.panels]);
+  const count = filter.filteredPanelCount != null ? filter.filteredPanelCount - handRemovedCount : si?.maxPanels ?? 0;
   const site = si && count > 0 ? fromGoogleSolarInsights({ ...si, maxPanels: count }, propertyType) : null;
   const annualBillUsage = billMonths ? annualizeBillUsage(billMonths) : null;
   const annualUsage = useBill && annualBillUsage != null ? annualBillUsage : Number(estimatedUsage);
@@ -117,7 +126,7 @@ export default function AustinSolarOptions() {
   const recommendation = screenSolarOptions(propertyType, payer || "unknown", goal || "unsure", eligible);
   const activeOption = selected === "sso" && !eligible ? recommendation.option : selected;
   const displayedKw = (activeOption === "sso" ? sso : vos)?.recommendedKw ?? 0;
-  const orderedPanels = useMemo(() => orderedLayoutPanels(filter.paneProps.panels ?? EMPTY_PANELS, preferredSegments), [filter.paneProps.panels, preferredSegments]);
+  const orderedPanels = useMemo(() => orderedLayoutPanels(filter.paneProps.panels ?? EMPTY_PANELS, preferredSegments, panelEdits), [filter.paneProps.panels, preferredSegments, panelEdits]);
   const activeSurfaceCounts = useMemo(() => activeRoofPanelCounts(orderedPanels, displayedKw, si?.panelCapacityWatts ?? 0), [orderedPanels, displayedKw, si?.panelCapacityWatts]);
   const mapLat = results?.solarCenter?.lat ?? results?.center?.[1];
   const mapLon = results?.solarCenter?.lon ?? results?.center?.[0];
@@ -157,7 +166,7 @@ export default function AustinSolarOptions() {
         setBillMonths(null); setUseBill(false); setBillKey(key => key + 1); setPayer(""); setGoal(""); setLeasePercent(null);
       }
       if (!location) { changeType(type); setTypeMatched(!!detected); }
-      setAssessedAddress(fullAddress); setResults(data); setExcluded(new Set()); setPreferredSegments([]); setAddedRoofs([]); setBlockedAreas([]); setSizeOverride(null); setCostOverride(null); setStep(0);
+      setAssessedAddress(fullAddress); setResults(data); setExcluded(new Set()); setPreferredSegments([]); setPanelEdits(NO_PANEL_EDITS); setAddedRoofs([]); setBlockedAreas([]); setSizeOverride(null); setCostOverride(null); setStep(0);
     } catch (failure) {
       if (id === requestId.current) setError(failure instanceof Error ? failure.message : "Could not check that building. Please try again.");
     } finally { if (id === requestId.current) setLoading(false); }
@@ -178,7 +187,18 @@ export default function AustinSolarOptions() {
       setError(failure instanceof Error ? failure.message : "Could not add that roof. Please try again.");
     } finally { setAddingRoof(false); }
   };
+  const togglePanel = (key: string) => {
+    const watts = si?.panelCapacityWatts ?? 0;
+    if (!(watts > 0)) return;
+    const activeCount = Math.max(0, Math.round(displayedKw * 1000 / watts));
+    const { edits, delta } = togglePanelEdit(filter.paneProps.panels ?? EMPTY_PANELS, preferredSegments, activeCount, panelEdits, key);
+    setPanelEdits(edits);
+    setSizeOverride(Math.max(0, Math.round((displayedKw + delta * watts / 1000) * 1000) / 1000));
+  };
   const toggleSurface = (segment: number) => {
+    // A whole-surface choice replaces any single-panel edits made on that surface.
+    const segKeys = new Set((areaEligiblePanels ?? EMPTY_PANELS).filter(panel => panel.segmentIndex === segment).map(panelKey));
+    setPanelEdits(prev => hasPanelEdits(prev) ? { pinned: prev.pinned.filter(k => !segKeys.has(k)), removed: prev.removed.filter(k => !segKeys.has(k)) } : prev);
     const active = activeSurfaceCounts[segment] ?? 0;
     const available = surfacePanels.filter(panel => panel.segmentIndex === segment).length;
     setExcluded(previous => { const next = new Set(previous); if (active > 0) next.add(segment); else next.delete(segment); return next; });
@@ -235,7 +255,7 @@ export default function AustinSolarOptions() {
       </section>}
 
       {step === 3 && <section className="space-y-7">
-        {hasMap && <SatellitePane key={`layout-${assessedAddress}`} lat={mapLat} lon={mapLon} {...filter.paneProps} panels={filter.paneProps.panels ?? EMPTY_PANELS} inactivePanels={inactivePanels} preferredSegments={preferredSegments} panelHeightM={results?.panelDims?.h} panelWidthM={results?.panelDims?.w} segmentAzimuths={azimuths} segmentPitches={pitches} className="w-full h-[420px] md:h-[480px] overflow-hidden border-y border-border" fitKey={`${mapLat},${mapLon},${addedRoofs.length},${[...excluded].sort((a, b) => a - b).join("-")}`} onPickLocation={loading ? undefined : (lat, lng) => void assess({ lat, lng })} onAddRoof={loading ? undefined : handleAddRoof} addingRoof={addingRoof} blockedAreas={blockedAreas} onAddBlockedArea={(area) => { setBlockedAreas(prev => [...prev, area]); setSizeOverride(null); }} onClearBlockedAreas={() => { setBlockedAreas([]); setSizeOverride(null); }} onSegmentClick={toggleSurface} selectedPanelCount={si?.panelCapacityWatts && vos && sso ? Math.round((activeOption === "sso" ? sso : vos).recommendedKw * 1000 / si.panelCapacityWatts) : undefined} />}
+        {hasMap && <SatellitePane key={`layout-${assessedAddress}`} lat={mapLat} lon={mapLon} {...filter.paneProps} panels={filter.paneProps.panels ?? EMPTY_PANELS} inactivePanels={inactivePanels} preferredSegments={preferredSegments} panelHeightM={results?.panelDims?.h} panelWidthM={results?.panelDims?.w} segmentAzimuths={azimuths} segmentPitches={pitches} className="w-full h-[420px] md:h-[480px] overflow-hidden border-y border-border" fitKey={`${mapLat},${mapLon},${addedRoofs.length},${[...excluded].sort((a, b) => a - b).join("-")}`} onPickLocation={loading ? undefined : (lat, lng) => void assess({ lat, lng })} onAddRoof={loading ? undefined : handleAddRoof} addingRoof={addingRoof} blockedAreas={blockedAreas} onAddBlockedArea={(area) => { setBlockedAreas(prev => [...prev, area]); setSizeOverride(null); }} onClearBlockedAreas={() => { setBlockedAreas([]); setSizeOverride(null); }} onSegmentClick={toggleSurface} panelEdits={panelEdits} onPanelClick={si?.panelCapacityWatts && vos && sso ? togglePanel : undefined} selectedPanelCount={si?.panelCapacityWatts && vos && sso ? Math.round((activeOption === "sso" ? sso : vos).recommendedKw * 1000 / si.panelCapacityWatts) : undefined} />}
         {surfaces.length > 0 && <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs" aria-label="Roof surface color key">
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-primary" aria-hidden="true" />Green = included in system size and savings</span>

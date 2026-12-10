@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, type BlockedArea } from "./roof-layout-edits";
+import { activeRoofPanelCounts, orderedLayoutPanels, roofToggleSystemKw, filterBlockedPanels, mergeAddedRoof, togglePanelEdit, panelKey, NO_PANEL_EDITS, type BlockedArea, type PanelEdits } from "./roof-layout-edits";
 import type { SolarPanel } from "./solar-filters";
 
 const makePanel = (lat: number, lon: number, segmentIndex = 0): SolarPanel => ({
@@ -62,4 +62,54 @@ test("mergeAddedRoof offsets segment indices and skips duplicate panels from alr
   assert.equal(merged.azimuths[3], 270);
   assert.equal(merged.pitches[3], 8);
   assert.equal(merged.segmentAreas[3], 400);
+});
+// A 3 x 3 block of equally sunny panels, ~1 m apart.
+const grid = () => [0, 1, 2].flatMap(r => [0, 1, 2].map(c => makePanel(30.3 - r * 0.00001, -97.7 + c * 0.00001)));
+const activeKeys = (panels: SolarPanel[], count: number, edits: PanelEdits) =>
+  orderedLayoutPanels(panels, [], edits).slice(0, count).map(panelKey).sort();
+
+test("removing one panel takes out exactly that panel and keeps every other included panel", () => {
+  const panels = grid();
+  const before = activeKeys(panels, 5, NO_PANEL_EDITS);
+  const target = before[2];
+  const { edits, delta } = togglePanelEdit(panels, [], 5, NO_PANEL_EDITS, target);
+  assert.equal(delta, -1);
+  assert.deepEqual(activeKeys(panels, 4, edits), before.filter(k => k !== target));
+});
+
+test("adding one available panel includes exactly that panel and keeps every other included panel", () => {
+  const panels = grid();
+  const before = activeKeys(panels, 4, NO_PANEL_EDITS);
+  const target = panelKey(orderedLayoutPanels(panels)[8]); // last in the automatic order
+  const { edits, delta } = togglePanelEdit(panels, [], 4, NO_PANEL_EDITS, target);
+  assert.equal(delta, 1);
+  assert.deepEqual(activeKeys(panels, 5, edits), [...before, target].sort());
+});
+
+test("a removed panel can be put back, restoring the original layout", () => {
+  const panels = grid();
+  const before = activeKeys(panels, 5, NO_PANEL_EDITS);
+  const removed = togglePanelEdit(panels, [], 5, NO_PANEL_EDITS, before[0]);
+  const restored = togglePanelEdit(panels, [], 4, removed.edits, before[0]);
+  assert.equal(restored.delta, 1);
+  assert.deepEqual(activeKeys(panels, 5, restored.edits), before);
+});
+
+test("a hand-removed panel stays out when the system is sized up to the whole roof", () => {
+  const panels = grid();
+  const target = panelKey(panels[4]);
+  const { edits } = togglePanelEdit(panels, [], 9, NO_PANEL_EDITS, target);
+  const all = orderedLayoutPanels(panels, [], edits);
+  assert.equal(all.length, 8);
+  assert.ok(!all.some(p => panelKey(p) === target));
+});
+
+test("a hand-added panel that is removed again leaves the layout as it was", () => {
+  const panels = grid();
+  const before = activeKeys(panels, 4, NO_PANEL_EDITS);
+  const target = panelKey(orderedLayoutPanels(panels)[8]);
+  const added = togglePanelEdit(panels, [], 4, NO_PANEL_EDITS, target);
+  const undone = togglePanelEdit(panels, [], 5, added.edits, target);
+  assert.equal(undone.delta, -1);
+  assert.deepEqual(activeKeys(panels, 4, undone.edits), before);
 });

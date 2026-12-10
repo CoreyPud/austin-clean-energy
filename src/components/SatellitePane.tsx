@@ -6,7 +6,7 @@ import MapTokenLoader from "@/components/MapTokenLoader";
 // Defined in the filter lib (which must stay import-free so scripts can load it);
 // re-exported here since components already import the type from this module.
 import { panelTsrf, GOOGLE_PANEL_DIMS, type SolarPanel } from "@/lib/solar-filters";
-import { orderedLayoutPanels, type BlockedArea } from "@/lib/roof-layout-edits";
+import { orderedLayoutPanels, panelKey, NO_PANEL_EDITS, type BlockedArea, type PanelEdits } from "@/lib/roof-layout-edits";
 export type { SolarPanel };
 
 interface LatLon { lat: number; lon: number }
@@ -30,7 +30,7 @@ interface Props {
   fitKey?: string | number;
   /** When set, shows a "Wrong building?" control; clicking the map reports the picked roof. */
   onPickLocation?: (lat: number, lon: number) => void;
-  /** When set, shows an "Add more panels" control; clicking another roof adds its panels. */
+  /** When set, shows an "Add roof section" control; clicking another roof adds its panels. */
   onAddRoof?: (lat: number, lon: number) => void;
   addingRoof?: boolean;
   /** Geographic boxes blocked out by the user (e.g. nearby neighbor buildings). */
@@ -39,6 +39,10 @@ interface Props {
   onClearBlockedAreas?: () => void;
   /** When set, clicking a panel reports its roof surface (segment) so the page can toggle it. */
   onSegmentClick?: (segmentIndex: number) => void;
+  /** Hand-added and hand-removed panels; removed ones draw yellow like a deselected surface. */
+  panelEdits?: PanelEdits;
+  /** When set, shows an "Edit single panels" control; clicking a panel reports its key. */
+  onPanelClick?: (key: string) => void;
 }
 
 const PANEL_OPACITY = 0.9;
@@ -100,12 +104,18 @@ interface MapProps extends Omit<Props, "className" | "onPickLocation"> {
   onMapClick?: (lat: number, lon: number) => void;
   blockingMode?: boolean;
   onBoxDrawn?: (area: BlockedArea) => void;
+  /** True while the single-panel tool is on: panel clicks report the panel, not its surface. */
+  panelMode?: boolean;
 }
 
 function SatelliteMap({
   lat, lon, panels, inactivePanels = EMPTY_PANELS, walkwayPanels, debugHoles, edgeSegments, panelHeightM = GOOGLE_PANEL_DIMS.h, panelWidthM = GOOGLE_PANEL_DIMS.w,
-  segmentAzimuths = EMPTY_SEGMENTS, segmentPitches = EMPTY_SEGMENTS, blockedAreas = EMPTY_BLOCKED, preferredSegments = EMPTY_PREFERRED, panelsVisible, selectedPanelCount, fitKey, onMapClick, onSegmentClick, blockingMode, onBoxDrawn,
+  segmentAzimuths = EMPTY_SEGMENTS, segmentPitches = EMPTY_SEGMENTS, blockedAreas = EMPTY_BLOCKED, preferredSegments = EMPTY_PREFERRED, panelsVisible, selectedPanelCount, fitKey, onMapClick, onSegmentClick, blockingMode, onBoxDrawn, panelEdits = NO_PANEL_EDITS, onPanelClick, panelMode,
 }: MapProps) {
+  const panelClickRef = useRef(onPanelClick);
+  panelClickRef.current = onPanelClick;
+  const panelModeRef = useRef(false);
+  panelModeRef.current = !!panelMode && !!onPanelClick;
   const segmentClickRef = useRef(onSegmentClick);
   segmentClickRef.current = onSegmentClick;
   const selectedCountRef = useRef(selectedPanelCount);
@@ -254,7 +264,7 @@ function SatelliteMap({
 
     // Share selection order with the roof buttons so colors and DC sizing agree.
     const ranks = new Map<SolarPanel, number>();
-    orderedLayoutPanels(panels, preferredSegments).forEach((panel, rank) => ranks.set(panel, rank));
+    orderedLayoutPanels(panels, preferredSegments, panelEdits).forEach((panel, rank) => ranks.set(panel, rank));
 
     const geojson: GeoJSON.FeatureCollection = {
       type: "FeatureCollection",
@@ -266,7 +276,8 @@ function SatelliteMap({
         return {
           type: "Feature",
           geometry: { type: "Polygon", coordinates: [[...coords, coords[0]]] },
-          properties: { id: i, tsrf, rank: ranks.get(p) ?? -1, seg: p.segmentIndex, active: i >= inactivePanels.length },
+          // A layout panel with no rank was removed by hand: draw it with the deselected ones.
+          properties: { id: i, tsrf, rank: ranks.get(p) ?? -1, seg: p.segmentIndex, key: panelKey(p), active: i >= inactivePanels.length && ranks.has(p) },
         };
       }),
     };
@@ -449,11 +460,20 @@ function SatelliteMap({
             const available = feature?.active === false || (selectedCountRef.current != null && feature?.rank >= selectedCountRef.current);
             const action = available ? "include" : "remove";
             popupRef.current?.setLngLat(e.lngLat)
-              .setHTML(`<strong style="font-size:13px">${Math.round(tsrf * 100)}% of optimal</strong>${segmentClickRef.current ? `<br/><span style="font-size:11px">Click to ${action} this roof surface</span>` : ''}`)
+              .setHTML(`<strong style="font-size:13px">${Math.round(tsrf * 100)}% of optimal</strong>${panelModeRef.current ? `<br/><span style="font-size:11px">Click to ${available ? "add" : "remove"} this panel</span>` : segmentClickRef.current ? `<br/><span style="font-size:11px">Click to ${action} this roof surface</span>` : ''}`)
               .addTo(map);
           });
           map.on("click", layerId, (e) => {
             if (pickingRef.current) return;
+            // Both fill layers can report the same click where surfaces overlap; act once.
+            if ((e.originalEvent as any)._panelHandled) return;
+            (e.originalEvent as any)._panelHandled = true;
+            if (panelModeRef.current) {
+              const key = e.features?.[0]?.properties?.key;
+              popupRef.current?.remove();
+              if (key) panelClickRef.current?.(String(key));
+              return;
+            }
             const seg = e.features?.[0]?.properties?.seg;
             if (seg == null || !segmentClickRef.current) return;
             popupRef.current?.remove();
@@ -473,7 +493,7 @@ function SatelliteMap({
     };
 
     runWhenReady(addLayers);
-  }, [panels, inactivePanels, walkwayPanels, debugHoles, edgeSegments, panelHeightM, panelWidthM, segmentAzimuths, preferredSegments]);
+  }, [panels, inactivePanels, walkwayPanels, debugHoles, edgeSegments, panelHeightM, panelWidthM, segmentAzimuths, preferredSegments, panelEdits]);
 
   // Selected-count changes (e.g. a system-size slider) only move the color threshold,
   // so update the paint expression in place rather than rebuilding the overlay.
@@ -633,12 +653,12 @@ export default function SatellitePane({
   className = "w-full h-64 rounded-lg overflow-hidden border border-border",
   panels, inactivePanels, walkwayPanels, debugHoles, edgeSegments, panelHeightM, panelWidthM,
   segmentAzimuths, segmentPitches, selectedPanelCount, preferredSegments, fitKey, onPickLocation, onAddRoof, addingRoof,
-  blockedAreas, onAddBlockedArea, onClearBlockedAreas, onSegmentClick,
+  blockedAreas, onAddBlockedArea, onClearBlockedAreas, onSegmentClick, panelEdits, onPanelClick,
 }: Props) {
   const [panelsVisible, setPanelsVisible] = useState(true);
-  const [toolMode, setToolMode] = useState<"idle" | "pick" | "add-roof" | "block-area">("idle");
-  const toggleTool = (next: "pick" | "add-roof" | "block-area") => setToolMode((cur) => (cur === next ? "idle" : next));
-  const hasToolbar = Boolean(onPickLocation || onAddRoof || onAddBlockedArea || (blockedAreas?.length && onClearBlockedAreas));
+  const [toolMode, setToolMode] = useState<"idle" | "pick" | "add-roof" | "block-area" | "single-panel">("idle");
+  const toggleTool = (next: "pick" | "add-roof" | "block-area" | "single-panel") => setToolMode((cur) => (cur === next ? "idle" : next));
+  const hasToolbar = Boolean(onPickLocation || onAddRoof || onPanelClick || onAddBlockedArea || (blockedAreas?.length && onClearBlockedAreas));
 
   return (
     <div className={`${className} relative`}>
@@ -653,6 +673,7 @@ export default function SatellitePane({
           panelsVisible={panelsVisible} selectedPanelCount={selectedPanelCount} preferredSegments={preferredSegments}
           fitKey={fitKey}
           onSegmentClick={onSegmentClick}
+          panelEdits={panelEdits} onPanelClick={onPanelClick} panelMode={toolMode === "single-panel"}
           blockingMode={toolMode === "block-area" && !!onAddBlockedArea}
           onBoxDrawn={onAddBlockedArea ? (area) => { setToolMode("idle"); onAddBlockedArea(area); } : undefined}
           onMapClick={
@@ -677,7 +698,21 @@ export default function SatellitePane({
                   : "bg-background/90 text-foreground border-border hover:bg-background"
               }`}
             >
-              {addingRoof ? "Adding roof…" : toolMode === "add-roof" ? "Cancel" : "Add more panels"}
+              {addingRoof ? "Adding roof…" : toolMode === "add-roof" ? "Cancel" : "Add roof section"}
+            </button>
+          ) : null}
+          {onPanelClick && (panels?.length || inactivePanels?.length) ? (
+            <button
+              type="button"
+              aria-pressed={toolMode === "single-panel"}
+              onClick={() => toggleTool("single-panel")}
+              className={`pointer-events-auto rounded-full px-3 py-1.5 text-xs font-medium shadow border transition-colors ${
+                toolMode === "single-panel"
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-background/90 text-foreground border-border hover:bg-background"
+              }`}
+            >
+              {toolMode === "single-panel" ? "Done editing panels" : "Edit single panels"}
             </button>
           ) : null}
           {onAddBlockedArea ? (
@@ -721,7 +756,11 @@ export default function SatellitePane({
             </span>
           ) : toolMode === "add-roof" ? (
             <span className="rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground shadow">
-              Click another roof on the map to add panels there
+              Click a roof section on the map to lay out panels there
+            </span>
+          ) : toolMode === "single-panel" ? (
+            <span className="rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground shadow">
+              Click any panel to add or remove just that one
             </span>
           ) : toolMode === "block-area" ? (
             <span className="rounded-full bg-destructive px-3 py-1.5 text-xs text-destructive-foreground shadow">
