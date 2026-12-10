@@ -10,6 +10,7 @@ import {
   Network,
   Trophy,
   MessageSquare,
+  Users,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
@@ -379,6 +380,15 @@ const AustinAtGlance = () => {
               </span>
             </div>
           ),
+        },
+        {
+          key: "people-with-power",
+          to: "/people-with-power",
+          title: "People With Power",
+          description:
+            "Biographies of the leaders who ran Austin Energy, and which power plant contracts and shutdowns happened on each one's watch.",
+          cta: "Meet the Leaders",
+          preview: <CouncilIconPreview icon={Users} className="h-[226px]" />,
         },
         {
           key: "energy-timeline",

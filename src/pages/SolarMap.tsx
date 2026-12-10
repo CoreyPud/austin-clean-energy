@@ -15,9 +15,9 @@ const SolarMap = () => {
       {/* Header */}
       <header className="border-b border-border bg-card px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate("/")}>
+          <Button variant="ghost" size="sm" onClick={() => navigate("/austin-at-a-glance")}>
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Home
+            Austin at a Glance
           </Button>
           <div className="h-5 w-px bg-border" />
           <h1 className="text-lg font-semibold text-foreground">Austin's 2035 Zero Emissions Energy Simulator</h1>

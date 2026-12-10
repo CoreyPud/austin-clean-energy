@@ -134,13 +134,13 @@ export default function CouncilDecisions() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Climate & energy decisions"
         subtitle="Every council climate and energy decision, from the meeting minutes — with its outcome, result, and vote. Executive-session decisions are included and flagged."
       />
       <div className="min-h-screen bg-background">
       <div className="max-w-5xl mx-auto px-4 py-10 space-y-8">
-        <Link to="/" className="text-xs text-muted-foreground hover:text-foreground">← Back to Home</Link>
+        <Link to="/austin-at-a-glance" className="text-xs text-muted-foreground hover:text-foreground">← Back to Austin at a Glance</Link>
 
         {data && (
           <p className="text-xs text-muted-foreground -mt-4">

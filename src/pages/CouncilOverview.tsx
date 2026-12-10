@@ -95,7 +95,7 @@ export default function CouncilOverview() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Who really influences Austin City Council on climate"
         subtitle="The council decides climate policy by near-total consensus — so the story isn't how any one member votes, it's who funds and lobbies them. Real estate and development dominate both; energy and climate interests barely register."
       />

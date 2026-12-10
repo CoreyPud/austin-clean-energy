@@ -11,7 +11,7 @@ export default function CaseForAustinEnergyPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="The Case for Austin Energy"
         subtitle="How Austin's public utility compares with Texas's deregulated markets."
       />

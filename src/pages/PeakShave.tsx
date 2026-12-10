@@ -18,7 +18,7 @@ export default function PeakShavePage() {
   }, [h]);
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Peak Shave Calculator"
         subtitle="See how a battery can lower your building's peak demand and demand charges."
       />

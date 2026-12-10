@@ -526,7 +526,7 @@ const CityOverview = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Austin's Solar Progress"
         subtitle="Real-time insights into our city's solar adoption and path to net-zero emissions."
         contentClassName="max-w-5xl mx-auto px-4"

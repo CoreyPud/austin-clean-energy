@@ -80,7 +80,7 @@ const EVProgress = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Austin EV Progress"
         subtitle={`Austin has ${s.evCount.toLocaleString()} registered electric vehicles in Travis County as of March 2026. This page tracks what those registered EVs mean for CO₂ emissions, electricity spending, and air quality.`}
       />

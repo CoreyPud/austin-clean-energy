@@ -11,7 +11,7 @@ export default function PricingPressurePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Load Zone Pricing Pressure"
         subtitle="Explore Austin Energy's pricing history and how future load growth could affect it."
       />

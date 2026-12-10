@@ -347,7 +347,7 @@ const PowerMoney = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Power Money"
         subtitle="What Austin Energy customers spend on each fuel source, every year since 2001 — fuel, plant O&M and capital, and system costs, layer by layer. Still not identical to your bill."
       />

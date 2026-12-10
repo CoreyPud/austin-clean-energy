@@ -109,7 +109,7 @@ export default function CouncilMemberDetail() {
       <div className="max-w-4xl mx-auto px-4 py-10 space-y-8">
         <div>
           <div className="flex items-center gap-3">
-            <Link to="/" className="text-xs text-muted-foreground hover:text-foreground">← Back to Home</Link>
+            <Link to="/austin-at-a-glance" className="text-xs text-muted-foreground hover:text-foreground">← Back to Austin at a Glance</Link>
             <Link to="/council-members" className="text-xs text-muted-foreground hover:text-foreground">All council members</Link>
           </div>
           <h1 className="text-3xl font-bold tracking-tight mt-2">{member.name}</h1>

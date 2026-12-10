@@ -11,7 +11,7 @@ export default function SecretVoteCoursePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="The Grid Primer"
         subtitle="A short course on the Texas grid, electricity prices, and Austin's energy decisions."
       />

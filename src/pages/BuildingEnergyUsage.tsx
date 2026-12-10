@@ -170,11 +170,11 @@ const BuildingEnergyUsage = () => {
         {/* Header */}
         <div className="space-y-3">
           <Link
-            to="/"
+            to="/austin-at-a-glance"
             className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Home
+            Back to Austin at a Glance
           </Link>
           <div className="text-xs font-semibold uppercase tracking-wider text-primary">
             Austin at a Glance

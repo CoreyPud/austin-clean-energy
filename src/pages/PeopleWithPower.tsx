@@ -68,7 +68,7 @@ const PeopleWithPower = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="People With Power"
         subtitle="Every plant Austin Energy signed up for — and every one it shut down — happened on somebody's watch. This page lines up the utility's leadership with those decisions, from the 1950s gas plants to the 2026 vote for new gas peakers, and says plainly where the public record runs out."
         contentClassName="max-w-6xl mx-auto px-4"

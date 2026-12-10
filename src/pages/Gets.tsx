@@ -10,7 +10,7 @@ export default function GetsPage() {
   });
   return (
     <>
-      <PageHeader title="GETs vs. Peaker" subtitle="Can grid-enhancing technologies do the job of a new gas peaker?" />
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance" title="GETs vs. Peaker" subtitle="Can grid-enhancing technologies do the job of a new gas peaker?" />
       <GetsVsPeakerView />
     </>
   );

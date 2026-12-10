@@ -26,7 +26,7 @@ const EnergyTimeline = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Energy Timeline"
         subtitle="Four decades of programs, resource plans, contracts, retirements, and public decisions."
       />

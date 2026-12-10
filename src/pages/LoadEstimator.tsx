@@ -11,7 +11,7 @@ export default function LoadEstimatorPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Load Growth Estimator"
         subtitle="Build a scenario for how housing, data centers, industry, and electric vehicles could change peak demand."
       />

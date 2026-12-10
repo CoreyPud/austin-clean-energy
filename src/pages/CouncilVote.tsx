@@ -317,7 +317,7 @@ export default function CouncilVote({ admin = false }: { admin?: boolean }) {
   return (
     <>
       {!admin && (
-        <PageHeader
+        <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
           title="Vote on climate & energy items"
           subtitle="View recent and upcoming items the Austin City Council is voting on, and share your opinion. After you vote on each item, you can view how others have voted."
         />

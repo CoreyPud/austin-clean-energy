@@ -153,7 +153,7 @@ export default function DemandDistribution() {
 
   return (
     <>
-      <PageHeader title="Demand Distribution"
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance" title="Demand Distribution"
         subtitle="Where Austin's electricity demand sits. Zoomed out, squares add up all demand in each half-kilometer; zoom in to see each building, sized by load and colored by type." />
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-4">
         <div className="flex flex-wrap gap-2 items-center">

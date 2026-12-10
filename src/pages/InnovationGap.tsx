@@ -11,7 +11,7 @@ export default function InnovationGapPage() {
 
   return (
     <>
-      <PageHeader title={intro.title} subtitle={intro.dek} backTo="/austin-at-a-glance" backLabel="Back to Resources" />
+      <PageHeader title={intro.title} subtitle={intro.dek} backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance" />
       <InnovationGapView />
     </>
   );

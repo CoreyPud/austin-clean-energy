@@ -11,7 +11,7 @@ export default function NonprofitSolarLenderPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Non-Profit Solar Bridge Loan Calculator"
         subtitle="Model how a bridge loan, the Austin Energy rebate, and IRS Direct Pay combine to fund a non-profit solar project over 25 years."
       />

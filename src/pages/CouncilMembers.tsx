@@ -43,7 +43,7 @@ export default function CouncilMembers() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader backTo="/austin-at-a-glance" backLabel="Back to Austin at a Glance"
         title="Who funds your council"
         subtitle={
           <>
