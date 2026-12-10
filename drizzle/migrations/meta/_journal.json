@@ -162,6 +162,13 @@
       "when": 1796043859444,
       "tag": "0022_add_property_playlists",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796917791921,
+      "tag": "0023_create_clean_calendar_events",
+      "breakpoints": true
     }
   ]
 }

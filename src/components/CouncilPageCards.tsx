@@ -1,10 +1,10 @@
-import { Landmark, Users, FileText, Vote as VoteIcon, Lightbulb, type LucideIcon } from "lucide-react";
+import { Landmark, Users, FileText, Vote as VoteIcon, Lightbulb, CalendarDays, type LucideIcon } from "lucide-react";
 import FeatureCard from "@/components/FeatureCard";
 
 // Replaces the old CouncilNav tab/cross-link row: instead of a persistent sub-nav,
 // each council accountability page links to the other three as cards at the bottom,
 // matching how every other section of the site cross-links (see AustinAtGlance, Index).
-type PageKey = "overview" | "members" | "decisions" | "vote" | "canvas";
+type PageKey = "overview" | "members" | "decisions" | "vote" | "canvas" | "calendar";
 
 // Exported so other pages that list council tools (Austin at a Glance) use the same titles,
 // descriptions, and icons instead of their own copies.
@@ -43,6 +43,13 @@ export const PAGES: Record<PageKey, { to: string; title: string; description: st
     description: "Share your own clean energy ideas, add supporting resources, vote, and join the discussion.",
     cta: "Explore community ideas",
     icon: Lightbulb,
+  },
+  calendar: {
+    to: "/austin-clean-energy-calendar",
+    title: "Clean Calendar",
+    description: "Clean energy meetings, deadlines and campaigns in week, month and Gantt views.",
+    cta: "Open the calendar",
+    icon: CalendarDays,
   },
 };
 

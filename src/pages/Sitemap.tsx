@@ -256,6 +256,12 @@ const publicPages = [
     icon: CalendarDays,
   },
   {
+    path: "/austin-clean-energy-calendar",
+    title: "Clean Calendar",
+    description: "Community calendar of Austin clean energy meetings, deadlines, workshops and campaigns.",
+    icon: CalendarDays,
+  },
+  {
     path: "/clean-energy-ideas-actions",
     title: "Clean Canvas",
     description: "Community clean energy ideas with supporting resources, voting, and discussion.",

@@ -156,6 +156,58 @@ export type Database = {
         }
         Relationships: []
       }
+      clean_calendar_events: {
+        Row: {
+          all_day: boolean
+          author_id: string
+          author_name: string
+          category: string
+          created_at: string
+          description: string
+          ends_at: string
+          id: string
+          link: string
+          location: string
+          starts_at: string
+          title: string
+          updated_at: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          all_day?: boolean
+          author_id?: string
+          author_name?: string
+          category?: string
+          created_at?: string
+          description?: string
+          ends_at: string
+          id?: string
+          link?: string
+          location?: string
+          starts_at: string
+          title: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          all_day?: boolean
+          author_id?: string
+          author_name?: string
+          category?: string
+          created_at?: string
+          description?: string
+          ends_at?: string
+          id?: string
+          link?: string
+          location?: string
+          starts_at?: string
+          title?: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
       clean_canvas_comments: {
         Row: {
           author_id: string

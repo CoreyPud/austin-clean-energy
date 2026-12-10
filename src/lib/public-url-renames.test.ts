@@ -7,7 +7,7 @@ test("ATB Options uses the requested clean energy technology database URL", () =
 });
 
 test("all legacy public links redirect to their replacement with parameters and anchors intact", () => {
-  assert.equal(Object.keys(PUBLIC_URL_RENAMES).length, 17);
+  assert.equal(Object.keys(PUBLIC_URL_RENAMES).length, 18);
   for (const [oldPath, newPath] of Object.entries(PUBLIC_URL_RENAMES)) {
     assert.equal(renamedPublicUrl(oldPath, "?year=2030", "#sources"), `${newPath}?year=2030#sources`);
     assert.equal(renamedPublicUrl(`${oldPath}/`, "?year=2030", "#sources"), `${newPath}?year=2030#sources`);
