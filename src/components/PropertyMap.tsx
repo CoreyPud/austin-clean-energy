@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import mapboxgl from "mapbox-gl";
+import { createMap } from "@/components/safe-mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { TYPE_COLOR } from "@/lib/property-solar";
 
@@ -143,13 +144,14 @@ export function PropertyMap({ properties, gasPlants, proposedSites, siteCounts, 
     if (!token) return;
 
     mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({
+    const map = createMap({
       container: containerRef.current,
       style: "mapbox://styles/mapbox/light-v11",
       center: [-97.74, 30.27],
       zoom: 10,
       cooperativeGestures: true,
     });
+    if (!map) return;
     mapRef.current = map;
     popupRef.current = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, maxWidth: "240px" });
 

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
+import { createMap } from "@/components/safe-mapbox";
 import MapTokenLoader from "@/components/MapTokenLoader";
 
 // Defined in the filter lib (which must stay import-free so scripts can load it);
@@ -141,12 +142,13 @@ function SatelliteMap({
     const token = (window as any).MAPBOX_TOKEN;
     if (!token) return;
     mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({
+    const map = createMap({
       container: containerRef.current,
       style: "mapbox://styles/mapbox/satellite-streets-v12",
       center: [lon, lat],
       zoom: 18,
     });
+    if (!map) return;
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
     mapRef.current = map;
     map.once("load", () => { styleLoadedRef.current = true; });

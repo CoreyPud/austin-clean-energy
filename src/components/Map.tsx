@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import mapboxgl from 'mapbox-gl';
+import { createMap } from "@/components/safe-mapbox";
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 const DISTRICT_LAYER_IDS = ['council-districts-fill', 'council-districts-line', 'council-districts-label'];
@@ -175,13 +176,14 @@ const Map = ({ center = [-97.7431, 30.2672], zoom = 10, markers = [], clusterPoi
 
     mapboxgl.accessToken = mapboxToken;
     
-    map.current = new mapboxgl.Map({
+    map.current = createMap({
       container: mapContainer.current,
       style: 'mapbox://styles/mapbox/light-v11',
       center,
       zoom,
       cooperativeGestures,
     });
+    if (!map.current) return;
 
     map.current.addControl(
       new mapboxgl.NavigationControl({

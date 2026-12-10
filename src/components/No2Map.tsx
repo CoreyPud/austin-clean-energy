@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
+import { createMap } from "@/components/safe-mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 
 const SOUTH = 25.5, NORTH = 36.7, WEST = -106.8, EAST = -93.4;
@@ -129,13 +130,14 @@ export function No2Map({ monthKey, plants, aeOnly, aePct, plantGen, height = 540
     if (!token) return;
     mapboxgl.accessToken = token;
 
-    const map = new mapboxgl.Map({
+    const map = createMap({
       container: containerRef.current,
       style: "mapbox://styles/mapbox/light-v11",
       cooperativeGestures: true,
       bounds: [[WEST, SOUTH], [EAST, NORTH]],
       fitBoundsOptions: { padding: 8 },
     });
+    if (!map) return;
 
     map.addControl(new mapboxgl.NavigationControl(), "top-left");
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
+import { createMap } from "@/components/safe-mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -114,13 +115,14 @@ const EVStationMap = ({ stations, selectedYear, minYear, onYearChange, visibleCo
     if (!token) return;
 
     mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({
+    const map = createMap({
       container: containerRef.current,
       style:     "mapbox://styles/mapbox/light-v11",
       center:    [-97.7431, 30.2672],
       zoom:       10,
       cooperativeGestures: true,
     });
+    if (!map) return;
 
     map.addControl(new mapboxgl.NavigationControl(), "top-right");
 

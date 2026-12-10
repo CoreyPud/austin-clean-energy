@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
+import { createMap } from "@/components/safe-mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 import PageHeader from "@/components/PageHeader";
 import MapTokenLoader from "@/components/MapTokenLoader";
@@ -40,10 +41,11 @@ function DemandMap({ source, types, minYear, minKw, onStatus }: {
 
   useEffect(() => {
     mapboxgl.accessToken = (window as any).MAPBOX_TOKEN;
-    const m = new mapboxgl.Map({
+    const m = createMap({
       container: el.current!, style: "mapbox://styles/mapbox/light-v11",
       center: [-97.74, 30.29], zoom: 10.2,
     });
+    if (!m) return;
     map.current = m;
     m.addControl(new mapboxgl.NavigationControl(), "top-right");
     m.on("load", () => {
