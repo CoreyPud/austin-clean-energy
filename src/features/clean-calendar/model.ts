@@ -141,6 +141,8 @@ export function formatEventWhen(event: CalendarEvent): string {
   const start = new Date(event.starts_at), end = new Date(event.ends_at);
   const sameDay = differenceInCalendarDays(end, start) === 0;
   if (event.all_day) return sameDay ? `${format(start, "EEE, MMM d, yyyy")} · All day` : `${format(start, "MMM d")} – ${format(end, "MMM d, yyyy")}`;
+  // A timed event with no published end time is stored with end = start; show the start only.
+  if (end.getTime() === start.getTime()) return `${format(start, "EEE, MMM d, yyyy")} · Starts ${format(start, "h:mm a")}`;
   if (sameDay) return `${format(start, "EEE, MMM d, yyyy")} · ${format(start, "h:mm a")} – ${format(end, "h:mm a")}`;
   return `${format(start, "MMM d, h:mm a")} – ${format(end, "MMM d, yyyy, h:mm a")}`;
 }
