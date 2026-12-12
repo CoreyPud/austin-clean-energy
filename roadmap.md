@@ -1,3 +1,3 @@
-- [x] Verify and aggregate published Austin typical-year monthly weather.
-- [x] Rename combined tab Detailed Solar and clarify sources and limitations.
-- [x] Check saved-input migration, monthly totals, and the running page.
+- [x] Save per-property panel, roof-section, added-roof and blocked-area choices.
+- [x] Restore choices after fresh-property resets, preserving older saves.
+- [x] Verify save/reopen and shared layouts in the running app, and run regression tests.

@@ -1,1 +1,2 @@
 - Every page with a tile on Austin at a Glance sets its back link to /austin-at-a-glance (PageHeader backTo or its own link) — the PageHeader default is the homepage.
+- PropertyAssessment stores versioned roofLayout choices in calculator_state through saved-roof-layout.ts and restores them in the first staged pass after assessmentRun resets, before the saved size — prevents reopened and shared layouts from losing panel identities.

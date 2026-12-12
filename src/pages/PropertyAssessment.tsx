@@ -27,6 +27,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/PageHeader";
 import { readAssessmentCache, writeAssessmentCache } from "@/lib/assessment-cache";
+import { saveRoofLayout, restoreRoofLayout } from "@/lib/saved-roof-layout";
 import AccountAuthButton from "@/components/AccountAuthButton";
 import LifestyleAssessmentForm, { LifestyleData } from "@/components/LifestyleAssessmentForm";
 import NeighborhoodSnapshot from "@/components/assessment/NeighborhoodSnapshot";
@@ -659,6 +660,7 @@ const PropertyAssessment = () => {
           calculator_state: {
             monthlyBill, uploadedKwh, uploadedBillData, billParseSummary, billViewMode,
             costPerW, omPerKwYear, systemKw, billingMode, financeMode, loanTermYears, loanRate, federalOptions,
+            roofLayout: saveRoofLayout({ panelEdits, excludedSegments, preferredSegments, addedRoofs, blockedAreas }),
           },
         }
       : null;
@@ -690,6 +692,13 @@ const PropertyAssessment = () => {
     const s = pendingRestore.current;
     if (!s || restoreStep === 0 || needsResize) return;
     if (restoreStep === 1) {
+      // Restore after assessmentRun clears the previous property, before applying its size.
+      const layout = restoreRoofLayout(s.roofLayout);
+      setAddedRoofs(layout.addedRoofs);
+      setBlockedAreas(layout.blockedAreas);
+      setExcludedSegments(layout.excludedSegments);
+      setPreferredSegments(layout.preferredSegments);
+      setPanelEdits(layout.panelEdits);
       setMonthlyBill(s.monthlyBill ?? 150);
       setUploadedKwh(s.uploadedKwh ?? null);
       setUploadedBillData(s.uploadedBillData ?? null);
