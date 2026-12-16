@@ -1,0 +1,1 @@
+- /austin-permit-kpi is unlisted and noindex; its comments are sign-in-free, insert/read only and validated by trigger — open collaboration without letting anyone alter others' comments. Item ids are spreadsheet row numbers so threads survive text edits.

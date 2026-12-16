@@ -1,0 +1,344 @@
+{
+ "sections": [
+  {
+   "title": "Process effeciency metrics",
+   "items": [
+    {
+     "id": "row-6",
+     "kpi": "Apply to issued",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "ASD",
+     "who": "",
+     "questions": "",
+     "externalSource": "AustinCleanEnergy.net"
+    },
+    {
+     "id": "row-7",
+     "kpi": "Issued to completed",
+     "notes": "Megan has this: final/completed minus issued date",
+     "alreadyMeasured": "yes",
+     "source": "ASD",
+     "who": "Megan",
+     "questions": "",
+     "externalSource": "AustinCleanEnergy.net"
+    },
+    {
+     "id": "row-8",
+     "kpi": "Applied to completed",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "ASD",
+     "who": "",
+     "questions": "",
+     "externalSource": "AustinCleanEnergy.net"
+    },
+    {
+     "id": "row-9",
+     "kpi": "Expectation vs Actual",
+     "notes": "Megan can share data AE has",
+     "alreadyMeasured": "yes",
+     "source": "ASD, AE",
+     "who": "Megan",
+     "questions": "What is this relating to? is that the AE numbers or the ASD or both",
+     "externalSource": ""
+    },
+    {
+     "id": "row-10",
+     "kpi": "PR in date, Aux Review completion",
+     "notes": "",
+     "alreadyMeasured": "yes",
+     "source": "",
+     "who": "Megan",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-11",
+     "kpi": "Applied to rebated",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE-CES",
+     "who": "Valerie",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-13",
+     "kpi": "Response time to inquiries - CES",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE- CES",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-14",
+     "kpi": "Compared to other utilities",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "Rapheal, SolarApp+",
+     "who": "Rapheal",
+     "questions": "Can AE or ASD also source this data?",
+     "externalSource": ""
+    },
+    {
+     "id": "row-15",
+     "kpi": "Number of city staff involved per project",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "A single point of contact may be a better UX but not a more efficient system",
+     "externalSource": ""
+    },
+    {
+     "id": "row-16",
+     "kpi": "City staff hours per project",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "Megan has a baseline for expected hours",
+     "questions": "This is likely already known because they do a cost of service analysis to know what to charge?",
+     "externalSource": ""
+    }
+   ]
+  },
+  {
+   "title": "Data and Communications",
+   "items": [
+    {
+     "id": "row-19",
+     "kpi": "Number of routine communications to get the job done: Happy Path",
+     "notes": "",
+     "alreadyMeasured": "yes",
+     "source": "AE, ASD",
+     "who": "Megan",
+     "questions": "This should be fixed by the process",
+     "externalSource": ""
+    },
+    {
+     "id": "row-20",
+     "kpi": "What is the average communications to get the job done",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-21",
+     "kpi": "Number of non-routine communications to get the job done",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "This will vary by job",
+     "externalSource": ""
+    },
+    {
+     "id": "row-22",
+     "kpi": "Number of data platforms used: EECP, AB+C, Webform, email, phone, chat",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-23",
+     "kpi": "Data errors per project: number of times incorrect data was submitted",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "EECP, AB&C, Amanda",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-24",
+     "kpi": "Data errors per project: incomplete data at the end of project",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-25",
+     "kpi": "Empty or incorrect data in AE or ASD reporting",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "",
+     "who": "",
+     "questions": "Example could be 0 in one of the fields, or less than 10 days from applied to completed",
+     "externalSource": ""
+    }
+   ]
+  },
+  {
+   "title": "Money",
+   "items": [
+    {
+     "id": "row-28",
+     "kpi": "City's cost per solar project",
+     "notes": "Differentiate residential from commercial",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-29",
+     "kpi": "Cost for permit, rebate, and inspection management for AE, ASD, and Contractor",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-30",
+     "kpi": "$/W installed price that the customer pays: residential/commercial",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    }
+   ]
+  },
+  {
+   "title": "Other",
+   "items": [
+    {
+     "id": "row-33",
+     "kpi": "Increased ratepayer satisfaction",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-34",
+     "kpi": "Increased contractor satisfaction",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-35",
+     "kpi": "Number of installs that get rebates",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-36",
+     "kpi": "How many solar applications need electrical upgrades, meters, other equipment, in order to get installed? What was it that needed to be upgraded?",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, AB+C",
+     "who": "",
+     "questions": "Could this be in the ABC portal? based on permit data?",
+     "externalSource": ""
+    },
+    {
+     "id": "row-37",
+     "kpi": "% of successful first final inspections",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-38",
+     "kpi": "Number of installs with 100% contractor electrical compliance to AE and ASD processes",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "In other words, can we get the install more correct the first time,",
+     "externalSource": ""
+    },
+    {
+     "id": "row-39",
+     "kpi": "Number of approved contractors",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "This is partly a function of how hard or easy it is to install solar in Austin",
+     "externalSource": ""
+    },
+    {
+     "id": "row-40",
+     "kpi": "Austin's repuation for solar projects",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "? Surveys to the solar installer industry",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-41",
+     "kpi": "Number of MW installed per Fiscal year, can we get to 23MW per year to get to 405MW goal",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    },
+    {
+     "id": "row-42",
+     "kpi": "Timeline to get an answer, instead of a maybe, or submit papwork to get answer",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE, ASD",
+     "who": "",
+     "questions": "Maybe it is a decision by committee, that's why they ask for more detail",
+     "externalSource": ""
+    },
+    {
+     "id": "row-43",
+     "kpi": "Number of amendments to the NEC for solar, required by Austin Energy as outlined in the design criteria",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "How many are there and how impactful are they? in terms of time and cost?",
+     "externalSource": ""
+    },
+    {
+     "id": "row-44",
+     "kpi": "Number of amendments to the NEC for building",
+     "notes": "",
+     "alreadyMeasured": "",
+     "source": "AE",
+     "who": "",
+     "questions": "",
+     "externalSource": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1241,6 +1241,34 @@ export type Database = {
         }
         Relationships: []
       }
+      permit_kpi_comments: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          item_id: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          body: string
+          created_at?: string
+          id?: string
+          item_id: string
+          visible?: boolean
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          item_id?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
       pir_installations: {
         Row: {
           address: string
