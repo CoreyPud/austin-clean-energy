@@ -1241,6 +1241,112 @@ export type Database = {
         }
         Relationships: []
       }
+      marketplace_inquiries: {
+        Row: {
+          buyer_email: string
+          buyer_id: string
+          buyer_name: string
+          buyer_phone: string
+          created_at: string
+          id: string
+          install_notes: string
+          listing_id: string
+          message: string
+          notified_at: string | null
+          seller_id: string
+          wants_install_help: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_email: string
+          buyer_id: string
+          buyer_name: string
+          buyer_phone?: string
+          created_at?: string
+          id?: string
+          install_notes?: string
+          listing_id: string
+          message: string
+          notified_at?: string | null
+          seller_id: string
+          wants_install_help?: boolean
+        }
+        Update: {
+          buyer_email?: string
+          buyer_id?: string
+          buyer_name?: string
+          buyer_phone?: string
+          created_at?: string
+          id?: string
+          install_notes?: string
+          listing_id?: string
+          message?: string
+          notified_at?: string | null
+          seller_id?: string
+          wants_install_help?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_inquiries_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_listings: {
+        Row: {
+          area: string
+          category: string
+          condition: string
+          created_at: string
+          description: string
+          id: string
+          photos: string[]
+          price: number
+          seller_id: string
+          seller_name: string
+          status: string
+          title: string
+          updated_at: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          area?: string
+          category: string
+          condition: string
+          created_at?: string
+          description?: string
+          id?: string
+          photos?: string[]
+          price?: number
+          seller_id: string
+          seller_name: string
+          status?: string
+          title: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          area?: string
+          category?: string
+          condition?: string
+          created_at?: string
+          description?: string
+          id?: string
+          photos?: string[]
+          price?: number
+          seller_id?: string
+          seller_name?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
       permit_kpi_comments: {
         Row: {
           author_name: string

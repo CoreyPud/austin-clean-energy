@@ -11,6 +11,7 @@ import {
   Trophy,
   MessageSquare,
   Users,
+  ShoppingBag,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
@@ -174,6 +175,14 @@ const AustinAtGlance = () => {
 
     return {
       "solar-ev": [
+        {
+          key: "used-solar-equipment",
+          to: "/used-solar-equipment-austin",
+          title: "Used Solar Equipment Marketplace",
+          description: "Buy, sell or give away used solar panels, inverters, batteries and hardware around Austin. Message sellers privately.",
+          cta: "Browse the Marketplace",
+          preview: <CouncilIconPreview icon={ShoppingBag} className="h-[226px]" />,
+        },
         {
           key: "city-overview",
           to: "/city-overview",

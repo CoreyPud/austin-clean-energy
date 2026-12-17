@@ -190,6 +190,20 @@
       "when": 1797519061113,
       "tag": "0026_optimize_permit_kpi_owner_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797548236586,
+      "tag": "0027_solar_marketplace",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797548255526,
+      "tag": "0028_solar_marketplace_photo_viewing",
+      "breakpoints": true
     }
   ]
 }

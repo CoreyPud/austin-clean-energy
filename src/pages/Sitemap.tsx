@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb } from "lucide-react";
+import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb, ShoppingBag } from "lucide-react";
 import { useSeo } from "@/hooks/use-seo";
 
 const publicPages = [
@@ -254,6 +254,12 @@ const publicPages = [
     title: "Council Energy Decisions",
     description: "A record of Austin City Council decisions on energy and utility policy.",
     icon: CalendarDays,
+  },
+  {
+    path: "/used-solar-equipment-austin",
+    title: "Used Solar Equipment Marketplace",
+    description: "Community listings of used solar panels, inverters, batteries and hardware around Austin.",
+    icon: ShoppingBag,
   },
   {
     path: "/austin-clean-energy-calendar",
