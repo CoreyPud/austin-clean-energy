@@ -1,0 +1,11 @@
+CREATE TABLE public.permit_kpi_statuses (item_id text PRIMARY KEY, status text CHECK (status IN ('In discussion','Needs data source','Needs data cleaning','Archive','Operational')));
+GRANT SELECT ON public.permit_kpi_statuses TO anon, authenticated;
+GRANT UPDATE (status) ON public.permit_kpi_statuses TO authenticated;
+GRANT ALL ON public.permit_kpi_statuses TO service_role;
+ALTER TABLE public.permit_kpi_statuses ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Everyone reads KPI statuses" ON public.permit_kpi_statuses FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "David changes KPI statuses" ON public.permit_kpi_statuses FOR UPDATE TO authenticated USING (auth.uid() = '29d2b5dd-f133-4030-9bc4-e8132333c11f'::uuid) WITH CHECK (auth.uid() = '29d2b5dd-f133-4030-9bc4-e8132333c11f'::uuid);
+INSERT INTO public.permit_kpi_statuses (item_id) VALUES ('row-6'),('row-7'),('row-8'),('row-9'),('row-10'),('row-11'),('row-13'),('row-14'),('row-15'),('row-16'),('row-19'),('row-20'),('row-21'),('row-22'),('row-23'),('row-24'),('row-25'),('row-28'),('row-29'),('row-30'),('row-33'),('row-34'),('row-35'),('row-36'),('row-37'),('row-38'),('row-39'),('row-40'),('row-41'),('row-42'),('row-43'),('row-44');
+CREATE FUNCTION public.can_edit_permit_kpi_status() RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path = public AS $$ SELECT COALESCE(auth.uid() = '29d2b5dd-f133-4030-9bc4-e8132333c11f'::uuid, false) $$;
+REVOKE ALL ON FUNCTION public.can_edit_permit_kpi_status() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.can_edit_permit_kpi_status() TO anon, authenticated, service_role;

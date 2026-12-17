@@ -176,6 +176,20 @@
       "when": 1797454592500,
       "tag": "0024_create_permit_kpi_comments",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797519041094,
+      "tag": "0025_permit_kpi_owner_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797519061113,
+      "tag": "0026_optimize_permit_kpi_owner_policy",
+      "breakpoints": true
     }
   ]
 }

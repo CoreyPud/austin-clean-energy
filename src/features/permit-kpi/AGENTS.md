@@ -1,1 +1,2 @@
 - /austin-permit-kpi is unlisted and noindex; its comments are sign-in-free, insert/read only and validated by trigger — open collaboration without letting anyone alter others' comments. Item ids are spreadsheet row numbers so threads survive text edits.
+- KPI statuses are public-read and owner-only update via RLS tied to the verified owner's auth identity; can_edit_permit_kpi_status supplies UI permission, never browser storage — other participants remain read-only.

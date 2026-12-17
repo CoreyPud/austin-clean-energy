@@ -1,0 +1,1 @@
+ALTER POLICY "David changes KPI statuses" ON public.permit_kpi_statuses USING ((select auth.uid()) = '29d2b5dd-f133-4030-9bc4-e8132333c11f'::uuid) WITH CHECK ((select auth.uid()) = '29d2b5dd-f133-4030-9bc4-e8132333c11f'::uuid);

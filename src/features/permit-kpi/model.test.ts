@@ -29,6 +29,15 @@ test("statuses use exactly the five working group choices without inferring init
   assert.ok(kpiTableRows([]).every(row => row.status === ""));
 });
 
+test("a saved status follows its KPI and clearing it restores unassigned without changing other rows", () => {
+  for (const status of KPI_STATUSES) {
+    const rows = kpiTableRows([], { "row-6": status });
+    assert.equal(rows.find(row => row.id === "row-6")!.status, status);
+    assert.ok(rows.filter(row => row.id !== "row-6").every(row => row.status === ""));
+  }
+  assert.equal(kpiTableRows([]).find(row => row.id === "row-6")!.status, "");
+});
+
 test("each column filters its own text including hidden discussion authors and notes", () => {
   const rows = kpiTableRows([{ id: "test", itemId: "row-6", authorName: "Jane", body: "Clean the dates", createdAt: "2026-12-17" }], { "row-6": "Needs data cleaning" });
   for (const [column, query] of [["kpi", "apply to issued"], ["source", "ASD"], ["status", "data cleaning"], ["comments", "jane"], ["comments", "clean the dates"]] as const) {

@@ -1269,6 +1269,22 @@ export type Database = {
         }
         Relationships: []
       }
+      permit_kpi_statuses: {
+        Row: {
+          item_id: string
+          status: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          item_id: string
+          status?: string | null
+        }
+        Update: {
+          item_id?: string
+          status?: string | null
+        }
+        Relationships: []
+      }
       pir_installations: {
         Row: {
           address: string
@@ -2654,6 +2670,10 @@ export type Database = {
             }
             Returns: string
           }
+      can_edit_permit_kpi_status: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
