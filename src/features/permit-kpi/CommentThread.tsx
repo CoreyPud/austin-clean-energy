@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { MessageSquare } from "lucide-react";
+import { ChevronDown, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,9 +13,10 @@ interface Props {
   name: string;
   onNameChange: (name: string) => void;
   onPost: (itemId: string, body: string) => Promise<string | null>;
+  notes?: React.ReactNode;
 }
 
-export function CommentThread({ itemId, label, comments, name, onNameChange, onPost }: Props) {
+export function CommentThread({ itemId, label, comments, name, onNameChange, onPost, notes }: Props) {
   const [open, setOpen] = useState(false);
   const [body, setBody] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +32,12 @@ export function CommentThread({ itemId, label, comments, name, onNameChange, onP
   };
 
   return (
-    <div className="mt-3 border-t pt-3" data-testid={`thread-${itemId}`}>
+    <details className="min-w-0" data-testid={`thread-${itemId}`}>
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded px-1 py-2 text-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <MessageSquare className="h-4 w-4 shrink-0" /> {comments.length} comments <ChevronDown className="ml-auto h-4 w-4 shrink-0" />
+      </summary>
+      <div className="mt-2 space-y-3 border-t pt-3">
+      {notes}
       {comments.length > 0 && (
         <ul className="space-y-2">
           {comments.map((c) => (
@@ -59,6 +65,7 @@ export function CommentThread({ itemId, label, comments, name, onNameChange, onP
           <MessageSquare className="mr-1 h-4 w-4" /> {comments.length ? "Reply" : "Comment"}
         </Button>
       )}
-    </div>
+      </div>
+    </details>
   );
 }

@@ -1,3 +1,3 @@
-- [x] Save per-property panel, roof-section, added-roof and blocked-area choices.
-- [x] Restore choices after fresh-property resets, preserving older saves.
-- [x] Verify save/reopen and shared layouts in the running app, and run regression tests.
+- [x] Display KPI ideas in a spreadsheet-style table with collapsed conversations.
+- [x] Support sorting and searching all five columns and verify the controls.
+- [ ] Enable persistent status changes once status editing permissions are chosen.
