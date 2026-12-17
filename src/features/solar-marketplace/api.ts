@@ -41,15 +41,13 @@ export async function fetchInquiries(): Promise<InquiryWithListing[]> {
   return (data ?? []) as unknown as InquiryWithListing[];
 }
 
-/** Temporary view links for stored photo paths; a path without a link is simply left out. */
+/** Short-lived links are issued only for visible-listing photos or the signed-in seller's own uploads. */
 export async function photoUrls(paths: string[]): Promise<Record<string, string>> {
   const unique = Array.from(new Set(paths));
   if (!unique.length) return {};
-  const { data, error } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(unique, 3600);
+  const { data, error } = await supabase.functions.invoke<{ urls: Record<string, string> }>("marketplace-photo-links", { body: { paths: unique } });
   if (error) throw error;
-  const out: Record<string, string> = {};
-  for (const item of data ?? []) if (item.path && item.signedUrl) out[item.path] = item.signedUrl;
-  return out;
+  return data?.urls ?? {};
 }
 
 /** Shrinks a photo to a web-sized JPEG. Redrawing it also drops the location data phones embed. */
