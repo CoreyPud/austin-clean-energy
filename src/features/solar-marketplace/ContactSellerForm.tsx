@@ -58,6 +58,7 @@ export function ContactSellerForm({ listing, userId, defaultName, defaultEmail }
       <div className="space-y-2 rounded-md border p-3">
         <label className="flex items-start gap-2 text-sm font-medium"><Checkbox className="mt-0.5" checked={values.wants_install_help} onCheckedChange={(c) => set("wants_install_help", c === true)} /><span className="flex items-center gap-1.5"><Wrench className="h-4 w-4" />I'd like help installing it</span></label>
         <p className="text-xs text-muted-foreground">{INSTALL_NOTICE}</p>
+        <p className="text-xs text-muted-foreground">When you choose this, the site owner is also emailed this message and your contact details so they can help connect you with an installer.</p>
         {values.wants_install_help && (
           <div className="space-y-1.5"><Label htmlFor="mk-install-notes">What do you need installed? (optional)</Label><Textarea id="mk-install-notes" rows={2} value={values.install_notes} maxLength={1000} onChange={(e) => set("install_notes", e.target.value)} placeholder="Roof type, where it's going, timing…" /></div>
         )}

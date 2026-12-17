@@ -5,4 +5,4 @@
 - [x] Keep the table headings and search boxes visible while scrolling.
 
 - [x] Used solar equipment marketplace: listings with photos, private messages to sellers, optional install-help request.
-- [ ] Install-help routing beyond the seller — waiting on David's answer (seller only / also email David / installer list).
+- [x] Route install-help requests to the seller and email the site owner for installer coordination.

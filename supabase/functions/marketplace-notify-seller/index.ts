@@ -1,6 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
+import { notifyOwner } from 'npm:@lovable.dev/email-js@0.12.0';
+import { ownerInstallNotification } from './owner-notification.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
@@ -34,9 +36,9 @@ Deno.serve(async (req) => {
 
     const { data: seller } = await admin.auth.admin.getUserById(inquiry.seller_id);
     const sellerEmail = seller?.user?.email;
+    const listing = inquiry.listing as { title?: string } | null;
     let sent = false;
     if (sellerEmail) {
-      const listing = inquiry.listing as { title?: string } | null;
       const res = await admin.functions.invoke('send-transactional-email', {
         body: {
           templateName: 'marketplace-inquiry',
@@ -52,9 +54,31 @@ Deno.serve(async (req) => {
       sent = !res.error;
       if (res.error) console.error('Seller email failed:', res.error.message);
     }
+
+    const ownerNotification = ownerInstallNotification({
+      id: inquiry.id,
+      listingTitle: listing?.title ?? '',
+      buyerName: inquiry.buyer_name,
+      buyerEmail: inquiry.buyer_email,
+      buyerPhone: inquiry.buyer_phone,
+      message: inquiry.message,
+      wantsInstallHelp: inquiry.wants_install_help,
+      installNotes: inquiry.install_notes,
+    });
+    let ownerNotified: boolean | null = null;
+    if (ownerNotification) {
+      const { idempotencyKey, ...notification } = ownerNotification;
+      const result = await notifyOwner(notification, {
+        apiKey: Deno.env.get('LOVABLE_API_KEY'),
+        idempotencyKey,
+      });
+      ownerNotified = result.sent;
+      console.log('owner notification', JSON.stringify(result));
+    }
+
     // The message itself is already saved in the seller's inbox; release the claim so a retry can email.
     if (!sent) await admin.from('marketplace_inquiries').update({ notified_at: null }).eq('id', inquiry.id);
-    return json({ ok: true, notified: sent });
+    return json({ ok: true, notified: sent, ownerNotified });
   } catch (e) {
     console.error('marketplace-notify-seller error:', e instanceof Error ? e.message : e);
     return json({ error: 'Unexpected error' }, 500);
