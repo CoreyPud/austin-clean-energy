@@ -1,0 +1,3 @@
+- Preserve supplied workforce datasets and scoring rules separately from the public page wrapper; the numbers are dated job samples and planning assumptions, not live vacancies or validated screening.
+- Scope all stylesheet selectors and theme variables to .green-workforce so its dark switch never changes the rest of the site.
+- Keep practice answers visit-only; URL parameters hold tab, job filters and selected slideshow without exposing answers.

@@ -262,6 +262,12 @@ const publicPages = [
     icon: ShoppingBag,
   },
   {
+    path: "/clean-energy-careers",
+    title: "Clean Energy Careers",
+    description: "Texas green job samples, wage comparisons, career pathways, skills practice and demand projections.",
+    icon: BookOpen,
+  },
+  {
     path: "/austin-clean-energy-calendar",
     title: "Clean Calendar",
     description: "Community calendar of Austin clean energy meetings, deadlines, workshops and campaigns.",

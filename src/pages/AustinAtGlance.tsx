@@ -176,6 +176,14 @@ const AustinAtGlance = () => {
     return {
       "solar-ev": [
         {
+          key: "clean-energy-careers",
+          to: "/clean-energy-careers",
+          title: "Clean Energy Careers",
+          description: "Explore Texas green jobs, starting pay, career ladders, skills practice and workforce demand. Supplied December 2026 job samples, not live vacancies.",
+          cta: "Explore Career Pathways",
+          preview: <CouncilIconPreview icon={GraduationCap} className="h-[226px]" />,
+        },
+        {
           key: "used-solar-equipment",
           to: "/used-solar-equipment-austin",
           title: "Used Solar Equipment Marketplace",
