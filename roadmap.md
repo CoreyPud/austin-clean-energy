@@ -14,3 +14,5 @@
 - [x] Expand business campus roof discovery to approximately 500 feet and test its selection rules.
 - [x] Rerun only the 33 small December 18 saves as businesses, preserving links, playlists and other inputs.
 - [x] Verify saved results and display the nearby-roof ownership warning.
+
+- [ ] Sample property video for 2200 Aldrich St: storyboard drafted; rendering waits on the owner approving it.
