@@ -1,6 +1,6 @@
 // Browser copy of a finished roof lookup, so reopening the same property is instant and makes no
 // new Google roof lookups. Keyed by address, property type and (when given) the exact map point.
-const PREFIX = "assessment-result-v1:";
+const PREFIX = "assessment-result-v2-campus:";
 export const ASSESSMENT_CACHE_DAYS = 30;
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;

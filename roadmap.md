@@ -10,3 +10,7 @@
 - [x] Integrate both uploaded sets into the clean energy careers page, preserving supplied source data and practice rules.
 - [x] Add the page to Forecasts & Tools and sitemaps with a back link to the tool section.
 - [x] Verify all seven sections, practice activities, career slides and narrow-screen layout.
+
+- [x] Expand business campus roof discovery to approximately 500 feet and test its selection rules.
+- [x] Rerun only the 33 small December 18 saves as businesses, preserving links, playlists and other inputs.
+- [x] Verify saved results and display the nearby-roof ownership warning.

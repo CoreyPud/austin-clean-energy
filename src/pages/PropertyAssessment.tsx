@@ -1010,6 +1010,9 @@ const PropertyAssessment = () => {
                             }
                           />
                         </MapTokenLoader>
+                        {si.campusNotice && (
+                          <p role="note" className="border-t border-border px-3 py-2 text-sm text-muted-foreground">{si.campusNotice}</p>
+                        )}
                         {classifyProperty(propertyType) !== "residential" && (
                           <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground">Potential arrays exclude individual roof surfaces under 2,000 square feet.</p>
                         )}
