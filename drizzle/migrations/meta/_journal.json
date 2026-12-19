@@ -211,6 +211,13 @@
       "when": 1797549784052,
       "tag": "0029_restrict_marketplace_photo_storage_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797722903270,
+      "tag": "0030_create_crm_contacts",
+      "breakpoints": true
     }
   ]
 }

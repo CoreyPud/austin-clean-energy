@@ -15,4 +15,7 @@
 - [x] Rerun only the 33 small December 18 saves as businesses, preserving links, playlists and other inputs.
 - [x] Verify saved results and display the nearby-roof ownership warning.
 
-- [ ] Sample property video for 2200 Aldrich St: storyboard approved; prepare narration/music preview, then render after soundtrack review.
+- [ ] Sample property video for 2200 Aldrich St: narration and music drafts are ready; render waits on the owner approving the soundtrack.
+
+- [x] Solar CRM contact tracker at /solar-crm: private spreadsheet of contacts with status and dated notes, linked from Solar Suite.
+- [ ] Solar CRM: switch to a shared team list only if the owner chooses it (question open).

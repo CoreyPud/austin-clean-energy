@@ -89,6 +89,7 @@ import Rfp2026 from "./pages/Rfp2026";
 import CityOfAustinProperty from "./pages/CityOfAustinProperty";
 import SolarDetails from "./pages/SolarDetails";
 import PermitKpi from "./pages/PermitKpi";
+import SolarCrm from "./pages/SolarCrm";
 import SolarMarketplace from "./pages/SolarMarketplace";
 import CleanEnergyCareers from "./pages/CleanEnergyCareers";
 import PeakSavingsCalculatorPage from "./pages/PeakSavingsCalculatorPage";
@@ -189,6 +190,7 @@ const AppRoutes = () => {
           <Route path="/city-of-austin-property" element={<CityOfAustinProperty />} />
           <Route path="/solar-details" element={<SolarDetails />} />
           <Route path="/austin-permit-kpi" element={<PermitKpi />} />
+          <Route path="/solar-crm" element={<SolarCrm />} />
           <Route path="/used-solar-equipment-austin" element={<SolarMarketplace />} />
           <Route path="/clean-energy-careers" element={<CleanEnergyCareers />} />
           <Route path="/peak-savings-irr-calculator" element={<PeakSavingsCalculatorPage />} />
