@@ -687,6 +687,22 @@ export type Database = {
         }
         Relationships: []
       }
+      crm_team_members: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       data_match_results: {
         Row: {
           created_at: string
@@ -2843,6 +2859,7 @@ export type Database = {
             }
             Returns: string
           }
+      can_access_crm: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_edit_permit_kpi_status: {
         Args: Record<PropertyKey, never>
         Returns: boolean

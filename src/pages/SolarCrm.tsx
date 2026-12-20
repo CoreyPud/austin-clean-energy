@@ -79,7 +79,7 @@ function NotesCell({ row, onAdd, onDeleteNote, onDeleteContact }: { row: CrmRow;
   </details>;
 }
 
-// Private contact tracker: each signed-in person sees only their own contacts.
+// Shared contact tracker: access is enforced by service-managed team membership and RLS.
 export default function SolarCrm() {
   useSeo({ title: "Solar CRM — Contact Tracker", description: "Private contact tracker for solar projects: names, phone, email, notes and status." });
   useEffect(() => {
@@ -109,12 +109,21 @@ export default function SolarCrm() {
   const queryClient = useQueryClient();
   const contactsKey = ["crm-contacts", userId];
   const notesKey = ["crm-notes", userId];
+  const accessQuery = useQuery({
+    queryKey: ["crm-access", userId], enabled: !!userId,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("can_access_crm");
+      if (error) throw error;
+      return data === true;
+    },
+  });
+  const canAccess = !!userId && accessQuery.data === true;
   const contactsQuery = useQuery({
-    queryKey: contactsKey, enabled: !!userId,
+    queryKey: contactsKey, enabled: canAccess,
     queryFn: () => fetchAll<CrmContact>("crm_contacts", "id,name,phone,email,status,created_at,updated_at", r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email, status: r.status, createdAt: r.created_at, updatedAt: r.updated_at })),
   });
   const notesQuery = useQuery({
-    queryKey: notesKey, enabled: !!userId,
+    queryKey: notesKey, enabled: canAccess,
     queryFn: () => fetchAll<CrmNote>("crm_contact_notes", "id,contact_id,body,created_at", r => ({ id: r.id, contactId: r.contact_id, body: r.body, createdAt: r.created_at })),
   });
   const allRows = useMemo(() => crmRows(contactsQuery.data ?? [], notesQuery.data ?? []), [contactsQuery.data, notesQuery.data]);
@@ -174,8 +183,11 @@ export default function SolarCrm() {
       <main className="mx-auto max-w-7xl px-4 py-6">
         {userId === undefined && <p role="status" className="text-sm text-muted-foreground">Checking sign-in…</p>}
         {userId === null && <section className="rounded-lg border bg-muted/30 p-6"><h2 className="text-lg font-semibold">Sign in to see your contacts</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Contacts are private. Each signed-in person sees only the contacts they added. Use Sign in at the top right.</p></section>}
-        {userId && <>
+          <p className="mt-1 text-sm text-muted-foreground">This is one private, shared team list. Only approved team members can see or edit it. Use Sign in at the top right.</p></section>}
+        {userId && accessQuery.isLoading && <p role="status">Checking team access…</p>}
+        {userId && accessQuery.isError && <p role="alert">Team access couldn't be checked. Please refresh to try again.</p>}
+        {userId && accessQuery.data === false && <section className="rounded-lg border bg-muted/30 p-6"><h2 className="text-lg font-semibold">This account isn't on the CRM team</h2><p className="mt-1 text-sm text-muted-foreground">Sign in with an approved account, or ask the owner to approve your account. Contacts remain private.</p></section>}
+        {canAccess && <>
           <form onSubmit={e => { e.preventDefault(); addContact.mutate(); }} aria-label="Add a contact" className="rounded-lg border bg-muted/30 p-4">
             <h2 className="text-sm font-semibold">Add a contact</h2>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-[2fr_1.3fr_2fr_1.5fr_auto]">
@@ -216,7 +228,7 @@ export default function SolarCrm() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Click a name, phone or email to edit it; changes save when you leave the cell. Only you can see these contacts.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Click a name, phone or email to edit it; changes save when you leave the cell. Approved team members share this contact list.</p>
         </>}
       </main>
     </div>

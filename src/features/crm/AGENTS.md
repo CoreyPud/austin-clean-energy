@@ -1,1 +1,1 @@
-- CRM contacts and their dated notes are owner-scoped by RLS (user_id = auth.uid()); the page shows nothing signed out and is noindex — contact details are private. Status values live in model.ts and must match the table's CHECK.
+- CRM uses service-managed crm_team_members and can_access_crm() for RLS and the page gate; contacts belong to one shared list, while note user_id retains authorship — only explicitly approved members can read or modify the list. The page shows no contacts signed out and is noindex. Status values live in model.ts and must match the table's CHECK.

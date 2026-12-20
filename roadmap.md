@@ -18,4 +18,4 @@
 - [ ] Sample property video for 2200 Aldrich St: narration and music drafts are ready; render waits on the owner approving the soundtrack.
 
 - [x] Solar CRM contact tracker at /solar-crm: private spreadsheet of contacts with status and dated notes, linked from Solar Suite.
-- [ ] Solar CRM: change to one shared team list; waiting for the owner’s approved sign-in email addresses before granting access.
+- [ ] Solar CRM: verify the shared team list and account restrictions for the approved davidcares33@gmail.com account.
