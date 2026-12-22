@@ -89,3 +89,4 @@
 .green-workforce table.wrap td:nth-child(2),.green-workforce table.wrap th:nth-child(2){min-width:60px}
 .green-workforce input,.green-workforce select{background:var(--card);color:var(--fg)}
 .green-workforce input[type=date]{color-scheme:light}
+.green-workforce .filters input[type=radio],.green-workforce .filters input[type=checkbox]{width:auto;flex:none}
