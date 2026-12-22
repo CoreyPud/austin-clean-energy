@@ -110,22 +110,21 @@ export function Budget() {
 
       <h3>Where take-home pay goes</h3>
       <p className="muted">Move a slider or enter your monthly amount. Totals, the wage comparison and retirement costs update together. Changing household or housing resets costs to the published starting amounts.</p>
-      <button type="button" onClick={() => setExpenses({})}>Reset expenses to source amounts</button>
+      <button type="button" onClick={() => setExpenses({})}>Reset expenses to defaults</button>
       <div className="scroll">
         <table className="expense-sheet">
-          <caption>Monthly expenses — published starting amounts versus your budget</caption>
-          <thead><tr><th scope="col">Expense / source</th><th scope="col">Published amount</th><th scope="col">Your monthly amount</th><th scope="col">Share of take-home</th></tr></thead>
+          <caption>Monthly expenses — start with source defaults and adjust to your budget</caption>
+          <thead><tr><th scope="col">Expense / source</th><th scope="col">Monthly amount ($)</th><th scope="col">Share of take-home</th></tr></thead>
           <tbody>{r.rows.map(x => {
             const original = baseline.rows.find(b => b.key === x.key)!;
             const source = x.key === 'housing' && house !== 'mit' ? 'hud' : 'mit';
             return <tr key={x.key}>
               <th scope="row"><span>{x.label} <Tag t={original.tag} src={source} detail={`${x.covers} ${x.key === 'housing' && house !== 'mit' ? 'HUD amounts are monthly gross rents; shared housing uses half the two-bedroom rent.' : 'The yearly source amount is divided by 12 to show a monthly benchmark.'}`} /></span><small>{x.covers}</small></th>
-              <td>{money(original.monthly)}</td>
               <td><div className="expense-control">
                 <input aria-label={`${x.label} monthly expense slider`} type="range" min="0" max={Math.max(5000, Math.ceil(original.monthly * 3 / 100) * 100, x.monthly)} step="1" value={x.monthly} onChange={e => setExpenses(prev => ({ ...prev, [x.key]: Number(e.target.value) }))} />
-                <label><span className="sr">{x.label} monthly dollars</span><input type="number" inputMode="decimal" min="0" step="1" value={Math.round(x.monthly)} onChange={e => setExpenses(prev => ({ ...prev, [x.key]: Math.max(0, Number(e.target.value) || 0) }))} /></label>
-              </div>{expenses[x.key] !== undefined && <span className="muted">Your amount <Tag t="A" detail="You entered this monthly expense. It replaces the published starting amount in your budget calculations, not in the source dataset." /></span>}</td>
-              <td>{pct(x.pct)}</td>
+                <label><span className="sr">{x.label} monthly dollars</span><input aria-label={`${x.label} monthly dollars`} type="number" inputMode="decimal" min="0" step="1" value={Math.round(x.monthly)} onChange={e => setExpenses(prev => ({ ...prev, [x.key]: Math.max(0, Number(e.target.value) || 0) }))} /></label>
+              </div></td>
+              <td className="expense-share"><span>Share of take-home: </span>{pct(x.pct)}</td>
             </tr>;
           })}</tbody>
         </table>

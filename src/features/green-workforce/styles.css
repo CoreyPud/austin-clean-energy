@@ -99,15 +99,25 @@
 .green-workforce .input-rows fieldset.seg{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .green-workforce .input-rows fieldset.seg legend{font-weight:500}
 .green-workforce button.tag{min-height:0;display:inline-flex;align-items:center;gap:3px;font-size:.7rem;line-height:1.5;padding:1px 5px;border-radius:4px;white-space:nowrap;font-weight:400}
-.green-workforce .expense-sheet{min-width:680px}
+.green-workforce .expense-sheet{table-layout:fixed}
 .green-workforce .expense-sheet th,.green-workforce .expense-sheet td{white-space:normal;vertical-align:middle;padding:14px 10px}
 .green-workforce .expense-sheet thead th{background:var(--bg);font-size:.85rem}
 .green-workforce .expense-sheet tbody th{width:35%;font-weight:500}
 .green-workforce .expense-sheet small{display:block;color:var(--muted);font-weight:400;margin-top:5px;font-size:.8rem}
-.green-workforce .expense-sheet td:nth-child(3){min-width:240px}
-.green-workforce .expense-control{display:grid;grid-template-columns:minmax(110px,1fr) 90px;align-items:center;gap:12px}
+.green-workforce .expense-sheet thead th:nth-child(2){width:45%}
+.green-workforce .expense-share span{display:none}
+.green-workforce .expense-control{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:12px}
+.green-workforce .expense-control>*{min-width:0}
 .green-workforce .expense-control input[type=number]{text-align:right}
 @media(max-width:560px){
+  .green-workforce .expense-sheet,.green-workforce .expense-sheet tbody{display:block;width:100%}
+  .green-workforce .expense-sheet caption{display:block}
+  .green-workforce .expense-sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .green-workforce .expense-sheet tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+  .green-workforce .expense-sheet tbody th,.green-workforce .expense-sheet td{display:block;width:auto;padding:4px 0;border:0}
+  .green-workforce .expense-control label::before{content:'Monthly amount ($)';display:block;font-size:.7rem;color:var(--muted);margin-bottom:3px}
+  .green-workforce .expense-share{font-size:.8rem;color:var(--muted)}
+  .green-workforce .expense-share span{display:inline}
   .green-workforce .input-rows>label{grid-template-columns:minmax(0,1fr) 120px;gap:12px}
   .green-workforce .input-rows>label.wide{grid-template-columns:1fr}
   .green-workforce .input-rows .field-label{font-size:.85rem}
