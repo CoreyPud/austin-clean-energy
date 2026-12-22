@@ -65,14 +65,27 @@
 
 .green-workforce .scrollx{overflow-x:auto;max-width:100%}
 
-.green-workforce input[type=number],.green-workforce input[type=date],.green-workforce input[type=text],.green-workforce input:not([type]){background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;min-height:40px}
-.green-workforce input[type=range]{width:100%;min-height:40px}
-.green-workforce .scroll{overflow-x:auto;max-width:100%}
-.green-workforce table{border-collapse:collapse;width:100%;margin:8px 0}
-.green-workforce table th,.green-workforce table td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.green-workforce table:not(.wrap):not(.sheet) th,.green-workforce table:not(.wrap):not(.sheet) td{white-space:nowrap}
-.green-workforce table.sheet{width:auto}
-.green-workforce table.wrap td:last-child{min-width:220px}
+/* rev4: Austin budget tab (as supplied, scoped; dark theme rules omitted) */
+.green-workforce fieldset.seg{border:0;margin:0;padding:0;display:grid;gap:4px;align-content:end}
+.green-workforce fieldset.seg legend{padding:0;font-size:.9rem;font-weight:400}
+.green-workforce input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;min-height:40px}
+.green-workforce .scroll{overflow-x:auto}
+.green-workforce table{border-collapse:collapse;width:100%;font-size:.95rem}
+.green-workforce th,.green-workforce td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .green-workforce caption{text-align:left;padding:4px 0}
 .green-workforce .ok{color:var(--ok)}
+.green-workforce .facts div{min-width:0}
+.green-workforce .filters .wide{grid-column:1/-1}
+.green-workforce input[type=range]{width:100%;accent-color:var(--bar);min-height:32px}
+.green-workforce .filters label{align-self:start}
+
 .green-workforce .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.green-workforce select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 8px}
+.green-workforce input[type=date]{min-height:40px}
+.green-workforce .card ol.plain{margin:0;padding-left:22px;list-style:decimal}
+.green-workforce .scroll{position:relative}
+.green-workforce .filters input,.green-workforce .filters select{max-width:100%;box-sizing:border-box;width:100%}
+.green-workforce table.wrap th,.green-workforce table.wrap td{white-space:normal;vertical-align:top;min-width:120px}
+.green-workforce table.wrap td:nth-child(2),.green-workforce table.wrap th:nth-child(2){min-width:60px}
+.green-workforce input,.green-workforce select{background:var(--card);color:var(--fg)}
+.green-workforce input[type=date]{color-scheme:light}

@@ -39,7 +39,7 @@ test('saving nothing with no growth leaves net worth at starting savings minus d
 test('credit ranges, card use and loan payment', () => {
   assert.equal(bandOf(579).name, 'Poor'); assert.equal(bandOf(580).name, 'Fair'); assert.equal(bandOf(670).name, 'Good');
   assert.equal(bandOf(740).name, 'Very Good'); assert.equal(bandOf(800).name, 'Exceptional');
-  assert.equal(nextBand(650)?.lo, 670); assert.equal(nextBand(820), undefined);
+  assert.equal(nextBand(650)?.lo, 670); assert.equal(nextBand(820), null);
   assert.equal(util(300, 1000), 0.3); assert.ok(Number.isNaN(util(100, 0)));
   const t = totals([{ id: 1, name: 'a', balance: 800, limit: 1000 }, { id: 2, name: 'b', balance: 200, limit: 1000 }]);
   assert.equal(t.util, 0.5); assert.equal(paydownTo(t.balance, t.limit, 0.3), 400); assert.equal(paydownTo(100, 1000, 0.3), 0);
