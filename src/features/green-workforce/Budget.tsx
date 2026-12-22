@@ -5,7 +5,6 @@ import { CITY_LIVING_WAGE, HOURS_PER_WEEK, HOUSING_OPTIONS, LADDER_WAGES, MAX_AN
 import type { Household, HousingKey } from './budget';
 import { Wealth } from './Wealth';
 import { Credit } from './Credit';
-import { LINES } from './budget';
 
 const money = (n: number) => `${n < 0 ? '-' : ''}$${Math.round(Math.abs(n)).toLocaleString()}`;
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -18,6 +17,7 @@ export function Budget() {
   const [hours, setHours] = useState(String(HOURS_PER_WEEK));
   const [hh, setHh] = useState<Household>('single');
   const [house, setHouse] = useState<HousingKey>('mit');
+  const [expenses, setExpenses] = useState<Record<string, number>>({});
 
   const posts = useMemo(() => {
     const seen = new Set<string>();
@@ -30,7 +30,8 @@ export function Budget() {
   const hrs = Math.min(80, Math.max(1, parseFloat(hours) || HOURS_PER_WEEK));
   const rawYear = unit === 'hour' ? annualFromHourly(a, hrs) : a;
   const capped = rawYear > MAX_ANNUAL;
-  const r = calc(rawYear, hh, house);
+  const baseline = calc(rawYear, hh, house);
+  const r = calc(rawYear, hh, house, expenses);
   const wageHr = unit === 'hour' ? a : rawYear / 2080;
   const mit = MIT_LIVING_WAGE[hh];
   const bench: [string, number, 'plan' | 'mit' | 'wb'][] = [
@@ -40,8 +41,8 @@ export function Budget() {
   ];
   const ladder = useMemo(() => {
     const ws = Array.from(new Set([...LADDER_WAGES, GATE_HR, CITY_LIVING_WAGE, mit])).sort((x, y) => x - y);
-    return ws.map(w => ({ w, res: calc(annualFromHourly(w), hh, house) }));
-  }, [hh, house, mit]);
+    return ws.map(w => ({ w, res: calc(annualFromHourly(w), hh, house, expenses) }));
+  }, [hh, house, mit, expenses]);
   const labelFor = (w: number) => {
     if (Math.abs(w - GATE_HR) < 0.005) return 'Jobs pay check';
     if (Math.abs(w - CITY_LIVING_WAGE) < 0.005) return 'City living wage';
@@ -50,9 +51,9 @@ export function Budget() {
   };
   const atMit = calc(annualFromHourly(mit), hh, 'mit');
   const ourTaxAtMit = atMit.fed + atMit.fica;
-  const maxPct = Math.max(0.0001, ...r.rows.map(x => x.pct));
+  
 
-  const childMonth = (LINES.find(l => l.key === 'child')?.annual[hh] ?? 0) / 12;
+  const childMonth = r.rows.find(x => x.key === 'child')?.monthly ?? 0;
   return (
     <>
     <section aria-labelledby="bud-h">
@@ -60,31 +61,31 @@ export function Budget() {
       <p className="lead">Enter a wage or salary and see typical monthly costs for living in Travis County, as amounts and as a share of take-home pay. It is a way to learn how the numbers fit together, not a prediction of your own budget.</p>
 
       <div className="panel">
-        <div className="filters">
+        <div className="filters input-rows">
           <fieldset className="seg">
             <legend>Pay is stated</legend>
             <label className="check"><input type="radio" name="unit" checked={unit === 'hour'} onChange={() => { setUnit('hour'); setAmt('22'); }} /> per hour</label>
             <label className="check"><input type="radio" name="unit" checked={unit === 'year'} onChange={() => { setUnit('year'); setAmt('48000'); }} /> per year</label>
           </fieldset>
-          <label>{unit === 'hour' ? 'Dollars per hour' : 'Dollars per year (before taxes)'}
+          <label><span className="field-label">{unit === 'hour' ? 'Dollars per hour' : 'Dollars per year (before taxes)'}</span>
             <input type="number" inputMode="decimal" min="0" step={unit === 'hour' ? '0.25' : '500'} value={amt} onChange={e => setAmt(e.target.value)} />
           </label>
           {unit === 'hour' && (
-            <label>Hours per week <Tag t="A" src="mine" />
+            <label><span className="field-label">Hours per week <Tag t="A" src="mine" /></span>
               <input type="number" inputMode="numeric" min="1" max="80" value={hours} onChange={e => setHours(e.target.value)} />
             </label>
           )}
-          <label>Household
-            <select value={hh} onChange={e => setHh(e.target.value as Household)}>
+          <label><span className="field-label">Household</span>
+            <select value={hh} onChange={e => { setHh(e.target.value as Household); setExpenses({}); }}>
               {HOUSEHOLDS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select>
           </label>
-          <label>Where you live
-            <select value={house} onChange={e => setHouse(e.target.value as HousingKey)}>
+          <label><span className="field-label">Where you live</span>
+            <select value={house} onChange={e => { setHouse(e.target.value as HousingKey); setExpenses({}); }}>
               {HOUSING_OPTIONS.map(o => <option key={o.key} value={o.key}>{o.label}</option>)}
             </select>
           </label>
-          <label className="wide">Or use pay from a posting
+          <label className="wide"><span className="field-label">Or use pay from a posting</span>
             <select value="" onChange={e => { const p = posts.find(x => x.id === e.target.value); if (p && p.hr) { setUnit('hour'); setAmt(String(p.hr)); } }}>
               <option value="">Choose a job (Austin postings with pay)</option>
               {posts.map(p => <option key={p.id} value={p.id}>{p.emp}: {p.title}, ${p.hr?.toFixed(2)}/hr</option>)}
@@ -108,15 +109,27 @@ export function Budget() {
       </div>
 
       <h3>Where take-home pay goes</h3>
-      <ul className="bars">
-        {r.rows.map(x => (
-          <li key={x.key}>
-            <div className="bar-label"><strong>{x.label}</strong> <span>{money(x.monthly)} a month, {pct(x.pct)} of take-home <Tag t={x.tag} src={x.key === 'housing' && house !== 'mit' ? 'hud' : 'mit'} /></span></div>
-            <div className="bar-track" aria-hidden="true"><div className="bar-fill" style={{ width: `${Math.min(100, (100 * x.pct) / maxPct)}%` }} /></div>
-            <div className="muted">{x.covers}</div>
-          </li>
-        ))}
-      </ul>
+      <p className="muted">Move a slider or enter your monthly amount. Totals, the wage comparison and retirement costs update together. Changing household or housing resets costs to the published starting amounts.</p>
+      <button type="button" onClick={() => setExpenses({})}>Reset expenses to source amounts</button>
+      <div className="scroll">
+        <table className="expense-sheet">
+          <caption>Monthly expenses — published starting amounts versus your budget</caption>
+          <thead><tr><th scope="col">Expense / source</th><th scope="col">Published amount</th><th scope="col">Your monthly amount</th><th scope="col">Share of take-home</th></tr></thead>
+          <tbody>{r.rows.map(x => {
+            const original = baseline.rows.find(b => b.key === x.key)!;
+            const source = x.key === 'housing' && house !== 'mit' ? 'hud' : 'mit';
+            return <tr key={x.key}>
+              <th scope="row"><span>{x.label} <Tag t={original.tag} src={source} detail={`${x.covers} ${x.key === 'housing' && house !== 'mit' ? 'HUD amounts are monthly gross rents; shared housing uses half the two-bedroom rent.' : 'The yearly source amount is divided by 12 to show a monthly benchmark.'}`} /></span><small>{x.covers}</small></th>
+              <td>{money(original.monthly)}</td>
+              <td><div className="expense-control">
+                <input aria-label={`${x.label} monthly expense slider`} type="range" min="0" max={Math.max(5000, Math.ceil(original.monthly * 3 / 100) * 100, x.monthly)} step="1" value={x.monthly} onChange={e => setExpenses(prev => ({ ...prev, [x.key]: Number(e.target.value) }))} />
+                <label><span className="sr">{x.label} monthly dollars</span><input type="number" inputMode="decimal" min="0" step="1" value={Math.round(x.monthly)} onChange={e => setExpenses(prev => ({ ...prev, [x.key]: Math.max(0, Number(e.target.value) || 0) }))} /></label>
+              </div>{expenses[x.key] !== undefined && <span className="muted">Your amount <Tag t="A" detail="You entered this monthly expense. It replaces the published starting amount in your budget calculations, not in the source dataset." /></span>}</td>
+              <td>{pct(x.pct)}</td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>
 
       <div className="callout">
         <p className={r.left >= 0 ? 'ok' : 'gap'}>
@@ -137,7 +150,7 @@ export function Budget() {
       <h3>What a different wage would do</h3>
       <div className="scroll">
         <table>
-          <caption className="muted">Full time, 2,080 hours a year, same household and housing choice as above</caption>
+          <caption className="muted">Full time, 2,080 hours a year, same household, housing choice and adjusted expenses as above</caption>
           <thead><tr><th scope="col">Wage</th><th scope="col">Gross a year</th><th scope="col">Take-home a month</th><th scope="col">Left over a month</th><th scope="col">Note</th></tr></thead>
           <tbody>
             {ladder.map(({ w, res }) => (

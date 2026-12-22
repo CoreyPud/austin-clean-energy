@@ -76,7 +76,7 @@ export interface Result {
 
 export function annualFromHourly(hr: number, hoursPerWeek = HOURS_PER_WEEK): number { return hr * hoursPerWeek * 52; }
 
-export function calc(grossYearIn: number, h: Household, k: HousingKey): Result {
+export function calc(grossYearIn: number, h: Household, k: HousingKey, expenses: Record<string, number> = {}): Result {
   const grossYear = Math.min(Math.max(grossYearIn, 0), MAX_ANNUAL);
   const fed = fedTax(grossYear, FILING[h]);
   const fica = grossYear * FICA_RATE;
@@ -86,13 +86,17 @@ export function calc(grossYearIn: number, h: Household, k: HousingKey): Result {
     { key: 'housing', label: 'Lodging (rent and utilities)', covers: 'Rent plus electric, water and gas. HUD fair market rent is a benchmark rent, not a listing price.', monthly: housing, tag: housingTag(k) as Tag },
     ...LINES.filter(l => l.annual[h] > 0).map(l => ({ key: l.key, label: l.label, covers: l.covers, monthly: l.annual[h] / 12, tag: 'S' as Tag })),
   ];
-  const rows: Row[] = base.map(r => ({ ...r, pct: takeHomeMonth > 0 ? r.monthly / takeHomeMonth : 0 }));
+  const rows: Row[] = base.map(r => {
+    const edited = Number.isFinite(expenses[r.key]);
+    const monthly = edited ? Math.max(0, expenses[r.key]) : r.monthly;
+    return { ...r, monthly, tag: edited ? 'A' : r.tag, pct: takeHomeMonth > 0 ? monthly / takeHomeMonth : 0 };
+  });
   const costMonth = rows.reduce((s, r) => s + r.monthly, 0);
   const left = takeHomeMonth - costMonth;
   return {
     grossYear, fed, fica, takeHomeMonth, grossMonth: grossYear / 12, fedMonth: fed / 12, ficaMonth: fica / 12,
     rows, costMonth, left, leftPct: takeHomeMonth > 0 ? left / takeHomeMonth : 0,
-    housingPct: takeHomeMonth > 0 ? housing / takeHomeMonth : 0,
+    housingPct: takeHomeMonth > 0 ? rows[0].monthly / takeHomeMonth : 0,
   };
 }
 

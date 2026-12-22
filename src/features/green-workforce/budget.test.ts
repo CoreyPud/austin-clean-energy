@@ -45,3 +45,21 @@ test('credit ranges, card use and loan payment', () => {
   assert.equal(t.util, 0.5); assert.equal(paydownTo(t.balance, t.limit, 0.3), 400); assert.equal(paydownTo(100, 1000, 0.3), 0);
   near(loanCost(15000, 0.07, 60).pmt, 297.02); near(loanCost(12000, 0, 60).pmt, 200);
 });
+
+test('adjusted monthly expenses update total, leftover and housing share without changing taxes', () => {
+  const baseline = calc(41600, 'single', 'mit');
+  const adjusted = calc(41600, 'single', 'mit', { food: 500, housing: 1200 });
+  near(adjusted.costMonth, baseline.costMonth - 4159 / 12 - 18213 / 12 + 500 + 1200);
+  near(adjusted.left, adjusted.takeHomeMonth - adjusted.costMonth);
+  near(adjusted.housingPct, 1200 / adjusted.takeHomeMonth);
+  assert.equal(adjusted.fed, baseline.fed);
+  assert.equal(adjusted.rows.find(r => r.key === 'food')?.tag, 'A');
+  assert.equal(calc(41600, 'single', 'mit', {}).costMonth, baseline.costMonth);
+});
+
+test('expense adjustments cannot make negative costs and retirement uses adjusted costs minus adjusted child care', () => {
+  const r = calc(50000, 'parent', 'mit', { food: -100, child: 600, housing: 1000 });
+  assert.equal(r.rows.find(x => x.key === 'food')?.monthly, 0);
+  const out = plan({ household: 'parent', housing: 'mit', grossYear: r.grossYear, costMonth: r.costMonth, childMonth: 600, age: 60, yearsWorked: 0, savePct: 0.1, startSavings: 0, startDebt: 0, debtApr: 0, debtPay: 0, inflation: 0, realReturn: 0, realRaise: 0, withdrawal: 0.04 });
+  near(out.spendMonth, r.costMonth - 600);
+});

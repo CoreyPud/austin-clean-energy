@@ -22,3 +22,5 @@
 
 - [x] Clean Energy Careers: Austin budget tab (budget, savings and retirement, credit tracker); dark mode removed.
 - [x] Clean Energy Careers: owner's Budget.tsx, credit.ts, data.ts and styles.css swapped in for the stand-ins.
+
+- [x] Austin budget: source explanations on hover/tap, adjustable expenses and aligned worksheet rows; verified calculations and phone layout.
