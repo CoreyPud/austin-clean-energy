@@ -19,3 +19,6 @@
 
 - [x] Solar CRM contact tracker at /solar-crm: private spreadsheet of contacts with status and dated notes, linked from Solar Suite.
 - [x] Solar CRM: shared team list authorized for davidcares33@gmail.com; verified contact/note saves and exclusion of signed-out and unapproved accounts.
+
+- [x] Clean Energy Careers: Austin budget tab (budget, savings and retirement, credit tracker); dark mode removed.
+- [ ] Clean Energy Careers: swap in the owner's Budget.tsx, credit.ts and updated data.ts/styles.css; the current ones are stand-ins built from the upload notes, waiting on those files.

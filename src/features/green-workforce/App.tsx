@@ -6,25 +6,25 @@ import { EMPTY, SoftSkills } from './SoftSkills';
 import { SkillsCheck } from './SkillsCheck';
 import { ReadingPeople } from './ReadingPeople';
 import { Path } from './PathSlides';
+import { Budget } from './Budget';
 import { SOURCES } from './data';
 import { profile } from './engine';
 import type { Evidence } from './engine';
 import { SCENARIOS } from './softskills';
 import './styles.css';
 
-type Tab = 'jobs' | 'skills' | 'check' | 'people' | 'path' | 'demand' | 'about';
+type Tab = 'jobs' | 'skills' | 'check' | 'people' | 'path' | 'budget' | 'demand' | 'about';
 export default function App() {
   const [params, setParams] = useSearchParams();
   const selected = params.get('tab');
-  const tab: Tab = ['jobs', 'skills', 'check', 'people', 'path', 'demand', 'about'].includes(selected ?? '') ? selected as Tab : 'jobs';
+  const tab: Tab = ['jobs', 'skills', 'check', 'people', 'path', 'budget', 'demand', 'about'].includes(selected ?? '') ? selected as Tab : 'jobs';
   const setTab = (value: Tab) => setParams(previous => { const next = new URLSearchParams(previous); next.set('tab', value); return next; });
-  const [dark, setDark] = useState<boolean>(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [nav, setNav] = useState(false);
   const [ev, setEv] = useState<Evidence>(EMPTY);
   const results = useMemo(() => profile(ev, SCENARIOS), [ev]);
-  const tabs: [Tab, string][] = [['jobs', 'Jobs'], ['skills', 'People skills'], ['check', 'Skills check'], ['people', 'Reading people'], ['path', 'Your path'], ['demand', 'Demand'], ['about', 'About the numbers']];
+  const tabs: [Tab, string][] = [['jobs', 'Jobs'], ['skills', 'People skills'], ['check', 'Skills check'], ['people', 'Reading people'], ['path', 'Your path'], ['budget', 'Austin budget'], ['demand', 'Demand'], ['about', 'About the numbers']];
   return (
-    <div className="green-workforce" data-theme={dark ? 'dark' : 'light'}><div className="app">
+    <div className="green-workforce"><div className="app">
       <header>
         <div>
           <h2>Texas green jobs pathway finder</h2>
@@ -32,7 +32,6 @@ export default function App() {
         </div>
         <div className="toggles">
           <label className="check"><input type="checkbox" checked={nav} onChange={e => setNav(e.target.checked)} /> Navigator view</label>
-          <label className="check"><input type="checkbox" checked={dark} onChange={e => setDark(e.target.checked)} /> Dark</label>
         </div>
       </header>
       <nav aria-label="Sections">
@@ -44,6 +43,7 @@ export default function App() {
         {tab === 'check' && <SkillsCheck ev={ev} setEv={setEv} navigator={nav} />}
         {tab === 'people' && <ReadingPeople ev={ev} setEv={setEv} />}
         {tab === 'path' && <Path />}
+        {tab === 'budget' && <Budget />}
         {tab === 'demand' && <Demand />}
         {tab === 'about' && (
           <section aria-labelledby="ab-h">
@@ -55,6 +55,7 @@ export default function App() {
               <li>It does not show every open job. Many postings are copies on job boards; check the employer page before applying.</li>
               <li>The pay check uses starting pay against a wage for two working adults in the county. It ignores benefits unless the quality score captures them.</li>
               <li>The people-skills, skills-check and reading-people activities are practice, not validated tests. Your answers stay private during this visit and reset when you reload or leave the page.</li>
+              <li>The Austin budget tab shows typical costs for one adult or one adult with one child, then savings, net worth and retirement timing from your own inputs, and a credit score tracker with a guide to improving it (scores you type in, kept only in your browser). It leaves out tax credits, benefits, tax-advantaged accounts and market ups and downs, and it is not financial advice.</li>
               <li>Whether 570 means people served, trained or placed is not confirmed.</li>
             </ul>
             <button type="button" onClick={() => { setEv(EMPTY); }}>Clear my answers</button>

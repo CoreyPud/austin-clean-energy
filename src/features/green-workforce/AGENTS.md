@@ -1,3 +1,4 @@
 - Preserve supplied workforce datasets and scoring rules separately from the public page wrapper; the numbers are dated job samples and planning assumptions, not live vacancies or validated screening.
-- Scope all stylesheet selectors and theme variables to .green-workforce so its dark switch never changes the rest of the site.
+- Scope all stylesheet selectors and theme variables to .green-workforce; the owner removed its dark mode, so it stays on the light theme.
+- The credit tracker alone saves its typed-in scores and card balances in browser localStorage (as supplied); they never go to the server or a URL.
 - Keep practice answers visit-only; URL parameters hold tab, job filters and selected slideshow without exposing answers.
