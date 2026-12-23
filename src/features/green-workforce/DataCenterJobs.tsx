@@ -4,7 +4,7 @@ import { Tag } from './Tag';
 const n = (x: number) => x.toLocaleString('en-US');
 const pct = (x: number, d = 0) => `${(100 * x).toFixed(d)}%`;
 
-// Data center jobs, a separate section of the Demand tab. Not included in the 570 target math above it.
+// Standalone data center careers content. It is not part of Clean Energy Careers or its workforce totals.
 export function DataCenterJobs() {
   const d = dcDerived();
   const max = DC.peakConstructionSum;
@@ -21,9 +21,9 @@ export function DataCenterJobs() {
   ];
   return (
     <section aria-labelledby="dc-h" className="dc">
-      <h3 id="dc-h">Data center jobs in Texas</h3>
+      <h2 id="dc-h">Data center jobs in Texas</h2>
       <p className="lead">
-        A different kind of number from the openings above: developers' own plans for {DC.facilities} planned data centers, from ERCOT's December 2026 report. A plan, not a forecast, and not counted in the 570 target math above.
+        Developers' own plans for {DC.facilities} planned data centers, from ERCOT's December 2026 report. These are reported plans, not a forecast or a count of current vacancies.
       </p>
 
       <ul className="bars">

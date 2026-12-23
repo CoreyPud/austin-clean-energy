@@ -49,7 +49,7 @@ export default function App() {
           <section aria-labelledby="ab-h">
             <h2 id="ab-h">About the numbers</h2>
             <p>Each number is labelled <span className="tag tag-S">Sourced</span> (read from a source), <span className="tag tag-D">Derived</span> (calculated here from sourced numbers) or <span className="tag tag-A">Assumption</span> (my reading, not measured).</p>
-            <ul className="plain">{Object.values(SOURCES).map(s => <li key={s.label}><strong>{s.label}.</strong> {s.note} {s.url && <a href={s.url} target="_blank" rel="noreferrer noopener">Link</a>}</li>)}</ul>
+            <ul className="plain">{Object.entries(SOURCES).filter(([key]) => key !== 'ercotDataCenter').map(([, s]) => <li key={s.label}><strong>{s.label}.</strong> {s.note} {s.url && <a href={s.url} target="_blank" rel="noreferrer noopener">Link</a>}</li>)}</ul>
             <h3>What this tool does not tell you</h3>
             <ul className="plain">
               <li>It does not show every open job. Many postings are copies on job boards; check the employer page before applying.</li>

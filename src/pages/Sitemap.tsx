@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb, ShoppingBag, Sun } from "lucide-react";
+import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb, ShoppingBag, Sun, Server } from "lucide-react";
 import { useSeo } from "@/hooks/use-seo";
 
 const publicPages = [
@@ -266,6 +266,12 @@ const publicPages = [
     title: "Clean Energy Careers",
     description: "Texas green job samples, wage comparisons, career pathways, skills practice and demand projections.",
     icon: BookOpen,
+  },
+  {
+    path: "/data-center-careers",
+    title: "Data Center Careers",
+    description: "Reported Texas data center construction and permanent job plans, local hiring estimates and limitations.",
+    icon: Server,
   },
   {
     path: "/solar-peak",

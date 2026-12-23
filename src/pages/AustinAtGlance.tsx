@@ -13,6 +13,7 @@ import {
   Users,
   ShoppingBag,
   Sun,
+  Server,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
@@ -38,6 +39,7 @@ import { SearchField } from "@/components/ui/search-field";
 // Page sections, in order; ids are the jump-link anchors.
 const SECTIONS = [
   { id: "solar-ev", title: "Solar & EV Adoption" },
+  { id: "resources", title: "Resources" },
   { id: "austin-energy", title: "Austin Energy & Your Bill" },
   { id: "grid-tools", title: "Grid Planning Tools" },
   { id: "policy-work", title: "Policy work" },
@@ -310,6 +312,16 @@ const AustinAtGlance = () => {
               </ResponsiveContainer>
             </div>
           ),
+        },
+      ],
+      "resources": [
+        {
+          key: "data-center-careers",
+          to: "/data-center-careers",
+          title: "Data Center Careers",
+          description: "Explore reported construction and permanent job plans for Texas data centers, local hiring estimates and limitations. Separate from clean-energy workforce totals.",
+          cta: "Explore Data Center Jobs",
+          preview: <CouncilIconPreview icon={Server} className="h-[226px]" />,
         },
       ],
       "austin-energy": [

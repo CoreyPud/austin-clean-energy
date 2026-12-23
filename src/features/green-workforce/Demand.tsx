@@ -1,7 +1,6 @@
 import { CAREERS, POSTINGS } from './data';
 import type { CareerKey } from './data';
 import { Tag } from './Tag';
-import { DataCenterJobs } from './DataCenterJobs';
 
 export const TERM_MONTHS = 23; // Assumption: matches the budget model's 23-month term
 export const TARGET_PEOPLE = 570; // Sourced: EarthShare rep; the award record says approximately 570 Texans, unit unconfirmed
@@ -47,7 +46,6 @@ export function Demand() {
         <li>It does not say how many pay above the family-supporting wage. Starting pay for apprentices is often lower than the median.</li>
         <li>Battery and EV charging technicians, program roles and diesel technicians have no figure here.</li>
       </ul>
-      <DataCenterJobs />
     </section>
   );
 }
