@@ -24,3 +24,5 @@
 - [x] Clean Energy Careers: owner's Budget.tsx, credit.ts, data.ts and styles.css swapped in for the stand-ins.
 
 - [x] Austin budget: source explanations on hover/tap, adjustable expenses and aligned worksheet rows; verified calculations and phone layout.
+
+- [x] Clean Energy Careers: supplied data center jobs added under Demand with source explanations; calculations, desktop and mobile layout verified.

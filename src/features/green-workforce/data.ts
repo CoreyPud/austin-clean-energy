@@ -1,4 +1,5 @@
 // Data for the TGWC pathway finder prototype.
+import { DC_REPORT } from './dataCenter';
 // Every number carries a tag: S = sourced, D = derived (calculated here), A = assumption (my read, change it).
 export type Tag = 'S' | 'D' | 'A';
 export type Metro = 'Austin' | 'San Antonio' | 'Houston' | 'Dallas';
@@ -14,6 +15,7 @@ export interface Posting {
 
 export interface SourceNote { label: string; url: string; note: string }
 export const SOURCES: Record<string, SourceNote> = {
+  ercotDataCenter: { label: DC_REPORT.label, url: DC_REPORT.url, note: `${DC_REPORT.pages}. ${DC_REPORT.note}` },
   tsw: { label: 'Texas Self-Sufficient Wage, 2026 (TWC / Texas 2036 report)', url: 'https://lmi.twc.texas.gov', note: 'Family annual figure divided by 12 and by 352 gives a per-adult hourly wage. Austin uses the Travis County figure; the other three metros use county figures reported by Texas 2036 from TWC (not read from the TWC county table).' },
   onet: { label: 'Projections Central 2024-2034 via O*NET Texas trends pages', url: 'https://www.onetonline.org/link/localtrends/47-2111.00?st=TX&g=Go', note: 'Annual openings = growth plus replacement. Rounded to the nearest 10. A projection, not a count of vacancies.' },
   wb: { label: 'TGWC job database, Texas metros rev3 (Earth Share folder)', url: '', note: 'Postings and quality scores come from the workbook. Postings are samples seen Dec 15 to 17, 2026, mostly copies on job boards. Confirm on the employer page before applying.' },
