@@ -1,0 +1,71 @@
+/* Scoped .sp-* styles. Uses the site's own tokens when present; dark colors follow the .dark class. */
+.sp-root {
+  --sp-bg: var(--background, #f6f7f9);
+  --sp-card: var(--card, #ffffff);
+  --sp-ink: var(--foreground, #17202d);
+  --sp-mute: var(--muted-foreground, #586476);
+  --sp-line: var(--border, #d9dee6);
+  --sp-sun: #c77700;
+  --sp-sunfill: rgba(232, 150, 20, 0.28);
+  --sp-dem: #2a6fdb;
+  --sp-over: #a23b72;
+  --sp-overfill: rgba(162, 59, 114, 0.45);
+  --sp-btn: #16324f;
+  --sp-btnink: #ffffff;
+  background: var(--sp-bg);
+  color: var(--sp-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100%;
+}
+.dark .sp-root {
+  --sp-bg: var(--background, #0f141c);
+  --sp-card: var(--card, #171e29);
+  --sp-ink: var(--foreground, #e7ecf3);
+  --sp-mute: var(--muted-foreground, #9aa7ba);
+  --sp-line: var(--border, #2c3749);
+  --sp-sun: #e7a32b;
+  --sp-sunfill: rgba(231, 163, 43, 0.28);
+  --sp-dem: #6aa3f2;
+  --sp-over: #e06fa8;
+  --sp-overfill: rgba(224, 111, 168, 0.5);
+  --sp-btn: #8cc2ff;
+  --sp-btnink: #0d1520;
+  color-scheme: dark;
+}
+.sp-root *, .sp-root *::before, .sp-root *::after { box-sizing: border-box; }
+.sp-main { max-width: 920px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+.sp-root h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin: 0; text-wrap: balance; }
+.sp-root h2 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+.sp-root p { margin: 6px 0; }
+.sp-root b { font-weight: 700; }
+.sp-root small { font-size: 0.85em; }
+.sp-card, .sp-stat { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 10px; }
+.sp-card { padding: 14px; }
+.sp-root .sp-answer { font-size: 18px; line-height: 1.45; }
+.sp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.sp-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sp-label { font-weight: 600; min-width: 9.5em; }
+.sp-root button { font: inherit; padding: 5px 11px; border: 1px solid var(--sp-mute); border-radius: 7px; background: var(--sp-card); color: var(--sp-ink); cursor: pointer; }
+.sp-root button[aria-pressed="true"] { background: var(--sp-btn); border-color: var(--sp-btn); color: var(--sp-btnink); }
+.sp-root input[type="range"] { flex: 1; min-width: 150px; max-width: 360px; accent-color: var(--sp-dem); }
+.sp-root output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.sp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sp-stat { padding: 12px; }
+.sp-stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.sp-stat small { color: var(--sp-mute); }
+.sp-root svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.sp-root svg text { fill: var(--sp-mute); font-size: 12px; }
+.sp-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+.sp-legend i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; border-radius: 2px; }
+.sp-read { min-height: 1.5em; font-size: 13px; color: var(--sp-mute); font-variant-numeric: tabular-nums; }
+.sp-tag { display: inline-block; font-size: 11px; font-weight: 400; border: 1px solid var(--sp-mute); border-radius: 4px; padding: 0 4px; color: var(--sp-mute); vertical-align: 1px; }
+.sp-scroll { overflow-x: auto; }
+.sp-root table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.sp-root th, .sp-root td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--sp-line); }
+.sp-root a { color: var(--sp-dem); text-decoration: underline; }
+.sp-root ul { list-style: disc; padding-left: 20px; margin: 6px 0; }
+@media (max-width: 600px) {
+  .sp-stats { grid-template-columns: 1fr; }
+  .sp-label { min-width: 100%; }
+}

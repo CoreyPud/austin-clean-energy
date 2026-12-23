@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Users,
   ShoppingBag,
+  Sun,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
@@ -430,6 +431,14 @@ const AustinAtGlance = () => {
         },
       ],
       "grid-tools": [
+        {
+          key: "solar-peak",
+          to: "/solar-peak",
+          title: "Solar Peak: Austin in 15 Minutes",
+          description: "See when local solar could exceed estimated Austin demand, how much battery storage would help, and why neighborhood circuits matter.",
+          cta: "Explore the 15 Minutes",
+          preview: <CouncilIconPreview icon={Sun} className="h-[226px]" />,
+        },
         {
           key: "austin-der-planning",
           to: "/austin-der-planning",

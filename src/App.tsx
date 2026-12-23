@@ -92,6 +92,7 @@ import PermitKpi from "./pages/PermitKpi";
 import SolarCrm from "./pages/SolarCrm";
 import SolarMarketplace from "./pages/SolarMarketplace";
 import CleanEnergyCareers from "./pages/CleanEnergyCareers";
+import SolarPeakPage from "./pages/SolarPeakPage";
 import PeakSavingsCalculatorPage from "./pages/PeakSavingsCalculatorPage";
 import BuildingLoadCurves from "./pages/BuildingLoadCurves";
 import InnovationGapPage from "./pages/InnovationGap";
@@ -193,6 +194,7 @@ const AppRoutes = () => {
           <Route path="/solar-crm" element={<SolarCrm />} />
           <Route path="/used-solar-equipment-austin" element={<SolarMarketplace />} />
           <Route path="/clean-energy-careers" element={<CleanEnergyCareers />} />
+          <Route path="/solar-peak" element={<SolarPeakPage />} />
           <Route path="/peak-savings-irr-calculator" element={<PeakSavingsCalculatorPage />} />
           <Route path="/building-load-curves-battery" element={<BuildingLoadCurves />} />
           <Route path="/innovation-gap" element={<InnovationGapPage />} />

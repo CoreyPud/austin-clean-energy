@@ -1,0 +1,8 @@
+/* The supplied component expects complete CSS colors; this site stores HSL channels. */
+.solar-peak-page .sp-root {
+  --sp-bg: hsl(var(--background));
+  --sp-card: hsl(var(--card));
+  --sp-ink: hsl(var(--foreground));
+  --sp-mute: hsl(var(--muted-foreground));
+  --sp-line: hsl(var(--border));
+}

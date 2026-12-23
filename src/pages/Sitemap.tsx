@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb, ShoppingBag } from "lucide-react";
+import { Home, BarChart3, MapPin, Building2, Database, CalendarDays, Zap, BookOpen, Users, Gauge, TrendingUp, Activity, Network, Lightbulb, ShoppingBag, Sun } from "lucide-react";
 import { useSeo } from "@/hooks/use-seo";
 
 const publicPages = [
@@ -266,6 +266,12 @@ const publicPages = [
     title: "Clean Energy Careers",
     description: "Texas green job samples, wage comparisons, career pathways, skills practice and demand projections.",
     icon: BookOpen,
+  },
+  {
+    path: "/solar-peak",
+    title: "Solar Peak: Austin in 15 Minutes",
+    description: "Compare local solar buildouts with estimated Austin demand in 15-minute steps, with battery and circuit limits.",
+    icon: Sun,
   },
   {
     path: "/austin-clean-energy-calendar",
