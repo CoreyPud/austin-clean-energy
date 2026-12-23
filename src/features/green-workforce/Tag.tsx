@@ -18,7 +18,14 @@ export function Tag({ t, src, detail }: { t: TagT; src?: keyof typeof SOURCES; d
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button type="button" className={`tag tag-${t}`} aria-label={name} onMouseEnter={() => setOpen(true)}>
+        <button
+          type="button"
+          className={`tag tag-${t}`}
+          aria-label={name}
+          onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          onClick={event => { event.preventDefault(); setOpen(true); }}
+        >
           {NAME[t]} <span aria-hidden="true">ⓘ</span>
         </button>
       </PopoverTrigger>
