@@ -26,3 +26,4 @@
 - [x] Austin budget: source explanations on hover/tap, adjustable expenses and aligned worksheet rows; verified calculations and phone layout.
 
 - [x] Data Center Careers: moved supplied data center jobs to /data-center-careers with a separate Resources tile; removed the section and source note from Clean Energy Careers and verified calculations, source pop-ups and mobile layout.
+- [x] Apply rev10 career updates: clean-energy equipment estimates, build-rate and workforce comparisons, shared-trades analysis, and a Demand-tab link to the standalone Data Center Careers page; verified 23 calculations and desktop/mobile behavior.

@@ -1,5 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { CAREERS, POSTINGS } from './data';
 import type { CareerKey } from './data';
+import { DataCenterNote } from './DataCenterNote';
 import { Tag } from './Tag';
 
 export const TERM_MONTHS = 23; // Assumption: matches the budget model's 23-month term
@@ -13,6 +15,7 @@ export function demandTotals() {
 }
 
 export function Demand() {
+  const navigate = useNavigate();
   const keys = (Object.keys(CAREERS) as CareerKey[]).filter(k => CAREERS[k].stateOpenings !== null);
   const max = Math.max(...keys.map(k => CAREERS[k].stateOpenings ?? 0));
   const t = demandTotals();
@@ -39,6 +42,7 @@ export function Demand() {
         <p><strong>{t.annual.toLocaleString()}</strong> openings a year across these trades <Tag t="D" />, about <strong>{Math.round(t.term).toLocaleString()}</strong> over the {TERM_MONTHS}-month grant term <Tag t="A" src="mine" />.</p>
         <p>The 570 target is about <strong>{(t.share * 100).toFixed(1)}%</strong> of that <Tag t="D" />, if 570 means people placed.</p>
       </div>
+      <DataCenterNote onOpen={() => navigate('/data-center-careers')} />
       <h3>What this does not tell you</h3>
       <ul className="plain">
         <li>It is a statewide projection, not a count of openings you can apply to this week.</li>

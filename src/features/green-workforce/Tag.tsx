@@ -10,10 +10,12 @@ const EXPLANATION: Record<TagT, string> = {
   A: 'An editable planning assumption or your own input, not a measured fact or a guaranteed outcome.',
 };
 
+type TagSource = { label: string; url?: string; note?: string };
+
 // Open on hover, keyboard focus or tap; source links remain clickable.
-export function Tag({ t, src, detail }: { t: TagT; src?: keyof typeof SOURCES; detail?: string }) {
+export function Tag({ t, src, source, detail }: { t: TagT; src?: keyof typeof SOURCES; source?: TagSource; detail?: string }) {
   const [open, setOpen] = useState(false);
-  const note = src ? SOURCES[src] : undefined;
+  const note = source ?? (src ? SOURCES[src] : undefined);
   const name = `Source: ${note?.label ?? NAME[t]}`;
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -33,7 +35,7 @@ export function Tag({ t, src, detail }: { t: TagT; src?: keyof typeof SOURCES; d
         <strong>{note?.label ?? NAME[t]}</strong>
         <p className="mt-2">{EXPLANATION[t]}</p>
         {detail && <p className="mt-2">{detail}</p>}
-        {note && <p className="mt-2">{note.note}</p>}
+        {note?.note && <p className="mt-2">{note.note}</p>}
         {note?.url && <a className="mt-3 inline-block text-primary underline" href={note.url} target="_blank" rel="noopener noreferrer">View original source</a>}
         {note && !note.url && <p className="mt-2 text-muted-foreground">No public source link was supplied.</p>}
       </PopoverContent>
