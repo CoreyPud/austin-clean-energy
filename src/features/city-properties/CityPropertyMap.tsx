@@ -161,7 +161,7 @@ export default function CityPropertyMap() {
             <ArrowLeft className="h-4 w-4" />
             Back to Austin at a Glance
           </Link>
-          <h1 className="text-2xl md:text-3xl font-semibold">City of Austin Property</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold">Solar &amp; Storage at City of Austin Properties</h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
             The 222 facilities on the City's 2026 citywide facilities list, with a first-pass estimate of how much solar could fit on each main building and across the rest of each City-owned site. Hover a dot for details, or search and filter to narrow the list.
           </p>
