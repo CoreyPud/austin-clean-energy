@@ -409,6 +409,16 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     date: "Apr 23, 2026",
     year: "2025–26",
     kind: "contract",
+    title: "Council approves up to 8 MW of solar at the FM 812 Landfill",
+    body:
+      "Council approves Item 7 on consent, 10–0, authorizing negotiation and execution of an agreement with UPower Energy LLC for up to 8 MW of solar at the closed City-owned FM 812 Landfill. The agreement allows up to $1.5 million per year for up to 25 years, totaling up to $37.5 million; the first year's funding is contingent on approval of Austin Energy's FY 2026–27 operating budget. The October 2025 solicitation identified approximately 58 acres of usable landfill surface for expanding Community Solar. An April 20 City memorandum expects the facility to operate no later than 2028 and describes it as the City's largest single-site solar installation. This is a contract authorization and planned capacity, not an operating solar farm; it is separate from the Big Sun Solar and PowerFin municipal portfolios approved the same day.",
+    source: "Austin City Council, Apr 23, 2026, Item 7 — approved minutes",
+    sourceUrl: "https://services.austintexas.gov/edims/document.cfm?id=474389",
+  },
+  {
+    date: "Apr 23, 2026",
+    year: "2025–26",
+    kind: "contract",
     title: "Council approves Big Sun Solar's City-owned solar portfolio",
     body:
       "Council approves Item 23 on consent, authorizing a contract with GS Solar LLC (d/b/a Big Sun Solar) for City-owned solar installations, including annual maintenance. The spending authorization is up to $76.5 million for an initial five-year term with five optional five-year extensions (up to 30 years total); funding beyond the $1.3 million available in Austin Energy's capital budget depends on future budgets. These systems earn utility bill credits at Austin Energy's Value of Solar rate. Together with the PowerFin portfolio approved the same day, the City projects at least 30 MW AC across dozens of City buildings and properties — including libraries, recreation centers, offices and warehouses — and at least $20 million in combined net profit over 25 years. Those are projected full-buildout outcomes, not installed capacity or realized savings; the City's announcement anticipates phased construction.",
@@ -462,6 +472,26 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
       "The Jupiter Power/Balcones Ridge battery contract — unlike the gas peakers — comes to Council for an open, recorded vote, and passes 10–0.",
     source: "Austin City Council, Jul 23, 2026",
   },
+  {
+    date: "Oct 26, 2026",
+    year: "2025–26",
+    kind: "policy",
+    title: "Austin Energy opens a carbon-free RFP for up to 1 GW",
+    body:
+      "Austin Energy issues its 2026 Carbon-Free Request for Proposals for up to 1,000 MW across one or more projects in ERCOT, with preference for resources deliverable to the Austin Energy Load Zone (LZ_AEN). It seeks long-term purchases of energy, capacity and environmental attributes from solar, wind, geothermal, nuclear and other carbon-free technologies, including co-located battery storage; existing assets, repowers and new projects may participate. Questions are due November 5 and proposals December 7, both at 6 p.m. Central time as listed by Austin Energy. The solicitation supports the utility's 2035 carbon-free goal. The 1 GW is a procurement ceiling, not awarded contracts, installed capacity or a guarantee of how much will be purchased.",
+    source: "Austin Energy — 2026 Carbon-Free RFP and official schedule",
+    sourceUrl: "https://austinenergy.com/contractors/working-with-austin-energy/rfps/All-Resource-RFP",
+  },
+  {
+    date: "Nov 16, 2026",
+    year: "2025–26",
+    kind: "policy",
+    title: "November clarifications define the 1 GW carbon-free solicitation",
+    body:
+      "Austin Energy publishes its Questions & Answers for the carbon-free RFP opened October 26. The clarifications explicitly exclude natural gas-fired generation and standalone battery storage from this solicitation; co-located batteries remain eligible. Austin Energy anticipates a separate solicitation for standalone storage within its load zone. The carbon-free proposals are due December 7, 2026, at 6 p.m. Central time. This November milestone clarifies the same up-to-1-GW procurement, not an additional gigawatt or a contract award.",
+    source: "Austin Energy — Carbon-Free RFP Questions & Answers, Nov 16, 2026",
+    sourceUrl: "https://austinenergy.com/-/media/Project/Websites/AustinEnergy/Contractors/RFPs/All-Resource-RFP-2026/Austin-Energy-Carbon-Free-RFP--QA.pdf",
+  },
 ];
 
 export const KIND_LABEL: Record<TimelineKind, string> = {
@@ -473,6 +503,8 @@ export const KIND_LABEL: Record<TimelineKind, string> = {
 export const TIMELINE_SOURCES = [
   "Austin Energy internal and public documents, 1982–2026 (services.austintexas.gov/edims; austinenergy.com/about/history)",
   "City of Austin municipal solar announcement and Council Item 23 authorization, Apr 23, 2026 (austintexas.gov)",
+  "FM 812 Landfill solar: Council Item 7 approved minutes, Apr 23, 2026; City memorandum, Apr 20, 2026 (EDIMS #474389 and #471976); Austin Energy landfill RFP",
+  "Austin Energy 2026 Carbon-Free RFP, issued Oct 26, 2026, and Questions & Answers, Nov 16, 2026 (austinenergy.com)",
   "Austin Monitor, Austin Chronicle, Austin Current, Community Impact, KUT, and Statesman reporting, 2013–2026",
   "Ascend Analytics case study on the Austin Energy 2035 resource plan",
   "Austin City Council and Environmental Commission agendas and minutes, 2013–2026",
