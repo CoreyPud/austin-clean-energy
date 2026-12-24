@@ -63,6 +63,18 @@ Far Roof,AFM,Austin Facilities Management,9,3 Main St,30.2,-97.7,city,3 MAIN ST,
     assert.equal(a.openLandMw, 1);
   });
 
+  it("sizes the whole-site battery from roofs plus parking, excludes open land, and follows sizing controls", () => {
+    const site = { ...list[0], siteBasis: "city", siteRoofKw: 1000, parkingKw: 1000, openLandKw: 5000 } as typeof list[number];
+    const a = siteAuditStats([site]);
+    assert.equal(a.batteryMw, 1);
+    assert.equal(a.batteryMwh, 2);
+    const adjusted = siteAuditStats([site], 0.75, 4);
+    assert.equal(adjusted.batteryMw, 1.5);
+    assert.equal(adjusted.batteryMwh, 6);
+    assert.equal(siteAuditStats([]).batteryMw, 0);
+    assert.deepEqual(facilityBattery(site, 0.5, 2), { kw: 120, kwh: 240 });
+  });
+
   it("filters by search, department, district, size and confirmation", () => {
     assert.deepEqual(filterFacilities(list, { ...DEFAULT_FILTERS, q: "fire" }).map((s) => s.name), ["Fire Station #29"]);
     assert.equal(filterFacilities(list, { ...DEFAULT_FILTERS, group: "Public Safety" }).length, 1);

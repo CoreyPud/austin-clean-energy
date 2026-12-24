@@ -161,14 +161,16 @@ export function auditRoofKw(f: Facility): number {
 /** Roofs plus parking canopies. Open land is reported beside it, never inside it. */
 export const auditTotalKw = (f: Facility) => auditRoofKw(f) + f.parkingKw;
 
-export function siteAuditStats(list: Facility[]) {
+export function siteAuditStats(list: Facility[], ratio = BATTERY_DEFAULTS.ratio, hours = BATTERY_DEFAULTS.hours) {
   const sum = (pick: (f: Facility) => number) => list.reduce((a, f) => a + pick(f), 0);
   const roofMw = sum(auditRoofKw) / 1000, parkingMw = sum((f) => f.parkingKw) / 1000;
+  const battery = batteryEstimate((roofMw + parkingMw) * 1000, ratio, hours);
   return {
     audited: list.filter((f) => f.siteBasis && !f.countedUnder).length,
     singleBuilding: list.filter((f) => !f.siteBasis && f.solarStatus === "ok").length,
     buildings: sum((f) => f.siteBuildings),
     roofMw, parkingMw, totalMw: roofMw + parkingMw,
+    batteryMw: battery.kw / 1000, batteryMwh: battery.kwh / 1000,
     parkingAcres: sum((f) => f.parkingSqft) / SQFT_PER_ACRE,
     openLandAcres: sum((f) => f.openLandSqft) / SQFT_PER_ACRE,
     openLandMw: sum((f) => f.openLandKw) / 1000,

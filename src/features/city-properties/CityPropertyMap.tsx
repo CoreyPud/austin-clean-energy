@@ -136,7 +136,7 @@ export default function CityPropertyMap() {
 
   const filtered = useMemo(() => filterFacilities(all, f), [all, f]);
   const stats = useMemo(() => facilityStats(filtered, f.ratio, f.hours), [filtered, f.ratio, f.hours]);
-  const audit = useMemo(() => siteAuditStats(filtered), [filtered]);
+  const audit = useMemo(() => siteAuditStats(filtered, f.ratio, f.hours), [filtered, f.ratio, f.hours]);
   const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.startKw ?? 0) - (a.startKw ?? 0)), [filtered]);
   const table = useMemo(() => [...filtered].sort((a, b) => (b.startKw ?? -1) - (a.startKw ?? -1)), [filtered]);
   const groupCounts = useMemo(() => {
@@ -181,7 +181,7 @@ export default function CityPropertyMap() {
               ["Parking canopies", `${fmt(audit.parkingMw, 1)} MW DC`, `${fmt(audit.parkingAcres)} acres of lots · assumption: ${CANOPY_COVERAGE * 100}% covered`],
               ["Roofs + parking", `${fmt(audit.totalMw, 1)} MW DC`, `compare: City projection of ${CITY_PROJECTION_MW_AC} MW AC`],
               ["Open land, not in the total", `${fmt(audit.openLandMw, 1)} MW DC`, `${fmt(audit.openLandAcres)} acres · not screened for parkland or flooding`],
-              ["Battery estimate, initial layouts", `${fmt(stats.batteryMw, 1)} MW / ${fmt(stats.batteryMwh, 1)} MWh`, `${f.ratio.toFixed(2)} × solar kW · ${f.hours} hr · matches the Battery column in the table`],
+              ["Battery estimate, whole site", `${fmt(audit.batteryMw, 1)} MW / ${fmt(audit.batteryMwh, 1)} MWh`, `${f.ratio.toFixed(2)} × roofs + parking solar kW · ${f.hours} hr · excludes open land`],
             ].map(([label, value, sub]) => (
               <div key={label} className="border rounded-md p-3">
                 <p className="text-xs text-muted-foreground">{label}</p>
@@ -355,7 +355,7 @@ export default function CityPropertyMap() {
             <li><span className="text-foreground">Locations:</span> 212 addresses were matched to the City's official address points. Seven were placed by the U.S. Census street geocoder (street-level estimates), and three could not be located and appear only in the table.</li>
             <li><span className="text-foreground">Initial solar layout:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more. Larger roofs start at 60% of the roof maximum sq footage; smaller roofs start at a size matched to a typical commercial bill. It is the size the full solar layout starts with, and you can adjust it there.</li>
             <li><span className="text-foreground">Yearly output:</span> the estimated output of the initial solar layout, not of a completely filled roof.</li>
-            <li><span className="text-foreground">Battery estimate:</span> the same rule of thumb as the <Link to="/austin-der-planning" className="underline">Austin DER Planning</Link> map. Battery power (kW) = initial solar layout kW × the share you set under "Battery sizing"; battery energy (kWh) = that power × the hours of discharge. It does not use the building's actual electricity use, electrical service size or feeder capacity, and every site still needs an Austin Energy interconnection review.</li>
+            <li><span className="text-foreground">Battery estimate:</span> the same rule of thumb as the <Link to="/austin-der-planning" className="underline">Austin DER Planning</Link> map. The whole-site tile uses roofs + parking solar kW, excluding open land; the table and property details still use initial solar layout kW. Battery power (kW) = the applicable solar kW × the share you set under "Battery sizing"; battery energy (kWh) = that power × the hours of discharge. It does not use the building's actual electricity use, electrical service size or feeder capacity, and every site still needs an Austin Energy interconnection review.</li>
             <li><span className="text-foreground">Whole-site audit, land:</span> for each address, the City-owned parcels within {SITE_RADIUS_FT} ft, from the City's map of parcels it owns. Where that map has no parcel, the county tax parcel at the address is used only if the tax roll lists the City as owner. Facilities with neither keep the single-building figure and get no parking or land. Land shared by several facilities is counted once.</li>
             <li><span className="text-foreground">Whole-site audit, roofs:</span> every building of 2,000 sq ft or more on that land, from the City's 2025 land-cover map, each with its own Google Solar reading and the same layout rules, filled to the roof maximum rather than the 60% starting size. City-owned land can carry buildings leased to others, which are not separated out.</li>
             <li><span className="text-foreground">Parking canopies (assumption):</span> paved and unpaved parking of 5,000 sq ft or more on that land, minus 2022 tree cover, from City maps. The size assumes canopies over {CANOPY_COVERAGE * 100}% of the lot at {CANOPY_WATTS_PER_SQFT} watts per sq ft of canopy. Parking garages are not included.</li>
