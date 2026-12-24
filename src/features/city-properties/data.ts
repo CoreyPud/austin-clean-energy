@@ -19,7 +19,7 @@ export const SITE_RADIUS_FT = 500;
 /** Planning assumptions for areas the roof model cannot lay out; shown on the page as assumptions. */
 export const CANOPY_COVERAGE = 0.4;        // share of a parking lot's area under solar canopies
 export const CANOPY_WATTS_PER_SQFT = 17;   // panel rating per sq ft of canopy
-export const GROUND_ACRES_PER_MW = 4;      // fixed ground-mounted rows, including spacing
+export const GROUND_ACRES_PER_MW = 2.1;    // fixed ground-mounted rows, including spacing
 export const SQFT_PER_ACRE = 43560;
 /** The City's stated projection for its April 2026 municipal solar contracts. */
 export const CITY_PROJECTION_MW_AC = 30;

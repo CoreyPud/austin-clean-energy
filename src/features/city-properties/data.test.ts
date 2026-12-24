@@ -42,14 +42,14 @@ describe("city property solar screening", () => {
     assert.equal(s.batteryMwh, 0.24);
   });
 
-  it("sizes parking canopies at 40% of the lot and 17 W per sq ft, and open land at 4 acres per MW", () => {
+  it("sizes parking canopies at 40% of the lot and 17 W per sq ft, and open land at 2.1 acres per MW", () => {
     assert.equal(parkingCanopyKw(10000), 68);
-    assert.equal(openLandKw(43560 * 4), 1000);
+    assert.equal(openLandKw(43560 * 2.1), 1000);
   });
 
   it("audits every City-owned roof on a confirmed site, keeps open land out of the total and falls back to one confirmed building", () => {
     const site = parseFacilities(`name,department,group,district,address,lat,lon,location_method,matched_address,solar_status,google_max_kw,roof_sqft,building_distance_ft,imagery,imagery_quality,panels,panel_watts,sunshine_hours,site_basis,site_buildings,site_roof_sqft,site_panels,parking_sqft,open_land_sqft,counted_under
-Service Center,Fleet,Austin Fleet Mobility Services,2,1 Yard Rd,30.2,-97.7,city,1 YARD RD,ok,300,20000,50,2023-12,HIGH,500,400,1740,city,3,90000,2500,100000,87120,
+Service Center,Fleet,Austin Fleet Mobility Services,2,1 Yard Rd,30.2,-97.7,city,1 YARD RD,ok,300,20000,50,2023-12,HIGH,500,400,1740,city,3,90000,2500,100000,91476,
 Annex,Fleet,Austin Fleet Mobility Services,2,1 Yard Rd,30.2,-97.7,city,1 YARD RD,ok,300,20000,50,2023-12,HIGH,500,400,1740,city,0,0,0,0,0,Service Center
 Leased Office,AFM,Austin Facilities Management,9,2 Main St,30.2,-97.7,city,2 MAIN ST,ok,300,20000,50,2023-12,HIGH,500,400,1740,,,,,,,
 Far Roof,AFM,Austin Facilities Management,9,3 Main St,30.2,-97.7,city,3 MAIN ST,ok,300,20000,400,2023-12,HIGH,500,400,1740,,,,,,,`);
@@ -60,7 +60,7 @@ Far Roof,AFM,Austin Facilities Management,9,3 Main St,30.2,-97.7,city,3 MAIN ST,
     assert.equal(a.roofMw, 1.2);
     assert.equal(a.parkingMw, 0.68);
     assert.equal(a.totalMw, 1.88);
-    assert.equal(a.openLandMw, 0.5);
+    assert.equal(a.openLandMw, 1);
   });
 
   it("filters by search, department, district, size and confirmation", () => {
