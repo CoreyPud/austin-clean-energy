@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   type Facility, type Filters, DEFAULT_FILTERS, GROUPS,
   LAYOUT_PROPERTY_TYPE, DURATION_OPTIONS, SITE_RADIUS_FT, CANOPY_COVERAGE, CANOPY_WATTS_PER_SQFT, GROUND_ACRES_PER_MW, SQFT_PER_ACRE, CITY_PROJECTION_MW_AC,
-  auditRoofKw, auditTotalKw, siteAuditStats, districtLabel, facilityBattery, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
+  auditRoofKw, auditTotalKw, siteAuditStats, districtLabel, facilityBattery, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
 } from "./data";
 
 const AUSTIN: [number, number] = [30.3, -97.75];
@@ -135,6 +135,7 @@ export default function CityPropertyMap() {
   }, []);
 
   const filtered = useMemo(() => filterFacilities(all, f), [all, f]);
+  const stats = useMemo(() => facilityStats(filtered, f.ratio, f.hours), [filtered, f.ratio, f.hours]);
   const audit = useMemo(() => siteAuditStats(filtered), [filtered]);
   const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.startKw ?? 0) - (a.startKw ?? 0)), [filtered]);
   const table = useMemo(() => [...filtered].sort((a, b) => (b.startKw ?? -1) - (a.startKw ?? -1)), [filtered]);
@@ -174,12 +175,13 @@ export default function CityPropertyMap() {
               The City projects at least {CITY_PROJECTION_MW_AC} MW AC from its April 2026 solar contracts; that figure is power delivered (AC), so it needs more than {CITY_PROJECTION_MW_AC} MW DC of panels, and it can include sites that are not on this list.
             </p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
             {[
               ["Rooftops, filled", `${fmt(audit.roofMw, 1)} MW DC`, `${fmt(audit.buildings)} City-owned buildings, plus ${fmt(audit.singleBuilding)} single-building sites`],
               ["Parking canopies", `${fmt(audit.parkingMw, 1)} MW DC`, `${fmt(audit.parkingAcres)} acres of lots · assumption: ${CANOPY_COVERAGE * 100}% covered`],
               ["Roofs + parking", `${fmt(audit.totalMw, 1)} MW DC`, `compare: City projection of ${CITY_PROJECTION_MW_AC} MW AC`],
               ["Open land, not in the total", `${fmt(audit.openLandMw, 1)} MW DC`, `${fmt(audit.openLandAcres)} acres · not screened for parkland or flooding`],
+              ["Battery estimate, initial layouts", `${fmt(stats.batteryMw, 1)} MW / ${fmt(stats.batteryMwh, 1)} MWh`, `${f.ratio.toFixed(2)} × solar kW · ${f.hours} hr · matches the Battery column in the table`],
             ].map(([label, value, sub]) => (
               <div key={label} className="border rounded-md p-3">
                 <p className="text-xs text-muted-foreground">{label}</p>
