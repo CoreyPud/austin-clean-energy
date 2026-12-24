@@ -406,6 +406,26 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     source: "Austin Energy news release, Apr 2026",
   },
   {
+    date: "Apr 23, 2026",
+    year: "2025–26",
+    kind: "contract",
+    title: "Council approves Big Sun Solar's City-owned solar portfolio",
+    body:
+      "Council approves Item 23 on consent, authorizing a contract with GS Solar LLC (d/b/a Big Sun Solar) for City-owned solar installations, including annual maintenance. The spending authorization is up to $76.5 million for an initial five-year term with five optional five-year extensions (up to 30 years total); funding beyond the $1.3 million available in Austin Energy's capital budget depends on future budgets. These systems earn utility bill credits at Austin Energy's Value of Solar rate. Together with the PowerFin portfolio approved the same day, the City projects at least 30 MW AC across dozens of City buildings and properties — including libraries, recreation centers, offices and warehouses — and at least $20 million in combined net profit over 25 years. Those are projected full-buildout outcomes, not installed capacity or realized savings; the City's announcement anticipates phased construction.",
+    source: "Austin City Council, Apr 23, 2026, Item 23 — contract authorization",
+    sourceUrl: "https://www.austintexas.gov/council/2026/20260423-reg#023",
+  },
+  {
+    date: "Apr 23, 2026",
+    year: "2025–26",
+    kind: "contract",
+    title: "Council approves PowerFin solar on City property for Community Solar",
+    body:
+      "The second contract authorized under Item 23 is with PowerFin Texas Solar Projects LLC for up to 25 years, with estimated revenue to the City of $17.7 million — not a City spending authorization. PowerFin's systems are third-party-owned on City property: the contractor makes annual payments to the City for use of its facilities and receives Austin Energy payments for electricity at the Solar Standard Offer Rate. The portfolio contributes to Austin Energy's Community Solar program and is part of the combined 30 MW AC municipal solar initiative. The City traces the initiative to a May 2025 Council resolution led by Ryan Alter; April's approval authorizes the contracts, rather than confirming that the systems are already operating.",
+    source: "City of Austin, Apr 23, 2026 — municipal solar announcement",
+    sourceUrl: "https://www.austintexas.gov/climate/news/here-comes-sun-austin-expand-solar-across-city-facilities",
+  },
+  {
     date: "May 11, 2026",
     year: "2025–26",
     kind: "policy",
@@ -452,6 +472,7 @@ export const KIND_LABEL: Record<TimelineKind, string> = {
 
 export const TIMELINE_SOURCES = [
   "Austin Energy internal and public documents, 1982–2026 (services.austintexas.gov/edims; austinenergy.com/about/history)",
+  "City of Austin municipal solar announcement and Council Item 23 authorization, Apr 23, 2026 (austintexas.gov)",
   "Austin Monitor, Austin Chronicle, Austin Current, Community Impact, KUT, and Statesman reporting, 2013–2026",
   "Ascend Analytics case study on the Austin Energy 2035 resource plan",
   "Austin City Council and Environmental Commission agendas and minutes, 2013–2026",
