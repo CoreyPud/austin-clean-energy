@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { layoutSizes, facilityBattery, DEFAULT_FILTERS, GROUPS, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities } from "./data";
+import { siteAuditStats, auditRoofKw, parkingCanopyKw, openLandKw, layoutSizes, facilityBattery, DEFAULT_FILTERS, GROUPS, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities } from "./data";
 
 const csv = `name,department,group,district,address,lat,lon,location_method,matched_address,solar_status,google_max_kw,roof_sqft,building_distance_ft,imagery,imagery_quality,panels,panel_watts,sunshine_hours
 City Hall,Austin Facilities Management,Austin Facilities Management,9,301 W 2nd St,30.26,-97.74,city,301 W 2ND ST,ok,620,43000,90,2023-12,HIGH,1000,400,1740
@@ -40,6 +40,27 @@ describe("city property solar screening", () => {
     const s = facilityStats(list);
     assert.equal(s.batteryMw, 0.12);
     assert.equal(s.batteryMwh, 0.24);
+  });
+
+  it("sizes parking canopies at 40% of the lot and 17 W per sq ft, and open land at 4 acres per MW", () => {
+    assert.equal(parkingCanopyKw(10000), 68);
+    assert.equal(openLandKw(43560 * 4), 1000);
+  });
+
+  it("audits every City-owned roof on a confirmed site, keeps open land out of the total and falls back to one confirmed building", () => {
+    const site = parseFacilities(`name,department,group,district,address,lat,lon,location_method,matched_address,solar_status,google_max_kw,roof_sqft,building_distance_ft,imagery,imagery_quality,panels,panel_watts,sunshine_hours,site_basis,site_buildings,site_roof_sqft,site_panels,parking_sqft,open_land_sqft,counted_under
+Service Center,Fleet,Austin Fleet Mobility Services,2,1 Yard Rd,30.2,-97.7,city,1 YARD RD,ok,300,20000,50,2023-12,HIGH,500,400,1740,city,3,90000,2500,100000,87120,
+Annex,Fleet,Austin Fleet Mobility Services,2,1 Yard Rd,30.2,-97.7,city,1 YARD RD,ok,300,20000,50,2023-12,HIGH,500,400,1740,city,0,0,0,0,0,Service Center
+Leased Office,AFM,Austin Facilities Management,9,2 Main St,30.2,-97.7,city,2 MAIN ST,ok,300,20000,50,2023-12,HIGH,500,400,1740,,,,,,,
+Far Roof,AFM,Austin Facilities Management,9,3 Main St,30.2,-97.7,city,3 MAIN ST,ok,300,20000,400,2023-12,HIGH,500,400,1740,,,,,,,`);
+    assert.deepEqual(site.map(auditRoofKw), [1000, 0, 200, 0]);
+    const a = siteAuditStats(site);
+    assert.equal(a.audited, 1);
+    assert.equal(a.singleBuilding, 2);
+    assert.equal(a.roofMw, 1.2);
+    assert.equal(a.parkingMw, 0.68);
+    assert.equal(a.totalMw, 1.88);
+    assert.equal(a.openLandMw, 0.5);
   });
 
   it("filters by search, department, district, size and confirmation", () => {

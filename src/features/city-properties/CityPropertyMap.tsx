@@ -14,7 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   type Facility, type Filters, DEFAULT_FILTERS, GROUPS, MAX_BUILDING_MATCH_FT,
-  LAYOUT_PROPERTY_TYPE, DURATION_OPTIONS, districtLabel, facilityBattery, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
+  LAYOUT_PROPERTY_TYPE, DURATION_OPTIONS, SITE_RADIUS_FT, CANOPY_COVERAGE, CANOPY_WATTS_PER_SQFT, GROUND_ACRES_PER_MW, SQFT_PER_ACRE, CITY_PROJECTION_MW_AC,
+  auditRoofKw, auditTotalKw, siteAuditStats, districtLabel, facilityBattery, facilityStats, filterFacilities, filtersFromParams, filtersToParams, isRoofConfirmed, parseFacilities,
 } from "./data";
 
 const AUSTIN: [number, number] = [30.3, -97.75];
@@ -61,6 +62,16 @@ function SolarFacts({ s, ratio, hours }: { s: Facility; ratio: number; hours: nu
       )}
       {battery && <p><span className="font-medium">Battery estimate:</span> {fmt(battery.kw, 1)} kW / {fmt(battery.kwh)} kWh ({ratio.toFixed(2)} × solar kW, {hours} hr)</p>}
       <p><span className="font-medium">Roof area measured:</span> {fmt(s.roofSqft ?? 0)} sq ft</p>
+      {s.siteBasis && (s.countedUnder ? (
+        <p><span className="font-medium">Whole site:</span> counted under {s.countedUnder}, which shares this land</p>
+      ) : (
+        <>
+          <p><span className="font-medium">Whole site, all roofs:</span> {fmt(s.siteRoofKw, 1)} kW DC on {fmt(s.siteBuildings)} City-owned building{s.siteBuildings === 1 ? "" : "s"} within {SITE_RADIUS_FT} ft</p>
+          <p><span className="font-medium">Parking lots:</span> {fmt(s.parkingSqft / SQFT_PER_ACRE, 1)} acres, about {fmt(s.parkingKw)} kW DC of canopies</p>
+          <p><span className="font-medium">Open land (not screened):</span> {fmt(s.openLandSqft / SQFT_PER_ACRE, 1)} acres{s.openLandKw > 0 ? `, about ${fmt(s.openLandKw)} kW DC` : ""}</p>
+        </>
+      ))}
+      {!s.siteBasis && <p className="text-muted-foreground">No City-owned parcel was found at this address, so only the one building is measured.</p>}
       {kw > 0 && <p className="text-muted-foreground">Initial estimate. More engineering is needed to confirm the actual system size.</p>}
       {!confirmed && (
         <p className="text-destructive">
@@ -125,6 +136,7 @@ export default function CityPropertyMap() {
 
   const filtered = useMemo(() => filterFacilities(all, f), [all, f]);
   const stats = useMemo(() => facilityStats(filtered, f.ratio, f.hours), [filtered, f.ratio, f.hours]);
+  const audit = useMemo(() => siteAuditStats(filtered), [filtered]);
   const onMap = useMemo(() => filtered.filter((s) => s.lat != null).sort((a, b) => (b.startKw ?? 0) - (a.startKw ?? 0)), [filtered]);
   const table = useMemo(() => [...filtered].sort((a, b) => (b.startKw ?? -1) - (a.startKw ?? -1)), [filtered]);
   const groupCounts = useMemo(() => {
@@ -151,7 +163,7 @@ export default function CityPropertyMap() {
           </Link>
           <h1 className="text-2xl md:text-3xl font-semibold">City of Austin Property</h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
-            The 222 facilities on the City's 2026 citywide facilities list, with a first-pass estimate of how much rooftop solar could fit on each main building. Hover a dot for details, or search and filter to narrow the list.
+            The 222 facilities on the City's 2026 citywide facilities list, with a first-pass estimate of how much solar could fit on each main building and across the rest of each City-owned site. Hover a dot for details, or search and filter to narrow the list.
           </p>
         </header>
 
@@ -170,6 +182,31 @@ export default function CityPropertyMap() {
             </div>
           ))}
         </div>
+
+        <section className="bg-card border rounded-md p-4 space-y-3" data-testid="coa-site-audit" aria-labelledby="coa-site-audit-title">
+          <div>
+            <h2 id="coa-site-audit-title" className="font-semibold text-base">Whole-site audit: City-owned land within {SITE_RADIUS_FT} ft of each address</h2>
+            <p className="text-sm text-muted-foreground max-w-4xl">
+              The cards above count one building per address at its starting layout. This audit fills every City-owned roof on {fmt(audit.audited)} sites and adds their parking lots.
+              The City projects at least {CITY_PROJECTION_MW_AC} MW AC from its April 2026 solar contracts; that figure is power delivered (AC), so it needs more than {CITY_PROJECTION_MW_AC} MW DC of panels, and it can include sites that are not on this list.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              ["Rooftops, filled", `${fmt(audit.roofMw, 1)} MW DC`, `${fmt(audit.buildings)} City-owned buildings, plus ${fmt(audit.singleBuilding)} single-building sites`],
+              ["Parking canopies", `${fmt(audit.parkingMw, 1)} MW DC`, `${fmt(audit.parkingAcres)} acres of lots · assumption: ${CANOPY_COVERAGE * 100}% covered`],
+              ["Roofs + parking", `${fmt(audit.totalMw, 1)} MW DC`, `compare: City projection of ${CITY_PROJECTION_MW_AC} MW AC`],
+              ["Open land, not in the total", `${fmt(audit.openLandMw, 1)} MW DC`, `${fmt(audit.openLandAcres)} acres · not screened for parkland or flooding`],
+            ].map(([label, value, sub]) => (
+              <div key={label} className="border rounded-md p-3">
+                <p className="text-xs text-muted-foreground">{label}</p>
+                <p className="coa-num text-2xl font-semibold">{value}</p>
+                <p className="text-xs text-muted-foreground">{sub}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">Roof sizes come from Google Solar readings under the layout rules below. Parking and open-land sizes are planning assumptions applied to areas measured from City maps, not designs.</p>
+        </section>
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
@@ -298,6 +335,7 @@ export default function CityPropertyMap() {
                 <th className="py-2.5 px-3">Address</th>
                 <th className="py-2.5 px-3 text-right">Initial solar layout (kW DC)</th>
                 <th className="py-2.5 px-3 text-right">Solar output (kWh/year)</th>
+                <th className="py-2.5 px-3 text-right">Whole site: roofs + parking (kW DC)</th>
                 <th className="py-2.5 px-3 text-right">Battery (kW / kWh)</th>
                 <th className="py-2.5 px-3 text-right">Roof (sq ft)</th>
               </tr>
@@ -313,12 +351,13 @@ export default function CityPropertyMap() {
                     <td className="py-2 px-3">{s.address}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? <>{fmt(s.startKw ?? 0, 1)}{!isRoofConfirmed(s) && <span className="text-destructive" title="Roof match not confirmed; not counted in totals"> *</span>}</> : "Not measured"}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.startKwh ?? 0) : "–"}</td>
+                    <td className="py-2 px-3 text-right coa-num whitespace-nowrap">{!ok ? "–" : s.countedUnder ? <span className="text-muted-foreground" title={`Counted under ${s.countedUnder}`}>shared site</span> : <span title={`Roofs ${fmt(auditRoofKw(s))} kW + parking ${fmt(s.parkingKw)} kW`}>{fmt(auditTotalKw(s))}</span>}</td>
                     <td className="py-2 px-3 text-right coa-num whitespace-nowrap">{(() => { const b = facilityBattery(s, f.ratio, f.hours); return b ? `${fmt(b.kw)} / ${fmt(b.kwh)}` : "–"; })()}</td>
                     <td className="py-2 px-3 text-right coa-num">{ok ? fmt(s.roofSqft ?? 0) : "–"}</td>
                   </tr>
                 );
               })}
-              {!table.length && !error && <tr><td colSpan={8} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
+              {!table.length && !error && <tr><td colSpan={9} className="py-6 px-3 text-center text-muted-foreground">{all.length ? "No properties match these filters." : "Loading properties…"}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -332,8 +371,11 @@ export default function CityPropertyMap() {
             <li><span className="text-foreground">Initial solar layout:</span> a one-time Google Solar reading of the single building closest to each address, run through the same rules as the full solar layout: roof-edge setbacks, walkways around rooftop equipment, panels with at least 80% of ideal sun, and roof surfaces of 2,000 sq ft or more. Larger roofs start at 60% of the roof maximum sq footage; smaller roofs start at a size matched to a typical commercial bill. It is the size the full solar layout starts with, and you can adjust it there.</li>
             <li><span className="text-foreground">Yearly output:</span> the estimated output of the initial solar layout, not of a completely filled roof.</li>
             <li><span className="text-foreground">Battery estimate:</span> the same rule of thumb as the <Link to="/austin-der-planning" className="underline">Austin DER Planning</Link> map. Battery power (kW) = initial solar layout kW × the share you set under "Battery sizing"; battery energy (kWh) = that power × the hours of discharge. It does not use the building's actual electricity use, electrical service size or feeder capacity, and every site still needs an Austin Energy interconnection review.</li>
-            <li><span className="text-foreground">Campuses:</span> the full layout also checks up to four neighboring buildings, so sites with several buildings can show a larger layout there than here.</li>
-            <li><span className="text-foreground">Not included yet:</span> open land, parking lots and carports. Sites like substations, pump stations and pools often have little or no roof, so a low number here does not mean the land is unsuitable.</li>
+            <li><span className="text-foreground">Whole-site audit, land:</span> for each address, the City-owned parcels within {SITE_RADIUS_FT} ft, from the City's map of parcels it owns. Where that map has no parcel, the county tax parcel at the address is used only if the tax roll lists the City as owner. Facilities with neither keep the single-building figure and get no parking or land. Land shared by several facilities is counted once.</li>
+            <li><span className="text-foreground">Whole-site audit, roofs:</span> every building of 2,000 sq ft or more on that land, from the City's 2025 land-cover map, each with its own Google Solar reading and the same layout rules, filled to the roof maximum rather than the 60% starting size. City-owned land can carry buildings leased to others, which are not separated out.</li>
+            <li><span className="text-foreground">Parking canopies (assumption):</span> paved and unpaved parking of 5,000 sq ft or more on that land, minus 2022 tree cover, from City maps. The size assumes canopies over {CANOPY_COVERAGE * 100}% of the lot at {CANOPY_WATTS_PER_SQFT} watts per sq ft of canopy. Parking garages are not included.</li>
+            <li><span className="text-foreground">Open land (assumption, kept out of the total):</span> City-owned land with no building, pavement, sports field or tree cover, in pieces of at least half an acre and 50 ft wide, at {GROUND_ACRES_PER_MW} acres per MW DC. It is not screened for dedicated parkland, floodplain, slopes, easements or planned buildings, so treat it as a list of places to look.</li>
+            <li><span className="text-foreground">Why this still differs from the City's {CITY_PROJECTION_MW_AC} MW:</span> the City's figure is a projection for contracted projects in AC, built in phases, and may use sites outside this 222-facility list. This audit is a screening of what could physically fit, in DC.</li>
             <li>These are initial estimates, not engineered designs, and more engineering is needed to confirm the actual system size. They ignore roof condition, structural limits, existing solar and equipment on the roof. Use "Full solar layout" on any property for a closer look.</li>
           </ul>
         </section>

@@ -14,6 +14,22 @@ export const GROUPS = [
 /** A Google roof result counts toward totals only when it sits this close to the City's address point. */
 export const MAX_BUILDING_MATCH_FT = 164;
 
+/** Site audit: everything on the facility's own City-owned parcels within this distance of its address point. */
+export const SITE_RADIUS_FT = 500;
+/** Planning assumptions for areas the roof model cannot lay out; shown on the page as assumptions. */
+export const CANOPY_COVERAGE = 0.4;        // share of a parking lot's area under solar canopies
+export const CANOPY_WATTS_PER_SQFT = 17;   // panel rating per sq ft of canopy
+export const GROUND_ACRES_PER_MW = 4;      // fixed ground-mounted rows, including spacing
+export const SQFT_PER_ACRE = 43560;
+/** The City's stated projection for its April 2026 municipal solar contracts. */
+export const CITY_PROJECTION_MW_AC = 30;
+
+export const parkingCanopyKw = (sqft: number) => (sqft * CANOPY_COVERAGE * CANOPY_WATTS_PER_SQFT) / 1000;
+export const openLandKw = (sqft: number) => (sqft / SQFT_PER_ACRE / GROUND_ACRES_PER_MW) * 1000;
+
+/** How the site's land was confirmed: the City-owned parcel layer, or a tax parcel listed under the City. */
+export type SiteBasis = "city" | "tcad";
+
 export type SolarStatus = "ok" | "no_building" | "not_located";
 export type LocationMethod = "city" | "census" | "none";
 
@@ -43,6 +59,19 @@ export interface Facility {
   buildingDistanceFt: number | null;
   imagery: string;
   imageryQuality: string;
+  /** Site audit. Null basis means no City-owned parcel was found, so only the single building counts. */
+  siteBasis: SiteBasis | null;
+  /** Another facility at the same site that already carries this land in the totals. */
+  countedUnder: string;
+  siteBuildings: number;
+  siteRoofSqft: number;
+  /** Roof maximum across every City-owned building on the site (kW DC) and its yearly output. */
+  siteRoofKw: number;
+  siteRoofKwh: number;
+  parkingSqft: number;
+  parkingKw: number;
+  openLandSqft: number;
+  openLandKw: number;
 }
 
 const num = (v: unknown): number | null => {
@@ -74,6 +103,11 @@ export function parseFacilities(csv: string): Facility[] {
   return data.map((r, i) => {
     const panels = num(r.panels);
     const z = panels == null ? null : layoutSizes(panels, num(r.panel_watts) ?? 400, num(r.sunshine_hours));
+    const siteBasis = r.site_basis === "city" || r.site_basis === "tcad" ? r.site_basis : null;
+    // Site readings are stored as 400 W panels.
+    const site = siteBasis ? layoutSizes(num(r.site_panels) ?? 0, 400, num(r.sunshine_hours)) : null;
+    const parkingSqft = siteBasis ? num(r.parking_sqft) ?? 0 : 0;
+    const openLandSqft = siteBasis ? num(r.open_land_sqft) ?? 0 : 0;
     return {
     id: i,
     name: r.name ?? "",
@@ -97,6 +131,16 @@ export function parseFacilities(csv: string): Facility[] {
     buildingDistanceFt: num(r.building_distance_ft),
     imagery: r.imagery ?? "",
     imageryQuality: r.imagery_quality ?? "",
+    siteBasis,
+    countedUnder: r.counted_under ?? "",
+    siteBuildings: siteBasis ? num(r.site_buildings) ?? 0 : 0,
+    siteRoofSqft: siteBasis ? num(r.site_roof_sqft) ?? 0 : 0,
+    siteRoofKw: site?.maxKw ?? 0,
+    siteRoofKwh: site?.maxKwh ?? 0,
+    parkingSqft,
+    parkingKw: parkingCanopyKw(parkingSqft),
+    openLandSqft,
+    openLandKw: openLandKw(openLandSqft),
     };
   });
 }
@@ -105,6 +149,30 @@ export function parseFacilities(csv: string): Facility[] {
  *  treated as this facility. Census-located addresses are street estimates, so never confirmed. */
 export function isRoofConfirmed(f: Facility): boolean {
   return f.solarStatus === "ok" && f.locationMethod === "city" && f.buildingDistanceFt != null && f.buildingDistanceFt <= MAX_BUILDING_MATCH_FT;
+}
+
+/** Roof maximum counted for a facility in the site audit: all City-owned buildings on an audited
+ *  site, otherwise the single confirmed building. */
+export function auditRoofKw(f: Facility): number {
+  if (f.siteBasis) return f.siteRoofKw;
+  return isRoofConfirmed(f) ? f.solarKw ?? 0 : 0;
+}
+
+/** Roofs plus parking canopies. Open land is reported beside it, never inside it. */
+export const auditTotalKw = (f: Facility) => auditRoofKw(f) + f.parkingKw;
+
+export function siteAuditStats(list: Facility[]) {
+  const sum = (pick: (f: Facility) => number) => list.reduce((a, f) => a + pick(f), 0);
+  const roofMw = sum(auditRoofKw) / 1000, parkingMw = sum((f) => f.parkingKw) / 1000;
+  return {
+    audited: list.filter((f) => f.siteBasis && !f.countedUnder).length,
+    singleBuilding: list.filter((f) => !f.siteBasis && f.solarStatus === "ok").length,
+    buildings: sum((f) => f.siteBuildings),
+    roofMw, parkingMw, totalMw: roofMw + parkingMw,
+    parkingAcres: sum((f) => f.parkingSqft) / SQFT_PER_ACRE,
+    openLandAcres: sum((f) => f.openLandSqft) / SQFT_PER_ACRE,
+    openLandMw: sum((f) => f.openLandKw) / 1000,
+  };
 }
 
 /** ratio and hours are the Austin DER Planning battery sizing rule: battery kW = solar kW × ratio, kWh = kW × hours. */

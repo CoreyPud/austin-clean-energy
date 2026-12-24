@@ -1,2 +1,3 @@
 - The map reads precomputed panel counts from public/data and derives every size through data.ts layoutSizes (shared solar filters + computeRecommendation) — matches the full layout without per-visit Google calls. Refresh counts with scripts/city_facility_layouts.ts.
 - Battery estimates reuse batteryEstimate and its defaults from ../rfp-2026/data.ts, applied to the initial solar layout kW — one sizing rule across both maps.
+- Whole-site audit columns (site_*, parking_sqft, open_land_sqft) come from scripts/city_site_audit.py then city_site_roofs.ts: City-owned parcels within 500 ft, land claimed once across facilities. data.ts converts areas with labeled planning assumptions and keeps open land out of totals — measured areas stay separate from assumed densities.
